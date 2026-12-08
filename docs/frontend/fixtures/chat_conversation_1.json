@@ -1,0 +1,66 @@
+{
+  "conversation": {
+    "conv_id": "conv-1",
+    "title": "Where is SKU-1001?",
+    "created_at": "2026-11-01T13:50:00Z",
+    "updated_at": "2026-11-01T13:52:10Z",
+    "message_count": 2
+  },
+  "messages": [
+    {
+      "msg_id": 1,
+      "role": "user",
+      "content": "Where is SKU-1001 right now?",
+      "references": [],
+      "tool_calls": [],
+      "usage": null,
+      "created_at": "2026-11-01T13:50:00Z"
+    },
+    {
+      "msg_id": 2,
+      "role": "assistant",
+      "content": "SKU-1001 (Bottled water 500ml x24) is currently in 4 slots: A-02-1, A-03-2, C-02-2, C-03-1. Readings are from the latest committed state.",
+      "references": [
+        {
+          "type": "sku",
+          "id": "SKU-1001",
+          "label": "Bottled water 500ml x24"
+        },
+        {
+          "type": "slot",
+          "id": "A-02-1"
+        },
+        {
+          "type": "slot",
+          "id": "A-03-2"
+        },
+        {
+          "type": "slot",
+          "id": "C-02-2"
+        },
+        {
+          "type": "slot",
+          "id": "C-03-1"
+        }
+      ],
+      "tool_calls": [
+        {
+          "call_id": "call_1",
+          "name": "find_sku",
+          "arguments": {
+            "sku": "SKU-1001"
+          },
+          "level": "L0",
+          "status": "ok",
+          "duration_ms": 12,
+          "result_preview": "4 slots"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 912,
+        "completion_tokens": 58
+      },
+      "created_at": "2026-11-01T13:50:04Z"
+    }
+  ]
+}

@@ -1,0 +1,4091 @@
+{
+ "name": "tuned-test-v2",
+ "model": "gemma4-12b-finetune-new",
+ "split": "test",
+ "extra_body": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "summary": {
+  "n": 400,
+  "parse_failures": 0,
+  "exact_match": 0.4875,
+  "within_1": 0.8325,
+  "mae": 0.825,
+  "mean_signed_error": 0,
+  "presence_precision": 0.8488,
+  "presence_recall": 0.9216,
+  "presence_f1": 0.8837,
+  "median_latency_s": 1.737,
+  "baselines": {
+   "always_0_exact": 0.33,
+   "majority_class": 0,
+   "majority_exact": 0.33,
+   "guess_from_prior_exact": 0.2171
+  },
+  "by_kind": {
+   "background": {
+    "n": 44,
+    "exact_match": 0.7955
+   },
+   "confuser": {
+    "n": 88,
+    "exact_match": 0.6023
+   },
+   "positive": {
+    "n": 268,
+    "exact_match": 0.3993
+   }
+  },
+  "confusion_gt_pred": {
+   "0->0": 88,
+   "0->1": 32,
+   "0->2": 5,
+   "0->3": 4,
+   "0->4": 2,
+   "0->10": 1,
+   "1->0": 13,
+   "1->1": 53,
+   "1->2": 22,
+   "1->3": 6,
+   "2->0": 2,
+   "2->1": 14,
+   "2->2": 24,
+   "2->3": 18,
+   "2->4": 8,
+   "2->5": 1,
+   "3->0": 1,
+   "3->1": 6,
+   "3->2": 13,
+   "3->3": 21,
+   "3->4": 12,
+   "3->5": 1,
+   "4->0": 2,
+   "4->1": 4,
+   "4->2": 5,
+   "4->3": 9,
+   "4->4": 7,
+   "5->0": 1,
+   "5->1": 2,
+   "5->2": 4,
+   "5->3": 1,
+   "5->4": 3,
+   "5->6": 1,
+   "5->12": 1,
+   "6->0": 2,
+   "6->2": 2,
+   "6->3": 4,
+   "6->4": 2,
+   "6->5": 1,
+   "6->6": 2
+  },
+  "request_errors": 0,
+  "exact_match_ci95": [
+   0.4375,
+   0.5375
+  ]
+ },
+ "results": [
+  {
+   "id": "test_00000",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.178,
+   "error": null
+  },
+  {
+   "id": "test_00001",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.184,
+   "error": null
+  },
+  {
+   "id": "test_00002",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.171,
+   "error": null
+  },
+  {
+   "id": "test_00003",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.176,
+   "error": null
+  },
+  {
+   "id": "test_00004",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.852,
+   "error": null
+  },
+  {
+   "id": "test_00005",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.832,
+   "error": null
+  },
+  {
+   "id": "test_00006",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.834,
+   "error": null
+  },
+  {
+   "id": "test_00007",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.826,
+   "error": null
+  },
+  {
+   "id": "test_00008",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 10}\n```",
+   "pred": 10,
+   "latency_s": 1.934,
+   "error": null
+  },
+  {
+   "id": "test_00009",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.633,
+   "error": null
+  },
+  {
+   "id": "test_00010",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.659,
+   "error": null
+  },
+  {
+   "id": "test_00011",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.655,
+   "error": null
+  },
+  {
+   "id": "test_00012",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.846,
+   "error": null
+  },
+  {
+   "id": "test_00013",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.823,
+   "error": null
+  },
+  {
+   "id": "test_00014",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.82,
+   "error": null
+  },
+  {
+   "id": "test_00015",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.538,
+   "error": null
+  },
+  {
+   "id": "test_00016",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.837,
+   "error": null
+  },
+  {
+   "id": "test_00017",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.841,
+   "error": null
+  },
+  {
+   "id": "test_00018",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.836,
+   "error": null
+  },
+  {
+   "id": "test_00019",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.831,
+   "error": null
+  },
+  {
+   "id": "test_00020",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.742,
+   "error": null
+  },
+  {
+   "id": "test_00021",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.737,
+   "error": null
+  },
+  {
+   "id": "test_00022",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.736,
+   "error": null
+  },
+  {
+   "id": "test_00023",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.736,
+   "error": null
+  },
+  {
+   "id": "test_00024",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.639,
+   "error": null
+  },
+  {
+   "id": "test_00025",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.664,
+   "error": null
+  },
+  {
+   "id": "test_00026",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.663,
+   "error": null
+  },
+  {
+   "id": "test_00027",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.662,
+   "error": null
+  },
+  {
+   "id": "test_00028",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.842,
+   "error": null
+  },
+  {
+   "id": "test_00029",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.809,
+   "error": null
+  },
+  {
+   "id": "test_00030",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.812,
+   "error": null
+  },
+  {
+   "id": "test_00031",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.814,
+   "error": null
+  },
+  {
+   "id": "test_00032",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.84,
+   "error": null
+  },
+  {
+   "id": "test_00033",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.835,
+   "error": null
+  },
+  {
+   "id": "test_00034",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.841,
+   "error": null
+  },
+  {
+   "id": "test_00035",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.842,
+   "error": null
+  },
+  {
+   "id": "test_00036",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.735,
+   "error": null
+  },
+  {
+   "id": "test_00037",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.736,
+   "error": null
+  },
+  {
+   "id": "test_00038",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00039",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.739,
+   "error": null
+  },
+  {
+   "id": "test_00040",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.639,
+   "error": null
+  },
+  {
+   "id": "test_00041",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.64,
+   "error": null
+  },
+  {
+   "id": "test_00042",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.631,
+   "error": null
+  },
+  {
+   "id": "test_00043",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.642,
+   "error": null
+  },
+  {
+   "id": "test_00044",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00045",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.734,
+   "error": null
+  },
+  {
+   "id": "test_00046",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.734,
+   "error": null
+  },
+  {
+   "id": "test_00047",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.733,
+   "error": null
+  },
+  {
+   "id": "test_00048",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.742,
+   "error": null
+  },
+  {
+   "id": "test_00049",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.737,
+   "error": null
+  },
+  {
+   "id": "test_00050",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.737,
+   "error": null
+  },
+  {
+   "id": "test_00051",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00052",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.94,
+   "error": null
+  },
+  {
+   "id": "test_00053",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.941,
+   "error": null
+  },
+  {
+   "id": "test_00054",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.939,
+   "error": null
+  },
+  {
+   "id": "test_00055",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.935,
+   "error": null
+  },
+  {
+   "id": "test_00056",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00057",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.747,
+   "error": null
+  },
+  {
+   "id": "test_00058",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.745,
+   "error": null
+  },
+  {
+   "id": "test_00059",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.743,
+   "error": null
+  },
+  {
+   "id": "test_00060",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.692,
+   "error": null
+  },
+  {
+   "id": "test_00061",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.71,
+   "error": null
+  },
+  {
+   "id": "test_00062",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.717,
+   "error": null
+  },
+  {
+   "id": "test_00063",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.709,
+   "error": null
+  },
+  {
+   "id": "test_00064",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.701,
+   "error": null
+  },
+  {
+   "id": "test_00065",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.701,
+   "error": null
+  },
+  {
+   "id": "test_00066",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.7,
+   "error": null
+  },
+  {
+   "id": "test_00067",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.7,
+   "error": null
+  },
+  {
+   "id": "test_00068",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.73,
+   "error": null
+  },
+  {
+   "id": "test_00069",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.697,
+   "error": null
+  },
+  {
+   "id": "test_00070",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.695,
+   "error": null
+  },
+  {
+   "id": "test_00071",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.696,
+   "error": null
+  },
+  {
+   "id": "test_00072",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.731,
+   "error": null
+  },
+  {
+   "id": "test_00073",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.727,
+   "error": null
+  },
+  {
+   "id": "test_00074",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.739,
+   "error": null
+  },
+  {
+   "id": "test_00075",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.735,
+   "error": null
+  },
+  {
+   "id": "test_00076",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.742,
+   "error": null
+  },
+  {
+   "id": "test_00077",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00078",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00079",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.733,
+   "error": null
+  },
+  {
+   "id": "test_00080",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.838,
+   "error": null
+  },
+  {
+   "id": "test_00081",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.84,
+   "error": null
+  },
+  {
+   "id": "test_00082",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.843,
+   "error": null
+  },
+  {
+   "id": "test_00083",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.837,
+   "error": null
+  },
+  {
+   "id": "test_00084",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.633,
+   "error": null
+  },
+  {
+   "id": "test_00085",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.661,
+   "error": null
+  },
+  {
+   "id": "test_00086",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.656,
+   "error": null
+  },
+  {
+   "id": "test_00087",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.658,
+   "error": null
+  },
+  {
+   "id": "test_00088",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.639,
+   "error": null
+  },
+  {
+   "id": "test_00089",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.629,
+   "error": null
+  },
+  {
+   "id": "test_00090",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.627,
+   "error": null
+  },
+  {
+   "id": "test_00091",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.63,
+   "error": null
+  },
+  {
+   "id": "test_00092",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.743,
+   "error": null
+  },
+  {
+   "id": "test_00093",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.728,
+   "error": null
+  },
+  {
+   "id": "test_00094",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.722,
+   "error": null
+  },
+  {
+   "id": "test_00095",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.718,
+   "error": null
+  },
+  {
+   "id": "test_00096",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.744,
+   "error": null
+  },
+  {
+   "id": "test_00097",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.732,
+   "error": null
+  },
+  {
+   "id": "test_00098",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.739,
+   "error": null
+  },
+  {
+   "id": "test_00099",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00100",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.785,
+   "error": null
+  },
+  {
+   "id": "test_00101",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.783,
+   "error": null
+  },
+  {
+   "id": "test_00102",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.778,
+   "error": null
+  },
+  {
+   "id": "test_00103",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.779,
+   "error": null
+  },
+  {
+   "id": "test_00104",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.804,
+   "error": null
+  },
+  {
+   "id": "test_00105",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.794,
+   "error": null
+  },
+  {
+   "id": "test_00106",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.801,
+   "error": null
+  },
+  {
+   "id": "test_00107",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.802,
+   "error": null
+  },
+  {
+   "id": "test_00108",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.843,
+   "error": null
+  },
+  {
+   "id": "test_00109",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.838,
+   "error": null
+  },
+  {
+   "id": "test_00110",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.837,
+   "error": null
+  },
+  {
+   "id": "test_00111",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.839,
+   "error": null
+  },
+  {
+   "id": "test_00112",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.746,
+   "error": null
+  },
+  {
+   "id": "test_00113",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00114",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.735,
+   "error": null
+  },
+  {
+   "id": "test_00115",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00116",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.707,
+   "error": null
+  },
+  {
+   "id": "test_00117",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.673,
+   "error": null
+  },
+  {
+   "id": "test_00118",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.703,
+   "error": null
+  },
+  {
+   "id": "test_00119",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.703,
+   "error": null
+  },
+  {
+   "id": "test_00120",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.623,
+   "error": null
+  },
+  {
+   "id": "test_00121",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.617,
+   "error": null
+  },
+  {
+   "id": "test_00122",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 1.619,
+   "error": null
+  },
+  {
+   "id": "test_00123",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.618,
+   "error": null
+  },
+  {
+   "id": "test_00124",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.82,
+   "error": null
+  },
+  {
+   "id": "test_00125",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.789,
+   "error": null
+  },
+  {
+   "id": "test_00126",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.787,
+   "error": null
+  },
+  {
+   "id": "test_00127",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.784,
+   "error": null
+  },
+  {
+   "id": "test_00128",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.841,
+   "error": null
+  },
+  {
+   "id": "test_00129",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.844,
+   "error": null
+  },
+  {
+   "id": "test_00130",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.847,
+   "error": null
+  },
+  {
+   "id": "test_00131",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.836,
+   "error": null
+  },
+  {
+   "id": "test_00132",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00133",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.744,
+   "error": null
+  },
+  {
+   "id": "test_00134",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.735,
+   "error": null
+  },
+  {
+   "id": "test_00135",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.736,
+   "error": null
+  },
+  {
+   "id": "test_00136",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.68,
+   "error": null
+  },
+  {
+   "id": "test_00137",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.655,
+   "error": null
+  },
+  {
+   "id": "test_00138",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 12}\n```",
+   "pred": 12,
+   "latency_s": 1.912,
+   "error": null
+  },
+  {
+   "id": "test_00139",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.679,
+   "error": null
+  },
+  {
+   "id": "test_00140",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.62,
+   "error": null
+  },
+  {
+   "id": "test_00141",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.599,
+   "error": null
+  },
+  {
+   "id": "test_00142",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.599,
+   "error": null
+  },
+  {
+   "id": "test_00143",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.391,
+   "error": null
+  },
+  {
+   "id": "test_00144",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.75,
+   "error": null
+  },
+  {
+   "id": "test_00145",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.733,
+   "error": null
+  },
+  {
+   "id": "test_00146",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.742,
+   "error": null
+  },
+  {
+   "id": "test_00147",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.713,
+   "error": null
+  },
+  {
+   "id": "test_00148",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.742,
+   "error": null
+  },
+  {
+   "id": "test_00149",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.739,
+   "error": null
+  },
+  {
+   "id": "test_00150",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.732,
+   "error": null
+  },
+  {
+   "id": "test_00151",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00152",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00153",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.732,
+   "error": null
+  },
+  {
+   "id": "test_00154",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.734,
+   "error": null
+  },
+  {
+   "id": "test_00155",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.724,
+   "error": null
+  },
+  {
+   "id": "test_00156",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00157",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00158",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.737,
+   "error": null
+  },
+  {
+   "id": "test_00159",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.735,
+   "error": null
+  },
+  {
+   "id": "test_00160",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.743,
+   "error": null
+  },
+  {
+   "id": "test_00161",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00162",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00163",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.735,
+   "error": null
+  },
+  {
+   "id": "test_00164",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.736,
+   "error": null
+  },
+  {
+   "id": "test_00165",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.744,
+   "error": null
+  },
+  {
+   "id": "test_00166",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00167",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.733,
+   "error": null
+  },
+  {
+   "id": "test_00168",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00169",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00170",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.732,
+   "error": null
+  },
+  {
+   "id": "test_00171",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.735,
+   "error": null
+  },
+  {
+   "id": "test_00172",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.841,
+   "error": null
+  },
+  {
+   "id": "test_00173",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.85,
+   "error": null
+  },
+  {
+   "id": "test_00174",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.852,
+   "error": null
+  },
+  {
+   "id": "test_00175",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.849,
+   "error": null
+  },
+  {
+   "id": "test_00176",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00177",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.733,
+   "error": null
+  },
+  {
+   "id": "test_00178",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.727,
+   "error": null
+  },
+  {
+   "id": "test_00179",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.729,
+   "error": null
+  },
+  {
+   "id": "test_00180",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.633,
+   "error": null
+  },
+  {
+   "id": "test_00181",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.634,
+   "error": null
+  },
+  {
+   "id": "test_00182",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.628,
+   "error": null
+  },
+  {
+   "id": "test_00183",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.626,
+   "error": null
+  },
+  {
+   "id": "test_00184",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00185",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.743,
+   "error": null
+  },
+  {
+   "id": "test_00186",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.749,
+   "error": null
+  },
+  {
+   "id": "test_00187",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00188",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00189",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.733,
+   "error": null
+  },
+  {
+   "id": "test_00190",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.732,
+   "error": null
+  },
+  {
+   "id": "test_00191",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.734,
+   "error": null
+  },
+  {
+   "id": "test_00192",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.737,
+   "error": null
+  },
+  {
+   "id": "test_00193",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.751,
+   "error": null
+  },
+  {
+   "id": "test_00194",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.736,
+   "error": null
+  },
+  {
+   "id": "test_00195",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.739,
+   "error": null
+  },
+  {
+   "id": "test_00196",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.838,
+   "error": null
+  },
+  {
+   "id": "test_00197",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 5}\n```",
+   "pred": 5,
+   "latency_s": 1.857,
+   "error": null
+  },
+  {
+   "id": "test_00198",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.842,
+   "error": null
+  },
+  {
+   "id": "test_00199",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.835,
+   "error": null
+  },
+  {
+   "id": "test_00200",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.733,
+   "error": null
+  },
+  {
+   "id": "test_00201",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00202",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.728,
+   "error": null
+  },
+  {
+   "id": "test_00203",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.727,
+   "error": null
+  },
+  {
+   "id": "test_00204",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.81,
+   "error": null
+  },
+  {
+   "id": "test_00205",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.812,
+   "error": null
+  },
+  {
+   "id": "test_00206",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.805,
+   "error": null
+  },
+  {
+   "id": "test_00207",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.801,
+   "error": null
+  },
+  {
+   "id": "test_00208",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.794,
+   "error": null
+  },
+  {
+   "id": "test_00209",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.785,
+   "error": null
+  },
+  {
+   "id": "test_00210",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.77,
+   "error": null
+  },
+  {
+   "id": "test_00211",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.782,
+   "error": null
+  },
+  {
+   "id": "test_00212",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.642,
+   "error": null
+  },
+  {
+   "id": "test_00213",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.624,
+   "error": null
+  },
+  {
+   "id": "test_00214",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.625,
+   "error": null
+  },
+  {
+   "id": "test_00215",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.624,
+   "error": null
+  },
+  {
+   "id": "test_00216",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.851,
+   "error": null
+  },
+  {
+   "id": "test_00217",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.85,
+   "error": null
+  },
+  {
+   "id": "test_00218",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.846,
+   "error": null
+  },
+  {
+   "id": "test_00219",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.848,
+   "error": null
+  },
+  {
+   "id": "test_00220",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.732,
+   "error": null
+  },
+  {
+   "id": "test_00221",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.731,
+   "error": null
+  },
+  {
+   "id": "test_00222",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.729,
+   "error": null
+  },
+  {
+   "id": "test_00223",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.729,
+   "error": null
+  },
+  {
+   "id": "test_00224",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "{\"pallet_count\": 0}",
+   "pred": 0,
+   "latency_s": 1.528,
+   "error": null
+  },
+  {
+   "id": "test_00225",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.983,
+   "error": null
+  },
+  {
+   "id": "test_00226",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.985,
+   "error": null
+  },
+  {
+   "id": "test_00227",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.94,
+   "error": null
+  },
+  {
+   "id": "test_00228",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.842,
+   "error": null
+  },
+  {
+   "id": "test_00229",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.439,
+   "error": null
+  },
+  {
+   "id": "test_00230",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.428,
+   "error": null
+  },
+  {
+   "id": "test_00231",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.427,
+   "error": null
+  },
+  {
+   "id": "test_00232",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.646,
+   "error": null
+  },
+  {
+   "id": "test_00233",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.633,
+   "error": null
+  },
+  {
+   "id": "test_00234",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.602,
+   "error": null
+  },
+  {
+   "id": "test_00235",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.6,
+   "error": null
+  },
+  {
+   "id": "test_00236",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.739,
+   "error": null
+  },
+  {
+   "id": "test_00237",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00238",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.735,
+   "error": null
+  },
+  {
+   "id": "test_00239",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00240",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.661,
+   "error": null
+  },
+  {
+   "id": "test_00241",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.69,
+   "error": null
+  },
+  {
+   "id": "test_00242",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.69,
+   "error": null
+  },
+  {
+   "id": "test_00243",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.696,
+   "error": null
+  },
+  {
+   "id": "test_00244",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.525,
+   "error": null
+  },
+  {
+   "id": "test_00245",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.523,
+   "error": null
+  },
+  {
+   "id": "test_00246",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.519,
+   "error": null
+  },
+  {
+   "id": "test_00247",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.518,
+   "error": null
+  },
+  {
+   "id": "test_00248",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.729,
+   "error": null
+  },
+  {
+   "id": "test_00249",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.697,
+   "error": null
+  },
+  {
+   "id": "test_00250",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.695,
+   "error": null
+  },
+  {
+   "id": "test_00251",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.696,
+   "error": null
+  },
+  {
+   "id": "test_00252",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.839,
+   "error": null
+  },
+  {
+   "id": "test_00253",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.844,
+   "error": null
+  },
+  {
+   "id": "test_00254",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.842,
+   "error": null
+  },
+  {
+   "id": "test_00255",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.835,
+   "error": null
+  },
+  {
+   "id": "test_00256",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00257",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00258",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.74,
+   "error": null
+  },
+  {
+   "id": "test_00259",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 1.739,
+   "error": null
+  },
+  {
+   "id": "test_00260",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.645,
+   "error": null
+  },
+  {
+   "id": "test_00261",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.635,
+   "error": null
+  },
+  {
+   "id": "test_00262",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.631,
+   "error": null
+  },
+  {
+   "id": "test_00263",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.638,
+   "error": null
+  },
+  {
+   "id": "test_00264",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.682,
+   "error": null
+  },
+  {
+   "id": "test_00265",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.657,
+   "error": null
+  },
+  {
+   "id": "test_00266",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.684,
+   "error": null
+  },
+  {
+   "id": "test_00267",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.681,
+   "error": null
+  },
+  {
+   "id": "test_00268",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.72,
+   "error": null
+  },
+  {
+   "id": "test_00269",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.694,
+   "error": null
+  },
+  {
+   "id": "test_00270",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.689,
+   "error": null
+  },
+  {
+   "id": "test_00271",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.685,
+   "error": null
+  },
+  {
+   "id": "test_00272",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.844,
+   "error": null
+  },
+  {
+   "id": "test_00273",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.85,
+   "error": null
+  },
+  {
+   "id": "test_00274",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.839,
+   "error": null
+  },
+  {
+   "id": "test_00275",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.845,
+   "error": null
+  },
+  {
+   "id": "test_00276",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.7,
+   "error": null
+  },
+  {
+   "id": "test_00277",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.706,
+   "error": null
+  },
+  {
+   "id": "test_00278",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.664,
+   "error": null
+  },
+  {
+   "id": "test_00279",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.695,
+   "error": null
+  },
+  {
+   "id": "test_00280",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.804,
+   "error": null
+  },
+  {
+   "id": "test_00281",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.779,
+   "error": null
+  },
+  {
+   "id": "test_00282",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.771,
+   "error": null
+  },
+  {
+   "id": "test_00283",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.768,
+   "error": null
+  },
+  {
+   "id": "test_00284",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.943,
+   "error": null
+  },
+  {
+   "id": "test_00285",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.948,
+   "error": null
+  },
+  {
+   "id": "test_00286",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 1.945,
+   "error": null
+  },
+  {
+   "id": "test_00287",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.944,
+   "error": null
+  },
+  {
+   "id": "test_00288",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.735,
+   "error": null
+  },
+  {
+   "id": "test_00289",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.734,
+   "error": null
+  },
+  {
+   "id": "test_00290",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.706,
+   "error": null
+  },
+  {
+   "id": "test_00291",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.737,
+   "error": null
+  },
+  {
+   "id": "test_00292",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.653,
+   "error": null
+  },
+  {
+   "id": "test_00293",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.651,
+   "error": null
+  },
+  {
+   "id": "test_00294",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.65,
+   "error": null
+  },
+  {
+   "id": "test_00295",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.649,
+   "error": null
+  },
+  {
+   "id": "test_00296",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.501,
+   "error": null
+  },
+  {
+   "id": "test_00297",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.499,
+   "error": null
+  },
+  {
+   "id": "test_00298",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.502,
+   "error": null
+  },
+  {
+   "id": "test_00299",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.502,
+   "error": null
+  },
+  {
+   "id": "test_00300",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.692,
+   "error": null
+  },
+  {
+   "id": "test_00301",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.658,
+   "error": null
+  },
+  {
+   "id": "test_00302",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.651,
+   "error": null
+  },
+  {
+   "id": "test_00303",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.648,
+   "error": null
+  },
+  {
+   "id": "test_00304",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 5}\n```",
+   "pred": 5,
+   "latency_s": 1.841,
+   "error": null
+  },
+  {
+   "id": "test_00305",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.838,
+   "error": null
+  },
+  {
+   "id": "test_00306",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.842,
+   "error": null
+  },
+  {
+   "id": "test_00307",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.838,
+   "error": null
+  },
+  {
+   "id": "test_00308",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.541,
+   "error": null
+  },
+  {
+   "id": "test_00309",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.533,
+   "error": null
+  },
+  {
+   "id": "test_00310",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.53,
+   "error": null
+  },
+  {
+   "id": "test_00311",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.535,
+   "error": null
+  },
+  {
+   "id": "test_00312",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.844,
+   "error": null
+  },
+  {
+   "id": "test_00313",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.844,
+   "error": null
+  },
+  {
+   "id": "test_00314",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.835,
+   "error": null
+  },
+  {
+   "id": "test_00315",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.846,
+   "error": null
+  },
+  {
+   "id": "test_00316",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.841,
+   "error": null
+  },
+  {
+   "id": "test_00317",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.84,
+   "error": null
+  },
+  {
+   "id": "test_00318",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.837,
+   "error": null
+  },
+  {
+   "id": "test_00319",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.837,
+   "error": null
+  },
+  {
+   "id": "test_00320",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.835,
+   "error": null
+  },
+  {
+   "id": "test_00321",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.836,
+   "error": null
+  },
+  {
+   "id": "test_00322",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.84,
+   "error": null
+  },
+  {
+   "id": "test_00323",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.835,
+   "error": null
+  },
+  {
+   "id": "test_00324",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.84,
+   "error": null
+  },
+  {
+   "id": "test_00325",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.843,
+   "error": null
+  },
+  {
+   "id": "test_00326",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.839,
+   "error": null
+  },
+  {
+   "id": "test_00327",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.841,
+   "error": null
+  },
+  {
+   "id": "test_00328",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.739,
+   "error": null
+  },
+  {
+   "id": "test_00329",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.729,
+   "error": null
+  },
+  {
+   "id": "test_00330",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.733,
+   "error": null
+  },
+  {
+   "id": "test_00331",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.729,
+   "error": null
+  },
+  {
+   "id": "test_00332",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.753,
+   "error": null
+  },
+  {
+   "id": "test_00333",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.717,
+   "error": null
+  },
+  {
+   "id": "test_00334",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.746,
+   "error": null
+  },
+  {
+   "id": "test_00335",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.748,
+   "error": null
+  },
+  {
+   "id": "test_00336",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.745,
+   "error": null
+  },
+  {
+   "id": "test_00337",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.743,
+   "error": null
+  },
+  {
+   "id": "test_00338",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00339",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00340",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.732,
+   "error": null
+  },
+  {
+   "id": "test_00341",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.729,
+   "error": null
+  },
+  {
+   "id": "test_00342",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.731,
+   "error": null
+  },
+  {
+   "id": "test_00343",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.724,
+   "error": null
+  },
+  {
+   "id": "test_00344",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.767,
+   "error": null
+  },
+  {
+   "id": "test_00345",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.749,
+   "error": null
+  },
+  {
+   "id": "test_00346",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.746,
+   "error": null
+  },
+  {
+   "id": "test_00347",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.748,
+   "error": null
+  },
+  {
+   "id": "test_00348",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.947,
+   "error": null
+  },
+  {
+   "id": "test_00349",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.933,
+   "error": null
+  },
+  {
+   "id": "test_00350",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.934,
+   "error": null
+  },
+  {
+   "id": "test_00351",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.927,
+   "error": null
+  },
+  {
+   "id": "test_00352",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.637,
+   "error": null
+  },
+  {
+   "id": "test_00353",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.637,
+   "error": null
+  },
+  {
+   "id": "test_00354",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.637,
+   "error": null
+  },
+  {
+   "id": "test_00355",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.634,
+   "error": null
+  },
+  {
+   "id": "test_00356",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.643,
+   "error": null
+  },
+  {
+   "id": "test_00357",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.639,
+   "error": null
+  },
+  {
+   "id": "test_00358",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.633,
+   "error": null
+  },
+  {
+   "id": "test_00359",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.633,
+   "error": null
+  },
+  {
+   "id": "test_00360",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.619,
+   "error": null
+  },
+  {
+   "id": "test_00361",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.59,
+   "error": null
+  },
+  {
+   "id": "test_00362",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.618,
+   "error": null
+  },
+  {
+   "id": "test_00363",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.614,
+   "error": null
+  },
+  {
+   "id": "test_00364",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.799,
+   "error": null
+  },
+  {
+   "id": "test_00365",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.765,
+   "error": null
+  },
+  {
+   "id": "test_00366",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.766,
+   "error": null
+  },
+  {
+   "id": "test_00367",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.756,
+   "error": null
+  },
+  {
+   "id": "test_00368",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.444,
+   "error": null
+  },
+  {
+   "id": "test_00369",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.674,
+   "error": null
+  },
+  {
+   "id": "test_00370",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.436,
+   "error": null
+  },
+  {
+   "id": "test_00371",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.433,
+   "error": null
+  },
+  {
+   "id": "test_00372",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.701,
+   "error": null
+  },
+  {
+   "id": "test_00373",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 5}\n```",
+   "pred": 5,
+   "latency_s": 1.671,
+   "error": null
+  },
+  {
+   "id": "test_00374",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.702,
+   "error": null
+  },
+  {
+   "id": "test_00375",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.911,
+   "error": null
+  },
+  {
+   "id": "test_00376",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.729,
+   "error": null
+  },
+  {
+   "id": "test_00377",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.732,
+   "error": null
+  },
+  {
+   "id": "test_00378",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.725,
+   "error": null
+  },
+  {
+   "id": "test_00379",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.696,
+   "error": null
+  },
+  {
+   "id": "test_00380",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.764,
+   "error": null
+  },
+  {
+   "id": "test_00381",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.765,
+   "error": null
+  },
+  {
+   "id": "test_00382",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.761,
+   "error": null
+  },
+  {
+   "id": "test_00383",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.854,
+   "error": null
+  },
+  {
+   "id": "test_00384",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.681,
+   "error": null
+  },
+  {
+   "id": "test_00385",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.651,
+   "error": null
+  },
+  {
+   "id": "test_00386",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.652,
+   "error": null
+  },
+  {
+   "id": "test_00387",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.419,
+   "error": null
+  },
+  {
+   "id": "test_00388",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.769,
+   "error": null
+  },
+  {
+   "id": "test_00389",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00390",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.764,
+   "error": null
+  },
+  {
+   "id": "test_00391",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.78,
+   "error": null
+  },
+  {
+   "id": "test_00392",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00393",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.736,
+   "error": null
+  },
+  {
+   "id": "test_00394",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.738,
+   "error": null
+  },
+  {
+   "id": "test_00395",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.741,
+   "error": null
+  },
+  {
+   "id": "test_00396",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.945,
+   "error": null
+  },
+  {
+   "id": "test_00397",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.919,
+   "error": null
+  },
+  {
+   "id": "test_00398",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.92,
+   "error": null
+  },
+  {
+   "id": "test_00399",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-4",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.636,
+   "error": null
+  }
+ ]
+}

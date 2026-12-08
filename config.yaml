@@ -1,0 +1,59 @@
+# WareSight model configuration
+#
+# This file is the single place to change where the model runs and how it samples. Settings here are
+# loaded by `waresight/config.py` (CLI, API and eval all read it) and are applied every time a reader or
+# agent is constructed, so no restart of the UI is needed â€” only of the API process.
+#
+# Precedence, highest first:
+#   1. environment variables   (WARESIGHT_* in your shell)
+#   2. .env
+#   3. this file
+#   4. built-in defaults
+#
+# That order means you can always override a single value for one run:
+#   WARESIGHT_VISION_TEMPERATURE=0.2 python -m waresight.cli read frame.jpg
+
+# Shared fallback used by any role that does not set its own value.
+defaults:
+  base_url: http://192.168.1.134:8080/v1
+  api_key: EMPTY
+  model: gemma4-12b-finetune-new
+  request_timeout_s: 120
+
+# Vision: the slot reader. Deterministic, because it must return the same reading for the same crop.
+vision:
+  base_url: http://192.168.1.134:8080/v1
+  model: gemma4-12b-finetune-new
+  temperature: 0.0
+  top_p: 0.95
+  top_k: 40
+  min_p: 0.05
+  repeat_penalty: 1.0
+  max_tokens: 1200
+  # Longest image edge in pixels before sending. Bounds the vision-token cost of every read.
+  max_image_side: 1280
+  # Thinking models must have reasoning disabled or they spend the whole token budget on it.
+  enable_thinking: false
+  # Concurrent slot reads. Keep <= llama-server --parallel (-np).
+  parallel_reads: 8
+
+# Agent: the chat assistant. Non-zero temperature so it does not fall into repetitive tool loops.
+agent:
+  base_url: http://192.168.1.134:8080/v1
+  model: gemma4-12b-finetune-new
+  temperature: 1.0
+  top_p: 0.95
+  max_tokens: 1500
+  enable_thinking: false
+  # Same server as vision here. Point base_url at another port to run a separate agent model.
+
+# Knowledge retrieval (EmbeddingGemma 2 text encoder). Runs on the CPU.
+embeddings:
+  model: google/embeddinggemma-2
+  # Retrieval is asymmetric: the model expects different instruction prefixes for queries and documents.
+  use_task_prefix: true
+  # Minimum cosine score for a hit to be injected into the agent prompt.
+  min_score: 0.62
+  top_k: 6
+  # Never run the vision/audio encoders: the knowledge base is text.
+  text_only: true

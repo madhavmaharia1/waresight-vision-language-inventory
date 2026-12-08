@@ -1,0 +1,43 @@
+{
+  "slot_id": "A-03-1",
+  "zone_id": "zone-A",
+  "camera_id": "cam-A1",
+  "aisle": "A",
+  "bay": 3,
+  "level": 1,
+  "grid_row": 1,
+  "grid_col": 2,
+  "roi": {
+    "x0": 0.6666666666666666,
+    "y0": 0.5,
+    "x1": 1.0,
+    "y1": 1.0
+  },
+  "expected_sku": "SKU-3003",
+  "capacity": 1,
+  "state": {
+    "status": "occupied",
+    "load_state": "loaded",
+    "sku": "SKU-3003",
+    "sku_name": "Canned tomatoes x48",
+    "label_text": "SKU-3003 LOT 2405 QTY 48",
+    "damage": [],
+    "updated_at": "2026-11-01T07:46:00Z",
+    "pending": null,
+    "pending_streak": 0,
+    "commit_streak_required": 2
+  },
+  "flags": {
+    "stale": true,
+    "damaged": false,
+    "wrong_location": false,
+    "needs_review": false
+  },
+  "last_observation": {
+    "obs_id": 20,
+    "ts": "2026-11-01T07:46:00Z",
+    "status": "committed",
+    "confidence": 0.92,
+    "image_url": "/api/v1/observations/20/image"
+  }
+}

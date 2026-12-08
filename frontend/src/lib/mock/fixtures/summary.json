@@ -1,0 +1,80 @@
+{
+  "total_slots": 18,
+  "occupied": 15,
+  "empty": 1,
+  "not_yet_observed": 2,
+  "occupied_with_damage": 1,
+  "observations_in_review_queue": 2,
+  "open_review_items": 2,
+  "wrong_location_slots": 2,
+  "stale_slots": 16,
+  "events_last_24h": 28,
+  "read_failures_24h": 1,
+  "last_frame_at": "2026-11-01T11:09:00Z",
+  "rollout_mode": "assisted",
+  "mock_mode": true,
+  "per_aisle": [
+    {
+      "aisle": "A",
+      "slots": 6,
+      "occupied": 5,
+      "not_yet_observed": 0
+    },
+    {
+      "aisle": "B",
+      "slots": 6,
+      "occupied": 6,
+      "not_yet_observed": 0
+    },
+    {
+      "aisle": "C",
+      "slots": 6,
+      "occupied": 4,
+      "not_yet_observed": 2
+    }
+  ],
+  "per_zone": [
+    {
+      "zone_id": "zone-A",
+      "name": "Aisle A",
+      "counts": {
+        "total": 6,
+        "occupied": 5,
+        "empty": 1,
+        "unknown": 0,
+        "damaged": 0,
+        "needs_review": 0,
+        "wrong_location": 1,
+        "stale": 6
+      }
+    },
+    {
+      "zone_id": "zone-B",
+      "name": "Aisle B",
+      "counts": {
+        "total": 6,
+        "occupied": 6,
+        "empty": 0,
+        "unknown": 0,
+        "damaged": 1,
+        "needs_review": 1,
+        "wrong_location": 1,
+        "stale": 6
+      }
+    },
+    {
+      "zone_id": "zone-C",
+      "name": "Aisle C",
+      "counts": {
+        "total": 6,
+        "occupied": 4,
+        "empty": 0,
+        "unknown": 2,
+        "damaged": 0,
+        "needs_review": 1,
+        "wrong_location": 0,
+        "stale": 4
+      }
+    }
+  ]
+}

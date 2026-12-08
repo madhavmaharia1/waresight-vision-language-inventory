@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "event_id": 19,
+      "ts": "2026-11-01T07:46:00Z",
+      "slot_id": "A-03-1",
+      "zone_id": "zone-A",
+      "type": "PALLET_PLACED",
+      "severity": "info",
+      "detail": {
+        "sku": "SKU-3003",
+        "load_state": "loaded"
+      },
+      "obs_id": 20,
+      "simulated": true
+    },
+    {
+      "event_id": 18,
+      "ts": "2026-11-01T06:56:00Z",
+      "slot_id": "A-03-1",
+      "zone_id": "zone-A",
+      "type": "PALLET_REMOVED",
+      "severity": "info",
+      "detail": {
+        "sku": "SKU-3003"
+      },
+      "obs_id": 18,
+      "simulated": true
+    },
+    {
+      "event_id": 6,
+      "ts": "2026-11-01T06:05:00Z",
+      "slot_id": "A-03-1",
+      "zone_id": "zone-A",
+      "type": "BASELINE",
+      "severity": "info",
+      "detail": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-3003"
+      },
+      "obs_id": 5,
+      "simulated": true
+    }
+  ],
+  "next_cursor": null
+}

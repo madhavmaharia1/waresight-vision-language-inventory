@@ -1,0 +1,22 @@
+[
+  {
+    "name": "base_val",
+    "model": "gemma-4-12B-it",
+    "split": "val",
+    "n": 400,
+    "exact_match": 0.465,
+    "mae": 0.76,
+    "created_at": "2026-11-01T12:00:00Z",
+    "synthetic_fixture": true
+  },
+  {
+    "name": "tuned_val",
+    "model": "gemma-4-12B-it",
+    "split": "val",
+    "n": 400,
+    "exact_match": 0.6625,
+    "mae": 0.4725,
+    "created_at": "2026-11-01T12:00:00Z",
+    "synthetic_fixture": true
+  }
+]

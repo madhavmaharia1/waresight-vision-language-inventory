@@ -1,0 +1,6 @@
+{
+  "status": "ok",
+  "version": "1.0.0-fixture",
+  "db_ok": true,
+  "mock_mode": true
+}

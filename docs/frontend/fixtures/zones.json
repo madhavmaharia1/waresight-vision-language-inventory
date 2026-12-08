@@ -1,0 +1,68 @@
+[
+  {
+    "zone_id": "zone-A",
+    "name": "Aisle A",
+    "description": "Bays 1 to 3, two levels",
+    "grid_rows": 2,
+    "grid_cols": 3,
+    "camera_ids": [
+      "cam-A1"
+    ],
+    "counts": {
+      "total": 6,
+      "occupied": 5,
+      "empty": 1,
+      "unknown": 0,
+      "damaged": 0,
+      "needs_review": 0,
+      "wrong_location": 1,
+      "stale": 6
+    },
+    "last_frame_at": "2026-11-01T11:09:00Z",
+    "latest_frame_url": "/api/v1/cameras/cam-A1/frame"
+  },
+  {
+    "zone_id": "zone-B",
+    "name": "Aisle B",
+    "description": "Bays 1 to 3, two levels",
+    "grid_rows": 2,
+    "grid_cols": 3,
+    "camera_ids": [
+      "cam-B1"
+    ],
+    "counts": {
+      "total": 6,
+      "occupied": 6,
+      "empty": 0,
+      "unknown": 0,
+      "damaged": 1,
+      "needs_review": 1,
+      "wrong_location": 1,
+      "stale": 6
+    },
+    "last_frame_at": "2026-11-01T10:29:00Z",
+    "latest_frame_url": "/api/v1/cameras/cam-B1/frame"
+  },
+  {
+    "zone_id": "zone-C",
+    "name": "Aisle C",
+    "description": "Bays 1 to 3, two levels (camera offline for two slots)",
+    "grid_rows": 2,
+    "grid_cols": 3,
+    "camera_ids": [
+      "cam-C1"
+    ],
+    "counts": {
+      "total": 6,
+      "occupied": 4,
+      "empty": 0,
+      "unknown": 2,
+      "damaged": 0,
+      "needs_review": 1,
+      "wrong_location": 0,
+      "stale": 4
+    },
+    "last_frame_at": "2026-11-01T10:20:00Z",
+    "latest_frame_url": "/api/v1/cameras/cam-C1/frame"
+  }
+]

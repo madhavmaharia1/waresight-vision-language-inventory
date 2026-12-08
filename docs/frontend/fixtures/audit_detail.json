@@ -1,0 +1,107 @@
+{
+  "audit_id": "aud-1",
+  "name": "Friday morning spot check",
+  "created_at": "2026-11-01T10:30:00Z",
+  "sample_size": 6,
+  "status": "open",
+  "checked": 2,
+  "matches": 1,
+  "entries": [
+    {
+      "slot_id": "A-01-1",
+      "ledger": {
+        "occupied": false,
+        "load_state": null,
+        "sku": null,
+        "label_text": null,
+        "damage": []
+      },
+      "truth": {
+        "occupied": true,
+        "load_state": null,
+        "sku": null,
+        "label_text": null,
+        "damage": []
+      },
+      "match": true,
+      "checked_by": "talha",
+      "checked_at": "2026-11-01T11:00:00Z"
+    },
+    {
+      "slot_id": "A-01-2",
+      "ledger": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-2002",
+        "label_text": "SKU-2002 LOT 2429 QTY 12",
+        "damage": []
+      },
+      "truth": {
+        "occupied": false,
+        "load_state": null,
+        "sku": null,
+        "label_text": null,
+        "damage": []
+      },
+      "match": false,
+      "checked_by": "talha",
+      "checked_at": "2026-11-01T11:00:00Z"
+    },
+    {
+      "slot_id": "A-02-1",
+      "ledger": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "label_text": "SKU-1001 LOT 2406 QTY 48",
+        "damage": []
+      },
+      "truth": null,
+      "match": null,
+      "checked_by": null,
+      "checked_at": null
+    },
+    {
+      "slot_id": "A-02-2",
+      "ledger": {
+        "occupied": true,
+        "load_state": "partial",
+        "sku": "SKU-3003",
+        "label_text": "SKU-3003 LOT 2459 QTY 12",
+        "damage": []
+      },
+      "truth": null,
+      "match": null,
+      "checked_by": null,
+      "checked_at": null
+    },
+    {
+      "slot_id": "A-03-1",
+      "ledger": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-3003",
+        "label_text": "SKU-3003 LOT 2405 QTY 48",
+        "damage": []
+      },
+      "truth": null,
+      "match": null,
+      "checked_by": null,
+      "checked_at": null
+    },
+    {
+      "slot_id": "A-03-2",
+      "ledger": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "label_text": "SKU-1001 LOT 2412 QTY 24",
+        "damage": []
+      },
+      "truth": null,
+      "match": null,
+      "checked_by": null,
+      "checked_at": null
+    }
+  ]
+}

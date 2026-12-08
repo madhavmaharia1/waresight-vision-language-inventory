@@ -1,0 +1,38 @@
+[
+  {
+    "role": "vision",
+    "base_url": "http://localhost:8001/v1",
+    "model": "gemma-4-12B-it",
+    "status": "up",
+    "latency_ms": 41,
+    "served_models": [
+      "gemma-4-12B-it"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "max_tokens": 1200,
+    "thinking": "off",
+    "last_checked_at": "2026-11-01T14:00:00Z",
+    "error": null
+  },
+  {
+    "role": "agent",
+    "base_url": "http://localhost:8002/v1",
+    "model": "qwen3.8-27b",
+    "status": "down",
+    "latency_ms": null,
+    "served_models": [],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "max_tokens": 1500,
+    "thinking": "off",
+    "last_checked_at": "2026-11-01T14:00:00Z",
+    "error": "APIConnectionError: Connection error."
+  }
+]

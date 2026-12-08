@@ -1,0 +1,15 @@
+{
+  "n_paired": 400,
+  "A": "base_val",
+  "B": "tuned_val",
+  "exact_A": 0.465,
+  "exact_B": 0.6625,
+  "only_B_right": 146,
+  "only_A_right": 67,
+  "mcnemar_exact_p": 0.0,
+  "mae_improvement_B_over_A": 0.2875,
+  "mae_improvement_ci95": [
+    0.165,
+    0.41
+  ]
+}

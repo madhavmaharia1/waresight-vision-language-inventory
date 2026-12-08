@@ -1,0 +1,98 @@
+[
+  {
+    "id": "val_00000",
+    "gt": 5,
+    "pred": 3,
+    "kind": "positive",
+    "raw": "{\"pallet_count\": 3}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00000.jpg"
+  },
+  {
+    "id": "val_00001",
+    "gt": 0,
+    "pred": 1,
+    "kind": "confuser",
+    "raw": "{\"pallet_count\": 1}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00001.jpg"
+  },
+  {
+    "id": "val_00003",
+    "gt": 2,
+    "pred": 3,
+    "kind": "positive",
+    "raw": "{\"pallet_count\": 3}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00003.jpg"
+  },
+  {
+    "id": "val_00005",
+    "gt": 1,
+    "pred": 3,
+    "kind": "positive",
+    "raw": "{\"pallet_count\": 3}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00005.jpg"
+  },
+  {
+    "id": "val_00014",
+    "gt": 5,
+    "pred": 4,
+    "kind": "positive",
+    "raw": "{\"pallet_count\": 4}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00014.jpg"
+  },
+  {
+    "id": "val_00017",
+    "gt": 1,
+    "pred": 2,
+    "kind": "positive",
+    "raw": "{\"pallet_count\": 2}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00017.jpg"
+  },
+  {
+    "id": "val_00025",
+    "gt": 0,
+    "pred": 1,
+    "kind": "background",
+    "raw": "{\"pallet_count\": 1}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00025.jpg"
+  },
+  {
+    "id": "val_00029",
+    "gt": 1,
+    "pred": 0,
+    "kind": "positive",
+    "raw": "{\"pallet_count\": 0}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00029.jpg"
+  },
+  {
+    "id": "val_00037",
+    "gt": 2,
+    "pred": 4,
+    "kind": "positive",
+    "raw": "{\"pallet_count\": 4}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00037.jpg"
+  },
+  {
+    "id": "val_00038",
+    "gt": 1,
+    "pred": null,
+    "kind": "positive",
+    "raw": "I think there are some",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00038.jpg"
+  },
+  {
+    "id": "val_00042",
+    "gt": 4,
+    "pred": 5,
+    "kind": "positive",
+    "raw": "{\"pallet_count\": 5}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00042.jpg"
+  },
+  {
+    "id": "val_00043",
+    "gt": 2,
+    "pred": 4,
+    "kind": "positive",
+    "raw": "{\"pallet_count\": 4}",
+    "image_url": "/api/v1/datasets/data_out/images/val/val_00043.jpg"
+  }
+]

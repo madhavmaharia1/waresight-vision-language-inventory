@@ -1,0 +1,705 @@
+{
+ "cam-A1": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1001",
+   "expected_sku": "SKU-1001"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1002",
+   "expected_sku": "SKU-1002"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1003",
+   "expected_sku": "SKU-1003"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1004",
+   "expected_sku": "SKU-1004"
+  }
+ },
+ "cam-A2": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2001",
+   "expected_sku": "SKU-2001"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2002",
+   "expected_sku": "SKU-2002"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2003",
+   "expected_sku": "SKU-2003"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2004",
+   "expected_sku": "SKU-2004"
+  }
+ },
+ "cam-A3": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-3001",
+   "expected_sku": "SKU-3001"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-3002",
+   "expected_sku": "SKU-3002"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-3003",
+   "expected_sku": "SKU-3003"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-3004",
+   "expected_sku": "SKU-3004"
+  }
+ },
+ "cam-A4": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-4001",
+   "expected_sku": "SKU-4001"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-4002",
+   "expected_sku": "SKU-4002"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-4003",
+   "expected_sku": "SKU-4005"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-4004",
+   "expected_sku": "SKU-4004"
+  }
+ },
+ "cam-A5": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-5001",
+   "expected_sku": "SKU-5001"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-5002",
+   "expected_sku": "SKU-5002"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-5003",
+   "expected_sku": "SKU-5003"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-5004",
+   "expected_sku": "SKU-5004"
+  }
+ },
+ "cam-A6": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-6001",
+   "expected_sku": "SKU-6001"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-6002",
+   "expected_sku": "SKU-6002"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-6003",
+   "expected_sku": "SKU-6003"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-6004",
+   "expected_sku": "SKU-6004"
+  }
+ },
+ "cam-A7": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-7001",
+   "expected_sku": "SKU-7001"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-7002",
+   "expected_sku": "SKU-7002"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-7003",
+   "expected_sku": "SKU-7003"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-7004",
+   "expected_sku": "SKU-7004"
+  }
+ },
+ "cam-A8": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-8001",
+   "expected_sku": "SKU-8001"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-8002",
+   "expected_sku": "SKU-8002"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-8003",
+   "expected_sku": "SKU-8003"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-8004",
+   "expected_sku": "SKU-8004"
+  }
+ },
+ "cam-B1": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1101",
+   "expected_sku": "SKU-1101"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1102",
+   "expected_sku": "SKU-1102"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1103",
+   "expected_sku": "SKU-1103"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1104",
+   "expected_sku": "SKU-1104"
+  }
+ },
+ "cam-B2": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1201",
+   "expected_sku": "SKU-1201"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1202",
+   "expected_sku": "SKU-1202"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1203",
+   "expected_sku": "SKU-1203"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1204",
+   "expected_sku": "SKU-1204"
+  }
+ },
+ "cam-B3": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1301",
+   "expected_sku": "SKU-1301"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1302",
+   "expected_sku": "SKU-1302"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1303",
+   "expected_sku": "SKU-1303"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1304",
+   "expected_sku": "SKU-1304"
+  }
+ },
+ "cam-B4": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1401",
+   "expected_sku": "SKU-1401"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1402",
+   "expected_sku": "SKU-1402"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1403",
+   "expected_sku": "SKU-1403"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1404",
+   "expected_sku": "SKU-1404"
+  }
+ },
+ "cam-B5": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1501",
+   "expected_sku": "SKU-1501"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1502",
+   "expected_sku": "SKU-1502"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1503",
+   "expected_sku": "SKU-1503"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1504",
+   "expected_sku": "SKU-1504"
+  }
+ },
+ "cam-B6": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1601",
+   "expected_sku": "SKU-1601"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1602",
+   "expected_sku": "SKU-1602"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1603",
+   "expected_sku": "SKU-1603"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1604",
+   "expected_sku": "SKU-1604"
+  }
+ },
+ "cam-B7": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1701",
+   "expected_sku": "SKU-1701"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1702",
+   "expected_sku": "SKU-1702"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1703",
+   "expected_sku": "SKU-1703"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1704",
+   "expected_sku": "SKU-1704"
+  }
+ },
+ "cam-B8": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1801",
+   "expected_sku": "SKU-1801"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1802",
+   "expected_sku": "SKU-1802"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-1803",
+   "expected_sku": "SKU-1803"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-9919",
+   "expected_sku": "SKU-1804"
+  }
+ },
+ "cam-C1": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2101",
+   "expected_sku": "SKU-2101"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2102",
+   "expected_sku": "SKU-2102"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2103",
+   "expected_sku": "SKU-2103"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2104",
+   "expected_sku": "SKU-2104"
+  }
+ },
+ "cam-C2": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2201",
+   "expected_sku": "SKU-2201"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2202",
+   "expected_sku": "SKU-2202"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2203",
+   "expected_sku": "SKU-2203"
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2204",
+   "expected_sku": "SKU-2204"
+  }
+ },
+ "cam-C3": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2301",
+   "expected_sku": "SKU-2301"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2302",
+   "expected_sku": "SKU-2302"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2303",
+   "expected_sku": "SKU-2303",
+   "damage": [
+    "torn_wrap",
+    "crushed_box"
+   ]
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2304",
+   "expected_sku": "SKU-2304"
+  }
+ },
+ "cam-C4": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2401",
+   "expected_sku": "SKU-2401"
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2402",
+   "expected_sku": "SKU-2402"
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2403",
+   "expected_sku": "SKU-2403",
+   "damage": [
+    "tilted_load"
+   ]
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "loaded",
+   "sku": "SKU-2404",
+   "expected_sku": "SKU-2404"
+  }
+ },
+ "cam-C5": {
+  "1": {
+   "occupied": false,
+   "load_state": null,
+   "damage": []
+  },
+  "2": {
+   "occupied": false,
+   "load_state": null,
+   "damage": []
+  },
+  "3": {
+   "occupied": false,
+   "load_state": null,
+   "damage": []
+  },
+  "4": {
+   "occupied": false,
+   "load_state": null,
+   "damage": []
+  }
+ },
+ "cam-C6": {
+  "1": {
+   "occupied": false,
+   "load_state": null,
+   "damage": []
+  },
+  "2": {
+   "occupied": false,
+   "load_state": null,
+   "damage": []
+  },
+  "3": {
+   "occupied": false,
+   "load_state": null,
+   "damage": []
+  },
+  "4": {
+   "occupied": false,
+   "load_state": null,
+   "damage": []
+  }
+ },
+ "cam-C7": {
+  "1": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  }
+ },
+ "cam-C8": {
+  "1": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  }
+ },
+ "cam-C9": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "damage": []
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "damage": []
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "damage": []
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  }
+ },
+ "cam-C10": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "damage": []
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "loaded",
+   "damage": []
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "loaded",
+   "damage": []
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  }
+ },
+ "cam-C11": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "damage": []
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  }
+ },
+ "cam-C12": {
+  "1": {
+   "occupied": true,
+   "load_state": "loaded",
+   "damage": []
+  },
+  "2": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "3": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  },
+  "4": {
+   "occupied": true,
+   "load_state": "empty_pallet",
+   "damage": []
+  }
+ }
+}

@@ -1,0 +1,1623 @@
+{
+  "summary": {
+    "model": "qwen3.5-9b",
+    "thinking_extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "max_image_side": 1280,
+    "max_tokens": 1200,
+    "images": 7,
+    "repeat": 5,
+    "median_latency_s": 6.73,
+    "max_latency_s": 14.62,
+    "all_consistent": false,
+    "mock": false,
+    "db": {
+      "slots": 7,
+      "slot_state": 7,
+      "observations": 33,
+      "events": 7
+    },
+    "db_status_counts": {
+      "committed": 7,
+      "unchanged": 26
+    }
+  },
+  "rows": [
+    {
+      "image": "waresight_001.jpg",
+      "reads_ok": "3/5",
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "consistent": true,
+      "median_latency_s": 12.89,
+      "prompt_tokens": 1469,
+      "completion_tokens": 322,
+      "first_reading": {
+        "pallet_count": 2,
+        "pallets": [
+          {
+            "load_state": "loaded",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": null,
+            "damage": [],
+            "legible": false,
+            "confidence": 0.65
+          },
+          {
+            "load_state": "loaded",
+            "label_text": "WARESIGHT SKU-0001 PALLET-001",
+            "sku": "SKU-0001",
+            "stack_layers": 4,
+            "damage": [],
+            "legible": true,
+            "confidence": 0.92
+          }
+        ],
+        "scene_confidence": 0.85,
+        "notes": "The image shows a warehouse aisle. On the left, there is a tall stack of goods wrapped in plastic. On the right, there is another stack of boxed goods, with one pallet clearly labeled. The aisle leads towards a red door at the far end."
+      },
+      "runs": [
+        {
+          "ok": false,
+          "latency_s": 16.21,
+          "attempts": 3,
+          "prompt_tokens": 1483,
+          "completion_tokens": 383,
+          "error": "1 validation error for SceneReading\nnotes\n  String should have at most 300 characters [type=string_too_long, input_value='The image shows a wareho...a red door can be seen.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_long"
+        },
+        {
+          "ok": false,
+          "latency_s": 15.65,
+          "attempts": 3,
+          "prompt_tokens": 1483,
+          "completion_tokens": 383,
+          "error": "1 validation error for SceneReading\nnotes\n  String should have at most 300 characters [type=string_too_long, input_value='The image shows a wareho...a red door can be seen.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_long"
+        },
+        {
+          "ok": true,
+          "latency_s": 14.62,
+          "attempts": 3,
+          "prompt_tokens": 1483,
+          "completion_tokens": 373,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.65
+              },
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0001 PALLET-001",
+                "sku": "SKU-0001",
+                "stack_layers": 4,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.92
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "The image shows a warehouse aisle. On the left, there is a tall stack of goods wrapped in plastic. On the right, there is another stack of boxed goods, with one pallet clearly labeled. The aisle leads towards a red door at the far end."
+          },
+          "tracker_status": "committed"
+        },
+        {
+          "ok": true,
+          "latency_s": 12.88,
+          "attempts": 3,
+          "prompt_tokens": 1469,
+          "completion_tokens": 322,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.65
+              },
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0001 PALLET-001",
+                "sku": "SKU-0001",
+                "stack_layers": 4,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.92
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "The image displays a warehouse aisle. On the left, a tall stack of goods is wrapped in plastic. On the right, a similar stack is visible with readable labels. The aisle floor is clean concrete."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 12.89,
+          "attempts": 3,
+          "prompt_tokens": 1469,
+          "completion_tokens": 322,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.65
+              },
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0001 PALLET-001",
+                "sku": "SKU-0001",
+                "stack_layers": 4,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.92
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "The image displays a warehouse aisle. On the left, a tall stack of goods is wrapped in plastic. On the right, a similar stack is visible with readable labels. The aisle floor is clean concrete."
+          },
+          "tracker_status": "unchanged"
+        }
+      ],
+      "expected_latency_s": 4.4
+    },
+    {
+      "image": "waresight_005.jpg",
+      "reads_ok": "5/5",
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "consistent": true,
+      "median_latency_s": 6.11,
+      "prompt_tokens": 997,
+      "completion_tokens": 250,
+      "first_reading": {
+        "pallet_count": 2,
+        "pallets": [
+          {
+            "load_state": "loaded",
+            "label_text": "WARESIGHT SKU-0005 PALLET-005",
+            "sku": "SKU-0005",
+            "stack_layers": 12,
+            "damage": [],
+            "legible": true,
+            "confidence": 0.98
+          },
+          {
+            "load_state": "loaded",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": 12,
+            "damage": [],
+            "legible": false,
+            "confidence": 0.95
+          }
+        ],
+        "scene_confidence": 0.96,
+        "notes": "Two tall stacks of black crates on wooden pallets. The left stack has a clear label 'SKU-0005'. The right stack is identical but lacks a visible label. A red fire door and yellow carts are visible in the background."
+      },
+      "runs": [
+        {
+          "ok": true,
+          "latency_s": 5.99,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 250,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0005 PALLET-005",
+                "sku": "SKU-0005",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.98
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.95
+              }
+            ],
+            "scene_confidence": 0.96,
+            "notes": "Two tall stacks of black crates on wooden pallets. The left stack has a clear label 'SKU-0005'. The right stack is identical but lacks a visible label. A red fire door and yellow carts are visible in the background."
+          },
+          "tracker_status": "committed"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.12,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 250,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0005 PALLET-005",
+                "sku": "SKU-0005",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.98
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.95
+              }
+            ],
+            "scene_confidence": 0.96,
+            "notes": "Two tall stacks of black crates on wooden pallets. The left stack has a clear label 'SKU-0005'. The right stack is identical but lacks a visible label. A red fire door and yellow carts are visible in the background."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.12,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 250,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0005 PALLET-005",
+                "sku": "SKU-0005",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.98
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.95
+              }
+            ],
+            "scene_confidence": 0.96,
+            "notes": "Two tall stacks of black crates on wooden pallets. The left stack has a clear label 'SKU-0005'. The right stack is identical but lacks a visible label. A red fire door and yellow carts are visible in the background."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 5.91,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 250,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0005 PALLET-005",
+                "sku": "SKU-0005",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.98
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.95
+              }
+            ],
+            "scene_confidence": 0.96,
+            "notes": "Two tall stacks of black crates on wooden pallets. The left stack has a clear label 'SKU-0005'. The right stack is identical but lacks a visible label. A red fire door and yellow carts are visible in the background."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.11,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 250,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0005 PALLET-005",
+                "sku": "SKU-0005",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.98
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.95
+              }
+            ],
+            "scene_confidence": 0.96,
+            "notes": "Two tall stacks of black crates on wooden pallets. The left stack has a clear label 'SKU-0005'. The right stack is identical but lacks a visible label. A red fire door and yellow carts are visible in the background."
+          },
+          "tracker_status": "unchanged"
+        }
+      ],
+      "expected_latency_s": 3.3
+    },
+    {
+      "image": "waresight_014.jpg",
+      "reads_ok": "5/5",
+      "counts": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "consistent": false,
+      "median_latency_s": 8.05,
+      "prompt_tokens": 997,
+      "completion_tokens": 334,
+      "first_reading": {
+        "pallet_count": 4,
+        "pallets": [
+          {
+            "load_state": "loaded",
+            "label_text": "WARESIGHT SKU-0014 PALLET-014",
+            "sku": "SKU-0014",
+            "stack_layers": 12,
+            "damage": [],
+            "legible": true,
+            "confidence": 0.95
+          },
+          {
+            "load_state": "loaded",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": 12,
+            "damage": [],
+            "legible": false,
+            "confidence": 0.85
+          },
+          {
+            "load_state": "loaded",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": 12,
+            "damage": [],
+            "legible": false,
+            "confidence": 0.75
+          },
+          {
+            "load_state": "loaded",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": 12,
+            "damage": [],
+            "legible": false,
+            "confidence": 0.65
+          }
+        ],
+        "scene_confidence": 0.85,
+        "notes": "Warehouse aisle with multiple pallets of stacked black crates on the left. A forklift is visible in the distance. The first pallet has a clear label."
+      },
+      "runs": [
+        {
+          "ok": true,
+          "latency_s": 8.06,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 390,
+          "error": null,
+          "reading": {
+            "pallet_count": 4,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0014 PALLET-014",
+                "sku": "SKU-0014",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.75
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.65
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "Warehouse aisle with multiple pallets of stacked black crates on the left. A forklift is visible in the distance. The first pallet has a clear label."
+          },
+          "tracker_status": "committed"
+        },
+        {
+          "ok": true,
+          "latency_s": 8.06,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 390,
+          "error": null,
+          "reading": {
+            "pallet_count": 4,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0014 PALLET-014",
+                "sku": "SKU-0014",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.75
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.65
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "Warehouse aisle with multiple pallets of stacked black crates on the left. A forklift is visible in the distance. The first pallet has a clear label."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 8.05,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 390,
+          "error": null,
+          "reading": {
+            "pallet_count": 4,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0014 PALLET-014",
+                "sku": "SKU-0014",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.75
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 12,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.65
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "Warehouse aisle with multiple pallets of stacked black crates on the left. A forklift is visible in the distance. The first pallet has a clear label."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.73,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 334,
+          "error": null,
+          "reading": {
+            "pallet_count": 3,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0014 PALLET-014",
+                "sku": "SKU-0014",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 8,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.7
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 6,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "The image shows a warehouse aisle with three distinct pallet stacks on the left side. The first stack has a clear white label overlay. The other two stacks are further back and less distinct. A forklift is visible in the background on the right."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.59,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 334,
+          "error": null,
+          "reading": {
+            "pallet_count": 3,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0014 PALLET-014",
+                "sku": "SKU-0014",
+                "stack_layers": 12,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 8,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.7
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 6,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "The image shows a warehouse aisle with three distinct pallet stacks on the left side. The first stack has a clear white label overlay. The other two stacks are further back and less distinct. A forklift is visible in the background on the right."
+          },
+          "tracker_status": "unchanged"
+        }
+      ],
+      "expected_latency_s": 4.14
+    },
+    {
+      "image": "waresight_019.jpg",
+      "reads_ok": "5/5",
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "consistent": true,
+      "median_latency_s": 6.4,
+      "prompt_tokens": 997,
+      "completion_tokens": 265,
+      "first_reading": {
+        "pallet_count": 2,
+        "pallets": [
+          {
+            "load_state": "loaded",
+            "label_text": "WARESIGHT SKU-0019 PALLET-019",
+            "sku": "SKU-0019",
+            "stack_layers": null,
+            "damage": [],
+            "legible": true,
+            "confidence": 0.85
+          },
+          {
+            "load_state": "loaded",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": null,
+            "damage": [],
+            "legible": false,
+            "confidence": 0.6
+          }
+        ],
+        "scene_confidence": 0.75,
+        "notes": "The image shows a warehouse aisle with two forklifts in the center. On the left, there is a tall stack of black crates on a pallet with a clear label 'WARESIGHT SKU-0019'. Next to it is another pallet with a mixed load of boxes and shrink wrap; the label is not readable due to distance and blur."
+      },
+      "runs": [
+        {
+          "ok": true,
+          "latency_s": 6.36,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 283,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0019 PALLET-019",
+                "sku": "SKU-0019",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              }
+            ],
+            "scene_confidence": 0.75,
+            "notes": "The image shows a warehouse aisle with two forklifts in the center. On the left, there is a tall stack of black crates on a pallet with a clear label 'WARESIGHT SKU-0019'. Next to it is another pallet with a mixed load of boxes and shrink wrap; the label is not readable due to distance and blur."
+          },
+          "tracker_status": "committed"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.54,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 283,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0019 PALLET-019",
+                "sku": "SKU-0019",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              }
+            ],
+            "scene_confidence": 0.75,
+            "notes": "The image shows a warehouse aisle with two forklifts in the center. On the left, there is a tall stack of black crates on a pallet with a clear label 'WARESIGHT SKU-0019'. Next to it is another pallet with a mixed load of boxes and shrink wrap; the label is not readable due to distance and blur."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.4,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 283,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0019 PALLET-019",
+                "sku": "SKU-0019",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              }
+            ],
+            "scene_confidence": 0.75,
+            "notes": "The image shows a warehouse aisle with two forklifts in the center. On the left, there is a tall stack of black crates on a pallet with a clear label 'WARESIGHT SKU-0019'. Next to it is another pallet with a mixed load of boxes and shrink wrap; the label is not readable due to distance and blur."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.73,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 283,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0019 PALLET-019",
+                "sku": "SKU-0019",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              }
+            ],
+            "scene_confidence": 0.75,
+            "notes": "The image shows a warehouse aisle with two forklifts in the center. On the left, there is a tall stack of black crates on a pallet with a clear label 'WARESIGHT SKU-0019'. Next to it is another pallet with a mixed load of boxes and shrink wrap; the label is not readable due to distance and blur."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 5.67,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 265,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0019 PALLET-019",
+                "sku": "SKU-0019",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              }
+            ],
+            "scene_confidence": 0.75,
+            "notes": "The image shows a warehouse aisle with two forklifts in the center. On the left, there is a tall stack of black crates on a pallet with a clear white label overlay. Next to it is a smaller, wrapped pallet load. The scene is slightly blurry."
+          },
+          "tracker_status": "unchanged"
+        }
+      ],
+      "expected_latency_s": 3.45
+    },
+    {
+      "image": "waresight_051.jpg",
+      "reads_ok": "5/5",
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "consistent": true,
+      "median_latency_s": 12.1,
+      "prompt_tokens": 1417,
+      "completion_tokens": 314,
+      "first_reading": {
+        "pallet_count": 2,
+        "pallets": [
+          {
+            "load_state": "empty_pallet",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": null,
+            "damage": [],
+            "legible": true,
+            "confidence": 0.65
+          },
+          {
+            "load_state": "loaded",
+            "label_text": "WARESIGHT SKU-0051 PALLET-051",
+            "sku": "SKU-0051",
+            "stack_layers": 4,
+            "damage": [
+              "tilted_load"
+            ],
+            "legible": true,
+            "confidence": 0.75
+          }
+        ],
+        "scene_confidence": 0.8,
+        "notes": "The image is slightly blurry and taken from a distance. There are several large white containers or bins lined up on the right side of the aisle."
+      },
+      "runs": [
+        {
+          "ok": true,
+          "latency_s": 12.1,
+          "attempts": 3,
+          "prompt_tokens": 1403,
+          "completion_tokens": 302,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.65
+              },
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0051 PALLET-051",
+                "sku": "SKU-0051",
+                "stack_layers": 4,
+                "damage": [
+                  "tilted_load"
+                ],
+                "legible": true,
+                "confidence": 0.75
+              }
+            ],
+            "scene_confidence": 0.8,
+            "notes": "The image is slightly blurry and taken from a distance. There are several large white containers or bins lined up on the right side of the aisle."
+          },
+          "tracker_status": "committed"
+        },
+        {
+          "ok": true,
+          "latency_s": 12.77,
+          "attempts": 3,
+          "prompt_tokens": 1403,
+          "completion_tokens": 302,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.65
+              },
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0051 PALLET-051",
+                "sku": "SKU-0051",
+                "stack_layers": 4,
+                "damage": [
+                  "tilted_load"
+                ],
+                "legible": true,
+                "confidence": 0.75
+              }
+            ],
+            "scene_confidence": 0.8,
+            "notes": "The image is slightly blurry and taken from a distance. There are several large white containers or bins lined up on the right side of the aisle."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 12.66,
+          "attempts": 3,
+          "prompt_tokens": 1403,
+          "completion_tokens": 302,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.65
+              },
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0051 PALLET-051",
+                "sku": "SKU-0051",
+                "stack_layers": 4,
+                "damage": [
+                  "tilted_load"
+                ],
+                "legible": true,
+                "confidence": 0.75
+              }
+            ],
+            "scene_confidence": 0.8,
+            "notes": "The image is slightly blurry and taken from a distance. There are several large white containers or bins lined up on the right side of the aisle."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 11.96,
+          "attempts": 3,
+          "prompt_tokens": 1403,
+          "completion_tokens": 302,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.65
+              },
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0051 PALLET-051",
+                "sku": "SKU-0051",
+                "stack_layers": 4,
+                "damage": [
+                  "tilted_load"
+                ],
+                "legible": true,
+                "confidence": 0.75
+              }
+            ],
+            "scene_confidence": 0.8,
+            "notes": "The image is slightly blurry and taken from a distance. There are several large white containers or bins lined up on the right side of the aisle."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 12.06,
+          "attempts": 3,
+          "prompt_tokens": 1417,
+          "completion_tokens": 314,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.65
+              },
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0051 PALLET-051",
+                "sku": "SKU-0051",
+                "stack_layers": 4,
+                "damage": [
+                  "tilted_load"
+                ],
+                "legible": true,
+                "confidence": 0.85
+              }
+            ],
+            "scene_confidence": 0.75,
+            "notes": "The image is blurry and has motion blur. The scene shows a warehouse aisle with empty blue pallets on the left, a stack of crates on a pallet in the center, and a row of white storage units or cabinets on the right."
+          },
+          "tracker_status": "unchanged"
+        }
+      ],
+      "expected_latency_s": 4.27
+    },
+    {
+      "image": "waresight_056.jpg",
+      "reads_ok": "5/5",
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "consistent": true,
+      "median_latency_s": 6.52,
+      "prompt_tokens": 1375,
+      "completion_tokens": 242,
+      "first_reading": {
+        "pallet_count": 2,
+        "pallets": [
+          {
+            "load_state": "empty_pallet",
+            "label_text": "WARESIGHT SKU-0056 PALLETS-098",
+            "sku": "SKU-0056",
+            "stack_layers": null,
+            "damage": [],
+            "legible": true,
+            "confidence": 0.95
+          },
+          {
+            "load_state": "empty_pallet",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": null,
+            "damage": [],
+            "legible": false,
+            "confidence": 0.7
+          }
+        ],
+        "scene_confidence": 0.85,
+        "notes": "The image shows a warehouse aisle with two distinct stacks of empty pallets on the left side. The stack in the foreground has a clear white label attached to it. A forklift is visible further down the aisle carrying a load of black plastic crates. Two workers are walking away from the camera."
+      },
+      "runs": [
+        {
+          "ok": true,
+          "latency_s": 6.42,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 277,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": "WARESIGHT SKU-0056 PALLETS-098",
+                "sku": "SKU-0056",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.7
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "The image shows a warehouse aisle with two distinct stacks of empty pallets on the left side. The stack in the foreground has a clear white label attached to it. A forklift is visible further down the aisle carrying a load of black plastic crates. Two workers are walking away from the camera."
+          },
+          "tracker_status": "committed"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.52,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 277,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": "WARESIGHT SKU-0056 PALLETS-098",
+                "sku": "SKU-0056",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.7
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "The image shows a warehouse aisle with two distinct stacks of empty pallets on the left side. The stack in the foreground has a clear white label attached to it. A forklift is visible further down the aisle carrying a load of black plastic crates. Two workers are walking away from the camera."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.53,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 277,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": "WARESIGHT SKU-0056 PALLETS-098",
+                "sku": "SKU-0056",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.7
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "The image shows a warehouse aisle with two distinct stacks of empty pallets on the left side. The stack in the foreground has a clear white label attached to it. A forklift is visible further down the aisle carrying a load of black plastic crates. Two workers are walking away from the camera."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.52,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 277,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": "WARESIGHT SKU-0056 PALLETS-098",
+                "sku": "SKU-0056",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.7
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "The image shows a warehouse aisle with two distinct stacks of empty pallets on the left side. The stack in the foreground has a clear white label attached to it. A forklift is visible further down the aisle carrying a load of black plastic crates. Two workers are walking away from the camera."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 10.82,
+          "attempts": 3,
+          "prompt_tokens": 1375,
+          "completion_tokens": 242,
+          "error": null,
+          "reading": {
+            "pallet_count": 2,
+            "pallets": [
+              {
+                "load_state": "empty_pallet",
+                "label_text": "WARESIGHT SKU-0056 PALLETS-098",
+                "sku": "SKU-0056",
+                "stack_layers": null,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.95
+              },
+              {
+                "load_state": "empty_pallet",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": null,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.7
+              }
+            ],
+            "scene_confidence": 0.85,
+            "notes": "Warehouse aisle with two stacks of empty pallets on the left. A forklift is transporting a load in the center."
+          },
+          "tracker_status": "unchanged"
+        }
+      ],
+      "expected_latency_s": 3.52
+    },
+    {
+      "image": "waresight_097.jpg",
+      "reads_ok": "5/5",
+      "counts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "consistent": true,
+      "median_latency_s": 7.13,
+      "prompt_tokens": 997,
+      "completion_tokens": 326,
+      "first_reading": {
+        "pallet_count": 3,
+        "pallets": [
+          {
+            "load_state": "loaded",
+            "label_text": "WARESIGHT SKU-0097 PALLET-097",
+            "sku": "SKU-0097",
+            "stack_layers": 4,
+            "damage": [],
+            "legible": true,
+            "confidence": 0.85
+          },
+          {
+            "load_state": "loaded",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": 3,
+            "damage": [],
+            "legible": false,
+            "confidence": 0.6
+          },
+          {
+            "load_state": "loaded",
+            "label_text": null,
+            "sku": null,
+            "stack_layers": 3,
+            "damage": [],
+            "legible": false,
+            "confidence": 0.55
+          }
+        ],
+        "scene_confidence": 0.7,
+        "notes": "The image is blurry and has motion blur, making precise counting of the pallets on the right difficult. The first pallet is clearly visible with a readable label. The second and third are partially obscured by plastic wrap and distance."
+      },
+      "runs": [
+        {
+          "ok": true,
+          "latency_s": 7.03,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 326,
+          "error": null,
+          "reading": {
+            "pallet_count": 3,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0097 PALLET-097",
+                "sku": "SKU-0097",
+                "stack_layers": 4,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.55
+              }
+            ],
+            "scene_confidence": 0.7,
+            "notes": "The image is blurry and has motion blur, making precise counting of the pallets on the right difficult. The first pallet is clearly visible with a readable label. The second and third are partially obscured by plastic wrap and distance."
+          },
+          "tracker_status": "committed"
+        },
+        {
+          "ok": true,
+          "latency_s": 7.13,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 326,
+          "error": null,
+          "reading": {
+            "pallet_count": 3,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0097 PALLET-097",
+                "sku": "SKU-0097",
+                "stack_layers": 4,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.55
+              }
+            ],
+            "scene_confidence": 0.7,
+            "notes": "The image is blurry and has motion blur, making precise counting of the pallets on the right difficult. The first pallet is clearly visible with a readable label. The second and third are partially obscured by plastic wrap and distance."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 7.24,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 326,
+          "error": null,
+          "reading": {
+            "pallet_count": 3,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0097 PALLET-097",
+                "sku": "SKU-0097",
+                "stack_layers": 4,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.55
+              }
+            ],
+            "scene_confidence": 0.7,
+            "notes": "The image is blurry and has motion blur, making precise counting of the pallets on the right difficult. The first pallet is clearly visible with a readable label. The second and third are partially obscured by plastic wrap and distance."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 7.14,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 326,
+          "error": null,
+          "reading": {
+            "pallet_count": 3,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0097 PALLET-097",
+                "sku": "SKU-0097",
+                "stack_layers": 4,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.55
+              }
+            ],
+            "scene_confidence": 0.7,
+            "notes": "The image is blurry and has motion blur, making precise counting of the pallets on the right difficult. The first pallet is clearly visible with a readable label. The second and third are partially obscured by plastic wrap and distance."
+          },
+          "tracker_status": "unchanged"
+        },
+        {
+          "ok": true,
+          "latency_s": 6.63,
+          "attempts": 2,
+          "prompt_tokens": 997,
+          "completion_tokens": 326,
+          "error": null,
+          "reading": {
+            "pallet_count": 3,
+            "pallets": [
+              {
+                "load_state": "loaded",
+                "label_text": "WARESIGHT SKU-0097 PALLET-097",
+                "sku": "SKU-0097",
+                "stack_layers": 4,
+                "damage": [],
+                "legible": true,
+                "confidence": 0.85
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.6
+              },
+              {
+                "load_state": "loaded",
+                "label_text": null,
+                "sku": null,
+                "stack_layers": 3,
+                "damage": [],
+                "legible": false,
+                "confidence": 0.55
+              }
+            ],
+            "scene_confidence": 0.7,
+            "notes": "The image is blurry and has motion blur, making precise counting of the pallets on the right difficult. The first pallet is clearly visible with a readable label. The second and third are partially obscured by plastic wrap and distance."
+          },
+          "tracker_status": "unchanged"
+        }
+      ],
+      "expected_latency_s": 4.06
+    }
+  ]
+}

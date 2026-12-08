@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "event_id": 8,
+      "ts": "2026-11-01T06:07:00Z",
+      "slot_id": "B-01-1",
+      "zone_id": "zone-B",
+      "type": "BASELINE",
+      "severity": "info",
+      "detail": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-4004"
+      },
+      "obs_id": 7,
+      "simulated": true
+    },
+    {
+      "event_id": 7,
+      "ts": "2026-11-01T06:06:00Z",
+      "slot_id": "A-03-2",
+      "zone_id": "zone-A",
+      "type": "BASELINE",
+      "severity": "info",
+      "detail": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-1001"
+      },
+      "obs_id": 6,
+      "simulated": true
+    },
+    {
+      "event_id": 6,
+      "ts": "2026-11-01T06:05:00Z",
+      "slot_id": "A-03-1",
+      "zone_id": "zone-A",
+      "type": "BASELINE",
+      "severity": "info",
+      "detail": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-3003"
+      },
+      "obs_id": 5,
+      "simulated": true
+    },
+    {
+      "event_id": 5,
+      "ts": "2026-11-01T06:04:00Z",
+      "slot_id": "A-02-2",
+      "zone_id": "zone-A",
+      "type": "BASELINE",
+      "severity": "info",
+      "detail": {
+        "occupied": false,
+        "load_state": null,
+        "sku": null
+      },
+      "obs_id": 4,
+      "simulated": true
+    },
+    {
+      "event_id": 4,
+      "ts": "2026-11-01T06:03:00Z",
+      "slot_id": "A-02-1",
+      "zone_id": "zone-A",
+      "type": "WRONG_LOCATION",
+      "severity": "warn",
+      "detail": {
+        "expected": "SKU-2002",
+        "found": "SKU-1001"
+      },
+      "obs_id": 3,
+      "simulated": true
+    },
+    {
+      "event_id": 3,
+      "ts": "2026-11-01T06:03:00Z",
+      "slot_id": "A-02-1",
+      "zone_id": "zone-A",
+      "type": "BASELINE",
+      "severity": "info",
+      "detail": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-1001"
+      },
+      "obs_id": 3,
+      "simulated": true
+    },
+    {
+      "event_id": 2,
+      "ts": "2026-11-01T06:02:00Z",
+      "slot_id": "A-01-2",
+      "zone_id": "zone-A",
+      "type": "BASELINE",
+      "severity": "info",
+      "detail": {
+        "occupied": true,
+        "load_state": "loaded",
+        "sku": "SKU-2002"
+      },
+      "obs_id": 2,
+      "simulated": true
+    },
+    {
+      "event_id": 1,
+      "ts": "2026-11-01T06:01:00Z",
+      "slot_id": "A-01-1",
+      "zone_id": "zone-A",
+      "type": "BASELINE",
+      "severity": "info",
+      "detail": {
+        "occupied": false,
+        "load_state": null,
+        "sku": null
+      },
+      "obs_id": 1,
+      "simulated": true
+    }
+  ],
+  "next_cursor": null
+}

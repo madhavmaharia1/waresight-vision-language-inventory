@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "delivery_id": 9,
+      "rule_id": "rule-1",
+      "event_id": 3,
+      "channel": "in_app",
+      "status": "sent",
+      "detail": null,
+      "ts": "2026-11-01T13:40:01Z"
+    },
+    {
+      "delivery_id": 8,
+      "rule_id": "rule-1",
+      "event_id": 3,
+      "channel": "slack",
+      "status": "suppressed_shadow",
+      "detail": "rollout_mode=shadow at the time",
+      "ts": "2026-11-01T13:40:01Z"
+    },
+    {
+      "delivery_id": 7,
+      "rule_id": "rule-1",
+      "event_id": 6,
+      "channel": "slack",
+      "status": "failed",
+      "detail": "HTTP 404 from webhook",
+      "ts": "2026-11-01T12:20:02Z"
+    }
+  ],
+  "next_cursor": null
+}

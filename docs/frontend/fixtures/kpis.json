@@ -1,0 +1,40 @@
+{
+  "ledger_accuracy": {
+    "current": 0.92,
+    "audits": 3,
+    "series": [
+      {
+        "t": "2026-10-28T10:00:00Z",
+        "value": 0.83,
+        "audit_id": "aud-a"
+      },
+      {
+        "t": "2026-10-30T10:00:00Z",
+        "value": 0.88,
+        "audit_id": "aud-b"
+      },
+      {
+        "t": "2026-11-01T10:00:00Z",
+        "value": 0.92,
+        "audit_id": "aud-c"
+      }
+    ]
+  },
+  "time_to_locate": {
+    "chat_median_s": 14.0,
+    "manual_median_s": 190.0,
+    "n_chat": 8,
+    "n_manual": 5
+  },
+  "review_queue_rate": {
+    "value": 0.07,
+    "window_days": 7
+  },
+  "alert_rejection_rate": {
+    "value": 0.12,
+    "note": "alerts marked 'not useful' by staff"
+  },
+  "mis_slotted_found": 4,
+  "damage_flagged": 3,
+  "baseline_note": "FIXTURE VALUES. Real baselines come from the pilot (report Section 3.7)."
+}

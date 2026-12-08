@@ -1,0 +1,29 @@
+{
+ "slots": 112,
+ "occupancy_correct": 111,
+ "occupancy_accuracy": 0.9911,
+ "load_state_correct": 103,
+ "load_state_accuracy": 0.9904,
+ "damage": {
+  "scored": 26,
+  "detected": 2,
+  "missed": 0,
+  "false_alarms": 0,
+  "clean_correct": 24
+ },
+ "confusion": {
+  "occupied->occupied": 103,
+  "occupied->unknown": 1,
+  "empty->empty": 8
+ },
+ "mismatches": [
+  {
+   "camera": "cam-B8",
+   "slot": "4",
+   "expected": "occupied/loaded",
+   "got": "unknown/-",
+   "occupancy_ok": false,
+   "load_ok": false
+  }
+ ]
+}

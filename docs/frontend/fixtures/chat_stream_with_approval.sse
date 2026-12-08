@@ -1,0 +1,20 @@
+id: 1
+event: message.start
+data: {"conversation_id": "conv-3", "message_id": 6, "model": "qwen3.8-27b"}
+
+id: 2
+event: tool.call
+data: {"call_id": "call_9", "name": "request_fresh_reading", "arguments": {"slot_id": "A-03-1"}, "level": "L1", "requires_approval": true}
+
+id: 3
+event: approval.request
+data: {"approval_id": "appr-1", "action": "request_fresh_reading", "args": {"slot_id": "A-03-1"}, "level": "L1", "summary": "Re-read slot A-03-1 from the latest stored frame of cam-A1"}
+
+id: 4
+event: token
+data: {"delta": "I asked for a fresh reading of A-03-1. Approve it to continue."}
+
+id: 5
+event: message.end
+data: {"message_id": 6, "finish_reason": "awaiting_approval", "usage": {"prompt_tokens": 840, "completion_tokens": 33}, "references": [{"type": "slot", "id": "A-03-1"}]}
+

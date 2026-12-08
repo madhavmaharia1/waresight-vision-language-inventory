@@ -1,0 +1,7 @@
+{
+  "user_id": "u-1",
+  "username": "talha",
+  "role": "admin",
+  "csrf_token": "fixture-csrf-token",
+  "auth_mode": "local"
+}

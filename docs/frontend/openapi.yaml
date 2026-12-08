@@ -1,0 +1,5647 @@
+openapi: 3.0.3
+info:
+  title: WareSight API
+  version: 1.0.0
+  description: Contract between the WareSight backend and the web frontend. JSON is snake_case. Times are ISO 8601 UTC. List endpoints use cursor
+    pagination. Errors are RFC 9457 problem+json. x-required-role gives the minimum role. x-permission-level is the agent permission level of
+    the action (L0 read, L1 side effect, L2 write).
+servers:
+- url: /api/v1
+tags:
+- name: system
+- name: auth
+- name: overview
+- name: zones
+- name: cameras
+- name: slots
+- name: events
+- name: review
+- name: skus
+- name: jobs
+- name: stream
+- name: chat
+- name: alerts
+- name: audit
+- name: evaluation
+- name: annotation
+- name: demo
+paths:
+  /alert-deliveries:
+    get:
+      operationId: listAlertDeliveries
+      tags:
+      - alerts
+      summary: Delivery log including suppressed ones
+      x-required-role: operator
+      parameters:
+      - &id002
+        name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      - &id003
+        name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+        description: opaque cursor from next_cursor
+      security: &id001
+      - cookieAuth: []
+      - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AlertDelivery'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /alert-rules:
+    get:
+      operationId: listAlertRules
+      tags:
+      - alerts
+      summary: Alert rules
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AlertRule'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: createAlertRule
+      tags:
+      - alerts
+      summary: Create a rule
+      x-required-role: admin
+      x-permission-level: L2
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                enabled:
+                  type: boolean
+                match: &id006
+                  type: object
+                  properties:
+                    event_types:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/EventType'
+                    severities:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Severity'
+                    zone_ids:
+                      type: array
+                      items:
+                        type: string
+                    skus:
+                      type: array
+                      items:
+                        type: string
+                  additionalProperties: false
+                channels: &id007
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                    - in_app
+                    - slack
+                cooldown_s:
+                  type: integer
+              additionalProperties: false
+              required:
+              - name
+              - enabled
+              - match
+              - channels
+              - cooldown_s
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRule'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /alert-rules/{rule_id}:
+    put:
+      operationId: updateAlertRule
+      tags:
+      - alerts
+      summary: Update a rule
+      x-required-role: admin
+      x-permission-level: L2
+      parameters:
+      - name: rule_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertRule'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRule'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: deleteAlertRule
+      tags:
+      - alerts
+      summary: Delete a rule
+      x-required-role: admin
+      x-permission-level: L2
+      parameters:
+      - name: rule_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /annotation/items/{item_id}:
+    put:
+      operationId: saveAnnotationItem
+      tags:
+      - annotation
+      summary: Save labels for an item
+      x-required-role: operator
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pallet_count:
+                  type: integer
+                  minimum: 0
+                pallets: &id008
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      load_state:
+                        $ref: '#/components/schemas/LoadState'
+                      label_text:
+                        type: string
+                        nullable: true
+                      sku:
+                        type: string
+                        nullable: true
+                      damage:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/DamageFlag'
+                      legible:
+                        type: boolean
+                    additionalProperties: false
+                    required:
+                    - load_state
+                    - label_text
+                    - sku
+                    - damage
+                    - legible
+                notes:
+                  type: string
+              additionalProperties: false
+              required:
+              - pallet_count
+              - pallets
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnnotationItem'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: deleteAnnotationItem
+      tags:
+      - annotation
+      summary: Remove an item
+      x-required-role: operator
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /annotation/sets:
+    get:
+      operationId: listAnnotationSets
+      tags:
+      - annotation
+      summary: Hand-labelled evaluation sets
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AnnotationSet'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: createAnnotationSet
+      tags:
+      - annotation
+      summary: Create a set
+      x-required-role: operator
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+              additionalProperties: false
+              required:
+              - name
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnnotationSet'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /annotation/sets/{set_id}/export:
+    get:
+      operationId: exportAnnotationSet
+      tags:
+      - annotation
+      summary: Download labels as JSONL
+      x-required-role: viewer
+      parameters:
+      - name: format
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - counts
+          - full
+        description: counts = eval_crops.py row format; full = per-pallet fields
+      - name: set_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/x-ndjson:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /annotation/sets/{set_id}/items:
+    get:
+      operationId: listAnnotationItems
+      tags:
+      - annotation
+      summary: Items in a set
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      - name: annotated
+        in: query
+        required: false
+        schema:
+          type: boolean
+      - name: set_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AnnotationItem'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: addAnnotationItem
+      tags:
+      - annotation
+      summary: Add an image (upload) or reuse a stored observation
+      x-required-role: operator
+      parameters:
+      - name: set_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                obs_id:
+                  type: integer
+              additionalProperties: false
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnnotationItem'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /api-keys:
+    get:
+      operationId: listApiKeys
+      tags:
+      - auth
+      summary: List API keys (secrets never returned)
+      x-required-role: admin
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApiKey'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: createApiKey
+      tags:
+      - auth
+      summary: Create an API key; the secret is shown once
+      x-required-role: admin
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                role:
+                  $ref: '#/components/schemas/Role'
+              additionalProperties: false
+              required:
+              - name
+              - role
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiKey'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /api-keys/{key_id}:
+    delete:
+      operationId: revokeApiKey
+      tags:
+      - auth
+      summary: Revoke an API key
+      x-required-role: admin
+      parameters:
+      - name: key_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /audit-log:
+    get:
+      operationId: listAuditLog
+      tags:
+      - auth
+      summary: Who changed what
+      x-required-role: admin
+      parameters:
+      - *id002
+      - *id003
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AuditLogEntry'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /audits:
+    get:
+      operationId: listAudits
+      tags:
+      - audit
+      summary: Ledger audits
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Audit'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: createAudit
+      tags:
+      - audit
+      summary: Draw a random sample of slots and snapshot the ledger
+      x-required-role: operator
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                sample_size:
+                  type: integer
+                  minimum: 1
+                  maximum: 200
+                zone_id:
+                  type: string
+              additionalProperties: false
+              required:
+              - name
+              - sample_size
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Audit'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /audits/{audit_id}:
+    get:
+      operationId: getAudit
+      tags:
+      - audit
+      summary: Audit with entries
+      x-required-role: viewer
+      parameters:
+      - name: audit_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Audit'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /audits/{audit_id}/close:
+    post:
+      operationId: closeAudit
+      tags:
+      - audit
+      summary: Close an audit and compute accuracy
+      x-required-role: operator
+      parameters:
+      - name: audit_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Audit'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /audits/{audit_id}/entries/{slot_id}:
+    put:
+      operationId: recordAuditEntry
+      tags:
+      - audit
+      summary: Record what is physically on the shelf
+      x-required-role: operator
+      parameters:
+      - name: audit_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                truth:
+                  $ref: '#/components/schemas/SlotEdit'
+              additionalProperties: false
+              required:
+              - truth
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditEntry'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/login:
+    post:
+      operationId: login
+      tags:
+      - auth
+      summary: Create a session (cookie) and return the CSRF token
+      x-required-role: viewer
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              additionalProperties: false
+              required:
+              - username
+              - password
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/logout:
+    post:
+      operationId: logout
+      tags:
+      - auth
+      summary: End the session
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/me:
+    get:
+      operationId: getMe
+      tags:
+      - auth
+      summary: Current user, role and CSRF token
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /cameras:
+    get:
+      operationId: listCameras
+      tags:
+      - cameras
+      summary: All cameras
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Camera'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /cameras/{camera_id}:
+    get:
+      operationId: getCamera
+      tags:
+      - cameras
+      summary: One camera with its slots' regions
+      x-required-role: viewer
+      parameters:
+      - name: camera_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  camera:
+                    $ref: '#/components/schemas/Camera'
+                  slots:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Slot'
+                additionalProperties: false
+                required:
+                - camera
+                - slots
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    put:
+      operationId: updateCamera
+      tags:
+      - cameras
+      summary: Change zone, source or poll interval
+      x-required-role: admin
+      x-permission-level: L2
+      parameters:
+      - name: camera_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                zone_id:
+                  type: string
+                  nullable: true
+                description:
+                  type: string
+                source_type:
+                  type: string
+                  enum:
+                  - upload
+                  - http_poll
+                  - rtsp
+                source_url:
+                  type: string
+                  nullable: true
+                poll_interval_s:
+                  type: integer
+                  nullable: true
+              additionalProperties: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Camera'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /cameras/{camera_id}/frame:
+    get:
+      operationId: getLatestFrame
+      tags:
+      - cameras
+      summary: Latest stored frame (JPEG). Supports ?w= to resize
+      x-required-role: viewer
+      parameters:
+      - name: w
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 64
+          maximum: 2048
+      - name: camera_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: Image
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /cameras/{camera_id}/frames:
+    post:
+      operationId: uploadFrame
+      tags:
+      - cameras
+      summary: Upload one frame and run the pipeline (async)
+      x-required-role: operator
+      x-permission-level: L1
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: camera_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                simulated:
+                  type: boolean
+              additionalProperties: false
+              required:
+              - file
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        default:
+          $ref: '#/components/responses/Error'
+  /cameras/{camera_id}/rois:
+    put:
+      operationId: replaceCameraRois
+      tags:
+      - cameras
+      summary: Replace all slot regions of a camera (calibration editor)
+      x-required-role: admin
+      x-permission-level: L2
+      parameters:
+      - name: If-Match
+        in: header
+        required: true
+        schema:
+          type: string
+        description: rois_etag from GET; 412 if stale
+      - name: camera_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                slots:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      slot_id:
+                        type: string
+                      roi:
+                        $ref: '#/components/schemas/Roi'
+                      grid_row:
+                        type: integer
+                      grid_col:
+                        type: integer
+                      aisle:
+                        type: string
+                      bay:
+                        type: integer
+                      level:
+                        type: integer
+                      expected_sku:
+                        type: string
+                        nullable: true
+                    additionalProperties: false
+                    required:
+                    - slot_id
+                    - roi
+              additionalProperties: false
+              required:
+              - slots
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  slots:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Slot'
+                  rois_etag:
+                    type: string
+                additionalProperties: false
+                required:
+                - slots
+                - rois_etag
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '412':
+          $ref: '#/components/responses/E412'
+        '422':
+          $ref: '#/components/responses/E422'
+        default:
+          $ref: '#/components/responses/Error'
+  /chat/approvals/{approval_id}/decision:
+    post:
+      operationId: decideApproval
+      tags:
+      - chat
+      summary: Approve or deny an agent-proposed action
+      x-required-role: operator
+      x-permission-level: L1
+      parameters:
+      - name: approval_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                decision:
+                  type: string
+                  enum:
+                  - approve
+                  - deny
+              additionalProperties: false
+              required:
+              - decision
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Approval'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        default:
+          $ref: '#/components/responses/Error'
+  /chat/conversations:
+    get:
+      operationId: listConversations
+      tags:
+      - chat
+      summary: Conversation list, newest first
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Conversation'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: createConversation
+      tags:
+      - chat
+      summary: Start a conversation
+      x-required-role: viewer
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+              additionalProperties: false
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /chat/conversations/{conv_id}:
+    get:
+      operationId: getConversation
+      tags:
+      - chat
+      summary: Conversation with messages and tool-call records
+      x-required-role: viewer
+      parameters:
+      - name: conv_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConversationDetail'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    patch:
+      operationId: renameConversation
+      tags:
+      - chat
+      summary: Rename
+      x-required-role: viewer
+      parameters:
+      - name: conv_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+              additionalProperties: false
+              required:
+              - title
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: deleteConversation
+      tags:
+      - chat
+      summary: Delete
+      x-required-role: viewer
+      parameters:
+      - name: conv_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /chat/conversations/{conv_id}/messages:
+    post:
+      operationId: sendMessage
+      tags:
+      - chat
+      summary: Send a message; the answer streams back as SSE
+      description: 'Events: message.start, tool.call, tool.result, approval.request, token, message.end, error. See FRONTEND_SPEC.md section 8.'
+      x-required-role: viewer
+      parameters:
+      - name: conv_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Server-sent events stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+        default:
+          $ref: '#/components/responses/Error'
+  /chat/conversations/{conv_id}/stop:
+    post:
+      operationId: stopGeneration
+      tags:
+      - chat
+      summary: Abort the running generation
+      x-required-role: viewer
+      parameters:
+      - name: conv_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /chat/suggestions:
+    get:
+      operationId: getChatSuggestions
+      tags:
+      - chat
+      summary: Suggested prompts for the current page context
+      x-required-role: viewer
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: slot_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: zone_id
+        in: query
+        required: false
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /datasets:
+    get:
+      operationId: listDatasets
+      tags:
+      - evaluation
+      summary: Rendered dataset folders (data_out) with cards
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DatasetInfo'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /datasets/{name}/images/{path}:
+    get:
+      operationId: getDatasetImage
+      tags:
+      - evaluation
+      summary: A crop or QA contact sheet from a dataset folder
+      x-required-role: viewer
+      parameters:
+      - name: w
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 64
+          maximum: 2048
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: path
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: Image
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /demo/reset:
+    post:
+      operationId: resetDemo
+      tags:
+      - demo
+      summary: Clear simulated data and re-seed
+      x-required-role: admin
+      x-permission-level: L2
+      security: *id001
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '409':
+          $ref: '#/components/responses/E409'
+        default:
+          $ref: '#/components/responses/Error'
+  /demo/scenarios:
+    get:
+      operationId: listDemoScenarios
+      tags:
+      - demo
+      summary: Scripted scenarios (mock mode only)
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DemoScenario'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /demo/scenarios/{scenario_id}/run:
+    post:
+      operationId: runDemoScenario
+      tags:
+      - demo
+      summary: Run a scripted scenario through the real tracker with simulated readings
+      x-required-role: operator
+      x-permission-level: L1
+      parameters:
+      - name: scenario_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        default:
+          $ref: '#/components/responses/Error'
+  /eval/compare:
+    get:
+      operationId: compareEvalRuns
+      tags:
+      - evaluation
+      summary: Paired comparison of two runs (McNemar, MAE improvement CI)
+      x-required-role: viewer
+      parameters:
+      - name: a
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: b
+        in: query
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvalCompare'
+        '401':
+          $ref: '#/components/responses/E401'
+        '404':
+          $ref: '#/components/responses/E404'
+        '422':
+          $ref: '#/components/responses/E422'
+        default:
+          $ref: '#/components/responses/Error'
+  /eval/runs:
+    get:
+      operationId: listEvalRuns
+      tags:
+      - evaluation
+      summary: Result files written by eval/eval_crops.py
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EvalRunListItem'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /eval/runs/{name}:
+    get:
+      operationId: getEvalRun
+      tags:
+      - evaluation
+      summary: Summary of one run
+      x-required-role: viewer
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvalRun'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /eval/runs/{name}/failures:
+    get:
+      operationId: listEvalFailures
+      tags:
+      - evaluation
+      summary: Wrong or unparseable rows with their crop
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - name: kind
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EvalFailure'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /events:
+    get:
+      operationId: listEvents
+      tags:
+      - events
+      summary: Event log, newest first
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      - name: type
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/EventType'
+      - name: severity
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Severity'
+      - name: zone_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: slot_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: sku
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: from
+        in: query
+        required: false
+        schema: &id004
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+      - name: to
+        in: query
+        required: false
+        schema: *id004
+      - name: simulated
+        in: query
+        required: false
+        schema:
+          type: boolean
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Event'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /events/export:
+    get:
+      operationId: exportEvents
+      tags:
+      - events
+      summary: CSV export of the filtered log
+      x-required-role: viewer
+      parameters:
+      - name: type
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: severity
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: zone_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: from
+        in: query
+        required: false
+        schema: *id004
+      - name: to
+        in: query
+        required: false
+        schema: *id004
+      security: *id001
+      responses:
+        '200':
+          description: CSV
+          content:
+            text/csv:
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /events/{event_id}:
+    get:
+      operationId: getEvent
+      tags:
+      - events
+      summary: One event
+      x-required-role: viewer
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /frames/{frame_id}/image:
+    get:
+      operationId: getFrameImage
+      tags:
+      - slots
+      summary: Stored full frame (JPEG). Supports ?w=
+      x-required-role: viewer
+      parameters:
+      - name: w
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 64
+          maximum: 2048
+      - name: frame_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: Image
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /health:
+    get:
+      operationId: getHealth
+      tags:
+      - system
+      summary: Liveness and database check
+      x-required-role: viewer
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthReport'
+        default:
+          $ref: '#/components/responses/Error'
+  /integrations/slack:
+    put:
+      operationId: setSlackWebhook
+      tags:
+      - alerts
+      summary: Set or clear the Slack webhook URL (write-only)
+      x-required-role: admin
+      x-permission-level: L2
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                webhook_url:
+                  type: string
+                  format: uri
+                  nullable: true
+              additionalProperties: false
+              required:
+              - webhook_url
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /integrations/slack/test:
+    post:
+      operationId: testSlack
+      tags:
+      - alerts
+      summary: Send a test message to the configured Slack webhook
+      x-required-role: admin
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  detail:
+                    type: string
+                additionalProperties: false
+                required:
+                - ok
+                - detail
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /jobs:
+    get:
+      operationId: listJobs
+      tags:
+      - jobs
+      summary: Recent jobs
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      - name: status
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/JobStatus'
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Job'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /jobs/{job_id}:
+    get:
+      operationId: getJob
+      tags:
+      - jobs
+      summary: Job with per-slot outcomes
+      x-required-role: viewer
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /jobs/{job_id}/cancel:
+    post:
+      operationId: cancelJob
+      tags:
+      - jobs
+      summary: Cancel a queued or running job
+      x-required-role: operator
+      x-permission-level: L1
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /kpis:
+    get:
+      operationId: getKpis
+      tags:
+      - audit
+      summary: Pilot KPIs from report section 3.7
+      x-required-role: viewer
+      parameters:
+      - name: from
+        in: query
+        required: false
+        schema: *id004
+      - name: to
+        in: query
+        required: false
+        schema: *id004
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KpiReport'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /locate-trials:
+    post:
+      operationId: recordLocateTrial
+      tags:
+      - audit
+      summary: Record how long finding a SKU took (chat or manual)
+      x-required-role: operator
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sku:
+                  type: string
+                method:
+                  type: string
+                  enum:
+                  - chat
+                  - manual
+                seconds:
+                  type: number
+                  minimum: 0
+              additionalProperties: false
+              required:
+              - method
+              - seconds
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  trial_id:
+                    type: integer
+                additionalProperties: false
+                required:
+                - trial_id
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /meta:
+    get:
+      operationId: getMeta
+      tags:
+      - system
+      summary: App version, mode flags, feature flags, limits
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Meta'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /notifications:
+    get:
+      operationId: listNotifications
+      tags:
+      - alerts
+      summary: In-app notifications
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      - name: unread
+        in: query
+        required: false
+        schema:
+          type: boolean
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Notification'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /notifications/read:
+    post:
+      operationId: markNotificationsRead
+      tags:
+      - alerts
+      summary: Mark some or all as read
+      x-required-role: viewer
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notif_ids:
+                  type: array
+                  items:
+                    type: integer
+                all:
+                  type: boolean
+              additionalProperties: false
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /observations/{obs_id}:
+    get:
+      operationId: getObservation
+      tags:
+      - slots
+      summary: One observation with its parsed reading
+      x-required-role: viewer
+      parameters:
+      - name: obs_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Observation'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /observations/{obs_id}/image:
+    get:
+      operationId: getObservationImage
+      tags:
+      - slots
+      summary: Stored crop (JPEG). Supports ?w=
+      x-required-role: viewer
+      parameters:
+      - name: w
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 64
+          maximum: 2048
+      - name: obs_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: Image
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /review:
+    get:
+      operationId: listReview
+      tags:
+      - review
+      summary: Open review items, newest first
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      - name: zone_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: reason_contains
+        in: query
+        required: false
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ReviewItem'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /review/bulk-resolve:
+    post:
+      operationId: bulkResolveReview
+      tags:
+      - review
+      summary: Resolve several items with one decision
+      x-required-role: reviewer
+      x-permission-level: L2
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                obs_ids:
+                  type: array
+                  items:
+                    type: integer
+                  minItems: 1
+                  maxItems: 100
+                decision:
+                  type: string
+                  enum:
+                  - accept
+                  - reject
+                note:
+                  type: string
+              additionalProperties: false
+              required:
+              - obs_ids
+              - decision
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  resolved:
+                    type: array
+                    items:
+                      type: integer
+                  failed:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        obs_id:
+                          type: integer
+                        error:
+                          type: string
+                      additionalProperties: false
+                      required:
+                      - obs_id
+                      - error
+                additionalProperties: false
+                required:
+                - resolved
+                - failed
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /review/{obs_id}:
+    get:
+      operationId: getReviewItem
+      tags:
+      - review
+      summary: One review item
+      x-required-role: viewer
+      parameters:
+      - name: obs_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewItem'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /review/{obs_id}/resolve:
+    post:
+      operationId: resolveReviewItem
+      tags:
+      - review
+      summary: Accept, reject, or edit-and-accept (never optimistic in the UI)
+      x-required-role: reviewer
+      x-permission-level: L2
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: obs_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewResolution'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '422':
+          $ref: '#/components/responses/E422'
+        default:
+          $ref: '#/components/responses/Error'
+  /skus:
+    get:
+      operationId: listSkus
+      tags:
+      - skus
+      summary: SKU master with pallets on hand
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Sku'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: createSku
+      tags:
+      - skus
+      summary: Add a SKU
+      x-required-role: reviewer
+      x-permission-level: L2
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sku:
+                  type: string
+                name:
+                  type: string
+              additionalProperties: false
+              required:
+              - sku
+              - name
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sku'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /skus/import:
+    post:
+      operationId: importSkus
+      tags:
+      - skus
+      summary: 'Bulk import from CSV (columns: sku,name)'
+      x-required-role: reviewer
+      x-permission-level: L2
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                dry_run:
+                  type: boolean
+              additionalProperties: false
+              required:
+              - file
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  created:
+                    type: integer
+                  updated:
+                    type: integer
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        row:
+                          type: integer
+                        message:
+                          type: string
+                      additionalProperties: false
+                      required:
+                      - row
+                      - message
+                additionalProperties: false
+                required:
+                - created
+                - updated
+                - errors
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '422':
+          $ref: '#/components/responses/E422'
+        default:
+          $ref: '#/components/responses/Error'
+  /skus/{sku}:
+    put:
+      operationId: updateSku
+      tags:
+      - skus
+      summary: Rename a SKU
+      x-required-role: reviewer
+      x-permission-level: L2
+      parameters:
+      - name: sku
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+              additionalProperties: false
+              required:
+              - name
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sku'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: deleteSku
+      tags:
+      - skus
+      summary: Delete an unused SKU
+      x-required-role: admin
+      x-permission-level: L2
+      parameters:
+      - name: sku
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        default:
+          $ref: '#/components/responses/Error'
+  /skus/{sku}/locations:
+    get:
+      operationId: getSkuLocations
+      tags:
+      - skus
+      summary: Where this SKU currently sits (the find_sku tool, as an endpoint)
+      x-required-role: viewer
+      parameters:
+      - name: sku
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkuLocations'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /slots:
+    get:
+      operationId: listSlots
+      tags:
+      - slots
+      summary: Filterable slot list
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      - name: zone_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: aisle
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/SlotStatus'
+      - name: sku
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: flag
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - stale
+          - wrong_location
+          - damaged
+          - needs_review
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+        description: matches slot_id, sku, label text
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Slot'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /slots/{slot_id}:
+    get:
+      operationId: getSlot
+      tags:
+      - slots
+      summary: One slot
+      x-required-role: viewer
+      parameters:
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Slot'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    patch:
+      operationId: updateSlot
+      tags:
+      - slots
+      summary: Change expected SKU or capacity
+      x-required-role: reviewer
+      x-permission-level: L2
+      parameters:
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                expected_sku:
+                  type: string
+                  nullable: true
+                capacity:
+                  type: integer
+                  minimum: 1
+              additionalProperties: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Slot'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /slots/{slot_id}/events:
+    get:
+      operationId: listSlotEvents
+      tags:
+      - slots
+      summary: Event history, newest first
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Event'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /slots/{slot_id}/observations:
+    get:
+      operationId: listSlotObservations
+      tags:
+      - slots
+      summary: Observation history, newest first
+      x-required-role: viewer
+      parameters:
+      - *id002
+      - *id003
+      - name: status
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/ObservationStatus'
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Observation'
+                  next_cursor:
+                    type: string
+                    description: opaque; pass back as ?cursor=
+                    nullable: true
+                additionalProperties: false
+                required:
+                - items
+                - next_cursor
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /slots/{slot_id}/override:
+    post:
+      operationId: overrideSlot
+      tags:
+      - slots
+      summary: Manually set committed state (reason required, audit-logged)
+      x-required-role: reviewer
+      x-permission-level: L2
+      parameters:
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                state:
+                  $ref: '#/components/schemas/SlotEdit'
+                reason:
+                  type: string
+                  minLength: 3
+                  maxLength: 500
+              additionalProperties: false
+              required:
+              - state
+              - reason
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Slot'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /slots/{slot_id}/reread:
+    post:
+      operationId: rereadSlot
+      tags:
+      - slots
+      summary: Re-read this slot from its camera's latest frame
+      x-required-role: operator
+      x-permission-level: L1
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: slot_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        default:
+          $ref: '#/components/responses/Error'
+  /stream:
+    get:
+      operationId: streamEvents
+      tags:
+      - stream
+      summary: Live updates (Server-Sent Events)
+      description: 'Event names and payloads are documented in FRONTEND_SPEC.md section 9. A comment line '': ping'' is sent every 15 s.'
+      x-required-role: viewer
+      parameters:
+      - name: topics
+        in: query
+        required: false
+        schema:
+          type: string
+        description: 'comma list: slots,events,review,jobs,health,notifications,config. Default all'
+      - name: Last-Event-ID
+        in: header
+        required: false
+        schema:
+          type: string
+        description: resume after reconnect
+      security: *id001
+      responses:
+        '200':
+          description: Server-sent events stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /summary:
+    get:
+      operationId: getSummary
+      tags:
+      - overview
+      summary: Warehouse totals, per-aisle and per-zone counts
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Summary'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /system/env:
+    get:
+      operationId: getEnvSnapshot
+      tags:
+      - system
+      summary: Hardware and software snapshot (output of eval/collect_env.py as JSON)
+      x-required-role: admin
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /system/models:
+    get:
+      operationId: listModelEndpoints
+      tags:
+      - system
+      summary: Status of the vision and agent model servers
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ModelEndpointStatus'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /system/models/{role}/test:
+    post:
+      operationId: testModelEndpoint
+      tags:
+      - system
+      summary: Send one test request to a model server
+      x-required-role: admin
+      parameters:
+      - name: role
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - vision
+          - agent
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelEndpointStatus'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /system/settings:
+    get:
+      operationId: getSettings
+      tags:
+      - system
+      summary: Runtime settings
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settings'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+    put:
+      operationId: updateSettings
+      tags:
+      - system
+      summary: Change runtime settings (audit-logged)
+      x-required-role: admin
+      x-permission-level: L2
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Settings'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settings'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /timeseries:
+    get:
+      operationId: getTimeSeries
+      tags:
+      - overview
+      summary: Time series for charts
+      x-required-role: viewer
+      parameters:
+      - name: metric
+        in: query
+        required: true
+        schema: &id005
+          type: string
+          enum:
+          - occupied_slots
+          - events
+          - review_items
+          - read_failures
+          - read_latency_p50
+          - read_latency_p95
+          - parse_retries
+      - name: bucket
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - 5m
+          - 1h
+          - 1d
+      - name: from
+        in: query
+        required: false
+        schema: *id004
+      - name: to
+        in: query
+        required: false
+        schema: *id004
+      - name: zone_id
+        in: query
+        required: false
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeSeries'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+  /users:
+    get:
+      operationId: listUsers
+      tags:
+      - auth
+      summary: List users
+      x-required-role: admin
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: createUser
+      tags:
+      - auth
+      summary: Create a user
+      x-required-role: admin
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                  minLength: 8
+                role:
+                  $ref: '#/components/schemas/Role'
+              additionalProperties: false
+              required:
+              - username
+              - password
+              - role
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /users/{user_id}:
+    patch:
+      operationId: updateUser
+      tags:
+      - auth
+      summary: Change role, disable, or reset password
+      x-required-role: admin
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  $ref: '#/components/schemas/Role'
+                disabled:
+                  type: boolean
+                password:
+                  type: string
+                  minLength: 8
+              additionalProperties: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /zones:
+    get:
+      operationId: listZones
+      tags:
+      - zones
+      summary: All zones with live counts
+      x-required-role: viewer
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Zone'
+        '401':
+          $ref: '#/components/responses/E401'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: createZone
+      tags:
+      - zones
+      summary: Create a zone (also creates its empty slot grid when cameras are assigned)
+      x-required-role: admin
+      x-permission-level: L2
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                zone_id:
+                  type: string
+                name:
+                  type: string
+                description:
+                  type: string
+                grid_rows:
+                  type: integer
+                  minimum: 1
+                  maximum: 6
+                grid_cols:
+                  type: integer
+                  minimum: 1
+                  maximum: 6
+              additionalProperties: false
+              required:
+              - zone_id
+              - name
+              - grid_rows
+              - grid_cols
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Zone'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /zones/{zone_id}:
+    get:
+      operationId: getZone
+      tags:
+      - zones
+      summary: Zone with cameras and every slot's state
+      x-required-role: viewer
+      parameters:
+      - name: zone_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneDetail'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    put:
+      operationId: updateZone
+      tags:
+      - zones
+      summary: Rename or change grid size
+      x-required-role: admin
+      x-permission-level: L2
+      parameters:
+      - name: zone_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                grid_rows:
+                  type: integer
+                grid_cols:
+                  type: integer
+              additionalProperties: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Zone'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: deleteZone
+      tags:
+      - zones
+      summary: Delete an empty zone
+      x-required-role: admin
+      x-permission-level: L2
+      parameters:
+      - name: zone_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '204':
+          description: No content
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        default:
+          $ref: '#/components/responses/Error'
+  /zones/{zone_id}/reread:
+    post:
+      operationId: rereadZone
+      tags:
+      - zones
+      summary: Re-read every slot from each camera's latest stored frame
+      description: Rate limited. 429 with Retry-After when exceeded.
+      x-required-role: operator
+      x-permission-level: L1
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: zone_id
+        in: path
+        required: true
+        schema:
+          type: string
+      security: *id001
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        default:
+          $ref: '#/components/responses/Error'
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: ws_session
+      description: httpOnly, SameSite=Lax. State-changing requests also need header X-CSRF-Token
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: API key, for scripts and cameras
+  schemas:
+    LoadState:
+      type: string
+      enum:
+      - loaded
+      - partial
+      - empty_pallet
+    DamageFlag:
+      type: string
+      enum:
+      - crushed_box
+      - torn_wrap
+      - tilted_load
+      - broken_pallet
+      - wet
+      - other
+    EventType:
+      type: string
+      enum:
+      - BASELINE
+      - PALLET_PLACED
+      - PALLET_REMOVED
+      - SKU_CHANGED
+      - LOAD_STATE_CHANGED
+      - DAMAGE_FLAGGED
+      - WRONG_LOCATION
+      - NEEDS_REVIEW
+      - READ_FAILED
+      - REVIEW_RESOLVED
+      - MANUAL_OVERRIDE
+    Severity:
+      type: string
+      enum:
+      - info
+      - warn
+      - critical
+    ObservationStatus:
+      type: string
+      enum:
+      - unchanged
+      - pending
+      - committed
+      - review
+    SlotStatus:
+      type: string
+      enum:
+      - unknown
+      - occupied
+      - empty
+    Role:
+      type: string
+      enum:
+      - viewer
+      - operator
+      - reviewer
+      - admin
+    PermissionLevel:
+      type: string
+      enum:
+      - L0
+      - L1
+      - L2
+    RolloutMode:
+      type: string
+      enum:
+      - shadow
+      - assisted
+      - trusted
+    JobStatus:
+      type: string
+      enum:
+      - queued
+      - running
+      - done
+      - failed
+      - cancelled
+    HealthStatus:
+      type: string
+      enum:
+      - up
+      - down
+      - unknown
+    Problem:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        code:
+          type: string
+          description: stable machine code, e.g. slot_not_found
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+            additionalProperties: false
+            required:
+            - field
+            - message
+      additionalProperties: false
+      required:
+      - type
+      - title
+      - status
+      - detail
+      - code
+      description: RFC 9457 problem+json
+    Roi:
+      type: object
+      properties:
+        x0:
+          type: number
+          minimum: 0
+          maximum: 1
+        y0:
+          type: number
+          minimum: 0
+          maximum: 1
+        x1:
+          type: number
+          minimum: 0
+          maximum: 1
+        y1:
+          type: number
+          minimum: 0
+          maximum: 1
+      additionalProperties: false
+      required:
+      - x0
+      - y0
+      - x1
+      - y1
+      description: Normalised crop region inside the camera frame
+    SlotPending:
+      type: object
+      properties:
+        occupied:
+          type: boolean
+        load_state:
+          allOf:
+          - $ref: '#/components/schemas/LoadState'
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        damage:
+          type: array
+          items:
+            $ref: '#/components/schemas/DamageFlag'
+      additionalProperties: false
+      required:
+      - occupied
+      - load_state
+      - sku
+      - damage
+    SlotState:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/SlotStatus'
+        load_state:
+          allOf:
+          - $ref: '#/components/schemas/LoadState'
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        sku_name:
+          type: string
+          nullable: true
+        label_text:
+          type: string
+          description: UNTRUSTED text read from an image. Render as plain text only.
+          nullable: true
+        damage:
+          type: array
+          items:
+            $ref: '#/components/schemas/DamageFlag'
+        updated_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        pending:
+          allOf:
+          - $ref: '#/components/schemas/SlotPending'
+          nullable: true
+        pending_streak:
+          type: integer
+        commit_streak_required:
+          type: integer
+      additionalProperties: false
+      required:
+      - status
+      - load_state
+      - sku
+      - sku_name
+      - label_text
+      - damage
+      - updated_at
+      - pending
+      - pending_streak
+      - commit_streak_required
+    SlotFlags:
+      type: object
+      properties:
+        stale:
+          type: boolean
+        wrong_location:
+          type: boolean
+        damaged:
+          type: boolean
+        needs_review:
+          type: boolean
+      additionalProperties: false
+      required:
+      - stale
+      - wrong_location
+      - damaged
+      - needs_review
+    ObservationRef:
+      type: object
+      properties:
+        obs_id:
+          type: integer
+        ts: *id004
+        status:
+          $ref: '#/components/schemas/ObservationStatus'
+        confidence:
+          type: number
+        image_url:
+          type: string
+          nullable: true
+      additionalProperties: false
+      required:
+      - obs_id
+      - ts
+      - status
+      - confidence
+      - image_url
+    Slot:
+      type: object
+      properties:
+        slot_id:
+          type: string
+        zone_id:
+          type: string
+          nullable: true
+        camera_id:
+          type: string
+        aisle:
+          type: string
+        bay:
+          type: integer
+        level:
+          type: integer
+        grid_row:
+          type: integer
+          nullable: true
+        grid_col:
+          type: integer
+          nullable: true
+        roi:
+          $ref: '#/components/schemas/Roi'
+        expected_sku:
+          type: string
+          nullable: true
+        capacity:
+          type: integer
+        state:
+          $ref: '#/components/schemas/SlotState'
+        flags:
+          $ref: '#/components/schemas/SlotFlags'
+        last_observation:
+          allOf:
+          - $ref: '#/components/schemas/ObservationRef'
+          nullable: true
+      additionalProperties: false
+      required:
+      - slot_id
+      - zone_id
+      - camera_id
+      - aisle
+      - bay
+      - level
+      - grid_row
+      - grid_col
+      - roi
+      - expected_sku
+      - capacity
+      - state
+      - flags
+      - last_observation
+    ZoneCounts:
+      type: object
+      properties:
+        total:
+          type: integer
+        occupied:
+          type: integer
+        empty:
+          type: integer
+        unknown:
+          type: integer
+        damaged:
+          type: integer
+        needs_review:
+          type: integer
+        wrong_location:
+          type: integer
+        stale:
+          type: integer
+      additionalProperties: false
+      required:
+      - total
+      - occupied
+      - empty
+      - unknown
+      - damaged
+      - needs_review
+      - wrong_location
+      - stale
+    Zone:
+      type: object
+      properties:
+        zone_id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        grid_rows:
+          type: integer
+        grid_cols:
+          type: integer
+        camera_ids:
+          type: array
+          items:
+            type: string
+        counts:
+          $ref: '#/components/schemas/ZoneCounts'
+        last_frame_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        latest_frame_url:
+          type: string
+          nullable: true
+      additionalProperties: false
+      required:
+      - zone_id
+      - name
+      - description
+      - grid_rows
+      - grid_cols
+      - camera_ids
+      - counts
+      - last_frame_at
+      - latest_frame_url
+    Camera:
+      type: object
+      properties:
+        camera_id:
+          type: string
+        zone_id:
+          type: string
+          nullable: true
+        aisle:
+          type: string
+        description:
+          type: string
+        source_type:
+          type: string
+          enum:
+          - upload
+          - http_poll
+          - rtsp
+        source_url:
+          type: string
+          nullable: true
+        poll_interval_s:
+          type: integer
+          nullable: true
+        latest_frame_url:
+          type: string
+          nullable: true
+        last_frame_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        slot_count:
+          type: integer
+        rois_etag:
+          type: string
+      additionalProperties: false
+      required:
+      - camera_id
+      - zone_id
+      - aisle
+      - description
+      - source_type
+      - source_url
+      - poll_interval_s
+      - latest_frame_url
+      - last_frame_at
+      - slot_count
+      - rois_etag
+    ZoneDetail:
+      type: object
+      properties:
+        zone:
+          $ref: '#/components/schemas/Zone'
+        cameras:
+          type: array
+          items:
+            $ref: '#/components/schemas/Camera'
+        slots:
+          type: array
+          items:
+            $ref: '#/components/schemas/Slot'
+      additionalProperties: false
+      required:
+      - zone
+      - cameras
+      - slots
+    PalletReading:
+      type: object
+      properties:
+        load_state:
+          $ref: '#/components/schemas/LoadState'
+        label_text:
+          type: string
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        stack_layers:
+          type: integer
+          nullable: true
+        damage:
+          type: array
+          items:
+            $ref: '#/components/schemas/DamageFlag'
+        legible:
+          type: boolean
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+      additionalProperties: false
+      required:
+      - load_state
+      - label_text
+      - sku
+      - stack_layers
+      - damage
+      - legible
+      - confidence
+    SceneReading:
+      type: object
+      properties:
+        pallet_count:
+          type: integer
+        pallets:
+          type: array
+          items:
+            $ref: '#/components/schemas/PalletReading'
+        scene_confidence:
+          type: number
+        notes:
+          type: string
+          nullable: true
+      additionalProperties: false
+      required:
+      - pallet_count
+      - pallets
+      - scene_confidence
+      - notes
+    ReviewResolution:
+      type: object
+      properties:
+        obs_id:
+          type: integer
+        decision:
+          type: string
+          enum:
+          - accept
+          - reject
+          - edit
+        edits:
+          allOf:
+          - $ref: '#/components/schemas/SlotEdit'
+          nullable: true
+        note:
+          type: string
+          nullable: true
+        resolved_by:
+          type: string
+        resolved_at: *id004
+      additionalProperties: false
+      required:
+      - obs_id
+      - decision
+      - edits
+      - note
+      - resolved_by
+      - resolved_at
+    Observation:
+      type: object
+      properties:
+        obs_id:
+          type: integer
+        slot_id:
+          type: string
+        ts: *id004
+        status:
+          $ref: '#/components/schemas/ObservationStatus'
+        confidence:
+          type: number
+        review_reason:
+          type: string
+          nullable: true
+        reading:
+          $ref: '#/components/schemas/SceneReading'
+        image_url:
+          type: string
+          nullable: true
+        frame_id:
+          type: integer
+          nullable: true
+        latency_s:
+          type: number
+          nullable: true
+        attempts:
+          type: integer
+          nullable: true
+        model:
+          type: string
+          nullable: true
+        simulated:
+          type: boolean
+        job_id:
+          type: string
+          nullable: true
+        resolution:
+          allOf:
+          - $ref: '#/components/schemas/ReviewResolution'
+          nullable: true
+      additionalProperties: false
+      required:
+      - obs_id
+      - slot_id
+      - ts
+      - status
+      - confidence
+      - review_reason
+      - reading
+      - image_url
+      - frame_id
+      - latency_s
+      - attempts
+      - model
+      - simulated
+      - job_id
+      - resolution
+    Event:
+      type: object
+      properties:
+        event_id:
+          type: integer
+        ts: *id004
+        slot_id:
+          type: string
+        zone_id:
+          type: string
+          nullable: true
+        type:
+          $ref: '#/components/schemas/EventType'
+        severity:
+          $ref: '#/components/schemas/Severity'
+        detail:
+          type: object
+          additionalProperties: true
+        obs_id:
+          type: integer
+          nullable: true
+        simulated:
+          type: boolean
+      additionalProperties: false
+      required:
+      - event_id
+      - ts
+      - slot_id
+      - zone_id
+      - type
+      - severity
+      - detail
+      - obs_id
+      - simulated
+    SlotEdit:
+      type: object
+      properties:
+        occupied:
+          type: boolean
+        load_state:
+          allOf:
+          - $ref: '#/components/schemas/LoadState'
+          nullable: true
+        sku:
+          type: string
+          nullable: true
+        label_text:
+          type: string
+          nullable: true
+        damage:
+          type: array
+          items:
+            $ref: '#/components/schemas/DamageFlag'
+      additionalProperties: false
+      required:
+      - occupied
+      - load_state
+      - sku
+      - label_text
+      - damage
+    ReviewItem:
+      type: object
+      properties:
+        obs_id:
+          type: integer
+        slot_id:
+          type: string
+        zone_id:
+          type: string
+          nullable: true
+        ts: *id004
+        reason:
+          type: string
+        confidence:
+          type: number
+        reading:
+          $ref: '#/components/schemas/SceneReading'
+        image_url:
+          type: string
+          nullable: true
+        current_state:
+          $ref: '#/components/schemas/SlotState'
+        expected_sku:
+          type: string
+          nullable: true
+        simulated:
+          type: boolean
+      additionalProperties: false
+      required:
+      - obs_id
+      - slot_id
+      - zone_id
+      - ts
+      - reason
+      - confidence
+      - reading
+      - image_url
+      - current_state
+      - expected_sku
+      - simulated
+    ResolveRequest:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+          - accept
+          - reject
+          - edit
+        edits:
+          $ref: '#/components/schemas/SlotEdit'
+        note:
+          type: string
+          maxLength: 500
+      additionalProperties: false
+      required:
+      - decision
+    Sku:
+      type: object
+      properties:
+        sku:
+          type: string
+        name:
+          type: string
+        pallets_on_hand:
+          type: integer
+        locations:
+          type: integer
+      additionalProperties: false
+      required:
+      - sku
+      - name
+      - pallets_on_hand
+      - locations
+    SkuLocations:
+      type: object
+      properties:
+        sku:
+          $ref: '#/components/schemas/Sku'
+        slots:
+          type: array
+          items:
+            $ref: '#/components/schemas/Slot'
+      additionalProperties: false
+      required:
+      - sku
+      - slots
+    Summary:
+      type: object
+      properties:
+        total_slots:
+          type: integer
+        occupied:
+          type: integer
+        empty:
+          type: integer
+        not_yet_observed:
+          type: integer
+        occupied_with_damage:
+          type: integer
+        observations_in_review_queue:
+          type: integer
+        open_review_items:
+          type: integer
+        wrong_location_slots:
+          type: integer
+        stale_slots:
+          type: integer
+        events_last_24h:
+          type: integer
+        read_failures_24h:
+          type: integer
+        last_frame_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        rollout_mode:
+          $ref: '#/components/schemas/RolloutMode'
+        mock_mode:
+          type: boolean
+        per_aisle:
+          type: array
+          items:
+            type: object
+            properties:
+              aisle:
+                type: string
+              slots:
+                type: integer
+              occupied:
+                type: integer
+              not_yet_observed:
+                type: integer
+            additionalProperties: false
+            required:
+            - aisle
+            - slots
+            - occupied
+            - not_yet_observed
+        per_zone:
+          type: array
+          items:
+            type: object
+            properties:
+              zone_id:
+                type: string
+              name:
+                type: string
+              counts:
+                $ref: '#/components/schemas/ZoneCounts'
+            additionalProperties: false
+            required:
+            - zone_id
+            - name
+            - counts
+      additionalProperties: false
+      required:
+      - total_slots
+      - occupied
+      - empty
+      - not_yet_observed
+      - occupied_with_damage
+      - observations_in_review_queue
+      - open_review_items
+      - wrong_location_slots
+      - stale_slots
+      - events_last_24h
+      - read_failures_24h
+      - last_frame_at
+      - rollout_mode
+      - mock_mode
+      - per_aisle
+      - per_zone
+    TimeSeries:
+      type: object
+      properties:
+        metric: *id005
+        bucket:
+          type: string
+          enum:
+          - 5m
+          - 1h
+          - 1d
+        unit:
+          type: string
+        points:
+          type: array
+          items:
+            type: object
+            properties:
+              t: *id004
+              value:
+                type: number
+            additionalProperties: false
+            required:
+            - t
+            - value
+      additionalProperties: false
+      required:
+      - metric
+      - bucket
+      - unit
+      - points
+    SlotOutcome:
+      type: object
+      properties:
+        slot_id:
+          type: string
+        read_ok:
+          type: boolean
+        latency_s:
+          type: number
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ObservationStatus'
+          nullable: true
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventType'
+        obs_id:
+          type: integer
+          nullable: true
+        error:
+          type: string
+          nullable: true
+      additionalProperties: false
+      required:
+      - slot_id
+      - read_ok
+      - latency_s
+      - status
+      - events
+      - obs_id
+      - error
+    Job:
+      type: object
+      properties:
+        job_id:
+          type: string
+        kind:
+          type: string
+          enum:
+          - ingest_frame
+          - reread_slot
+          - reread_zone
+          - demo_scenario
+        camera_id:
+          type: string
+          nullable: true
+        status:
+          $ref: '#/components/schemas/JobStatus'
+        created_at: *id004
+        finished_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        progress:
+          type: object
+          properties:
+            done:
+              type: integer
+            total:
+              type: integer
+          additionalProperties: false
+          required:
+          - done
+          - total
+        outcomes:
+          type: array
+          items:
+            $ref: '#/components/schemas/SlotOutcome'
+        frame_id:
+          type: integer
+          nullable: true
+      additionalProperties: false
+      required:
+      - job_id
+      - kind
+      - camera_id
+      - status
+      - created_at
+      - finished_at
+      - progress
+      - outcomes
+      - frame_id
+    ModelEndpointStatus:
+      type: object
+      properties:
+        role:
+          type: string
+          enum:
+          - vision
+          - agent
+        base_url:
+          type: string
+        model:
+          type: string
+        status:
+          $ref: '#/components/schemas/HealthStatus'
+        latency_ms:
+          type: integer
+          nullable: true
+        served_models:
+          type: array
+          items:
+            type: string
+        extra_body:
+          type: object
+          additionalProperties: true
+        max_tokens:
+          type: integer
+        thinking:
+          type: string
+          enum:
+          - 'off'
+          - 'on'
+          - unknown
+        last_checked_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        error:
+          type: string
+          nullable: true
+      additionalProperties: false
+      required:
+      - role
+      - base_url
+      - model
+      - status
+      - latency_ms
+      - served_models
+      - extra_body
+      - max_tokens
+      - thinking
+      - last_checked_at
+      - error
+    Settings:
+      type: object
+      properties:
+        rollout_mode:
+          $ref: '#/components/schemas/RolloutMode'
+        commit_streak:
+          type: integer
+          minimum: 1
+          maximum: 10
+        min_confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        parallel_reads:
+          type: integer
+          minimum: 1
+          maximum: 16
+        max_image_side:
+          type: integer
+        temperature:
+          type: number
+        stale_after_s:
+          type: integer
+        frame_retention_days:
+          type: integer
+        timezone:
+          type: string
+        slack_webhook_configured:
+          type: boolean
+      additionalProperties: false
+      required:
+      - rollout_mode
+      - commit_streak
+      - min_confidence
+      - parallel_reads
+      - max_image_side
+      - temperature
+      - stale_after_s
+      - frame_retention_days
+      - timezone
+      - slack_webhook_configured
+    Reference:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - slot
+          - sku
+          - event
+          - zone
+        id:
+          type: string
+        label:
+          type: string
+      additionalProperties: false
+      required:
+      - type
+      - id
+    ToolCallRecord:
+      type: object
+      properties:
+        call_id:
+          type: string
+        name:
+          type: string
+        arguments:
+          type: object
+          additionalProperties: true
+        level:
+          $ref: '#/components/schemas/PermissionLevel'
+        status:
+          type: string
+          enum:
+          - ok
+          - error
+          - pending_approval
+          - denied
+        duration_ms:
+          type: integer
+          nullable: true
+        result_preview:
+          type: string
+          nullable: true
+      additionalProperties: false
+      required:
+      - call_id
+      - name
+      - arguments
+      - level
+      - status
+      - duration_ms
+      - result_preview
+    Message:
+      type: object
+      properties:
+        msg_id:
+          type: integer
+        role:
+          type: string
+          enum:
+          - user
+          - assistant
+        content:
+          type: string
+        references:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reference'
+        tool_calls:
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolCallRecord'
+        usage:
+          type: object
+          properties:
+            prompt_tokens:
+              type: integer
+            completion_tokens:
+              type: integer
+          additionalProperties: false
+          required:
+          - prompt_tokens
+          - completion_tokens
+          nullable: true
+        created_at: *id004
+      additionalProperties: false
+      required:
+      - msg_id
+      - role
+      - content
+      - references
+      - tool_calls
+      - usage
+      - created_at
+    Conversation:
+      type: object
+      properties:
+        conv_id:
+          type: string
+        title:
+          type: string
+        created_at: *id004
+        updated_at: *id004
+        message_count:
+          type: integer
+      additionalProperties: false
+      required:
+      - conv_id
+      - title
+      - created_at
+      - updated_at
+      - message_count
+    ConversationDetail:
+      type: object
+      properties:
+        conversation:
+          $ref: '#/components/schemas/Conversation'
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+      additionalProperties: false
+      required:
+      - conversation
+      - messages
+    ChatRequest:
+      type: object
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        context:
+          type: object
+          properties:
+            page:
+              type: string
+            slot_id:
+              type: string
+            zone_id:
+              type: string
+            sku:
+              type: string
+          additionalProperties: false
+      additionalProperties: false
+      required:
+      - content
+    Approval:
+      type: object
+      properties:
+        approval_id:
+          type: string
+        action:
+          type: string
+        args:
+          type: object
+          additionalProperties: true
+        level:
+          type: string
+          enum:
+          - L1
+          - L2
+        summary:
+          type: string
+        status:
+          type: string
+          enum:
+          - pending
+          - approved
+          - denied
+          - expired
+        created_at: *id004
+      additionalProperties: false
+      required:
+      - approval_id
+      - action
+      - args
+      - level
+      - summary
+      - status
+      - created_at
+    AlertRule:
+      type: object
+      properties:
+        rule_id:
+          type: string
+        name:
+          type: string
+        enabled:
+          type: boolean
+        match: *id006
+        channels: *id007
+        cooldown_s:
+          type: integer
+      additionalProperties: false
+      required:
+      - rule_id
+      - name
+      - enabled
+      - match
+      - channels
+      - cooldown_s
+    AlertDelivery:
+      type: object
+      properties:
+        delivery_id:
+          type: integer
+        rule_id:
+          type: string
+          nullable: true
+        event_id:
+          type: integer
+          nullable: true
+        channel:
+          type: string
+        status:
+          type: string
+          enum:
+          - sent
+          - suppressed_shadow
+          - suppressed_cooldown
+          - failed
+        detail:
+          type: string
+          nullable: true
+        ts: *id004
+      additionalProperties: false
+      required:
+      - delivery_id
+      - rule_id
+      - event_id
+      - channel
+      - status
+      - detail
+      - ts
+    Notification:
+      type: object
+      properties:
+        notif_id:
+          type: integer
+        event_id:
+          type: integer
+          nullable: true
+        title:
+          type: string
+        body:
+          type: string
+        severity:
+          $ref: '#/components/schemas/Severity'
+        created_at: *id004
+        read_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        link:
+          type: string
+          description: in-app route, e.g. /slots/A-02-1
+          nullable: true
+      additionalProperties: false
+      required:
+      - notif_id
+      - event_id
+      - title
+      - body
+      - severity
+      - created_at
+      - read_at
+      - link
+    AuditEntry:
+      type: object
+      properties:
+        slot_id:
+          type: string
+        ledger:
+          $ref: '#/components/schemas/SlotEdit'
+        truth:
+          allOf:
+          - $ref: '#/components/schemas/SlotEdit'
+          nullable: true
+        match:
+          type: boolean
+          nullable: true
+        checked_by:
+          type: string
+          nullable: true
+        checked_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+      additionalProperties: false
+      required:
+      - slot_id
+      - ledger
+      - truth
+      - match
+      - checked_by
+      - checked_at
+    Audit:
+      type: object
+      properties:
+        audit_id:
+          type: string
+        name:
+          type: string
+        created_at: *id004
+        sample_size:
+          type: integer
+        status:
+          type: string
+          enum:
+          - open
+          - closed
+        checked:
+          type: integer
+        matches:
+          type: integer
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditEntry'
+      additionalProperties: false
+      required:
+      - audit_id
+      - name
+      - created_at
+      - sample_size
+      - status
+      - checked
+      - matches
+    KpiReport:
+      type: object
+      properties:
+        ledger_accuracy:
+          type: object
+          properties:
+            current:
+              type: number
+              nullable: true
+            audits:
+              type: integer
+            series:
+              type: array
+              items:
+                type: object
+                properties:
+                  t: *id004
+                  value:
+                    type: number
+                  audit_id:
+                    type: string
+                additionalProperties: false
+                required:
+                - t
+                - value
+                - audit_id
+          additionalProperties: false
+          required:
+          - current
+          - audits
+          - series
+        time_to_locate:
+          type: object
+          properties:
+            chat_median_s:
+              type: number
+              nullable: true
+            manual_median_s:
+              type: number
+              nullable: true
+            n_chat:
+              type: integer
+            n_manual:
+              type: integer
+          additionalProperties: false
+          required:
+          - chat_median_s
+          - manual_median_s
+          - n_chat
+          - n_manual
+        review_queue_rate:
+          type: object
+          properties:
+            value:
+              type: number
+              nullable: true
+            window_days:
+              type: integer
+          additionalProperties: false
+          required:
+          - value
+          - window_days
+        alert_rejection_rate:
+          type: object
+          properties:
+            value:
+              type: number
+              nullable: true
+            note:
+              type: string
+          additionalProperties: false
+          required:
+          - value
+          - note
+        mis_slotted_found:
+          type: integer
+        damage_flagged:
+          type: integer
+        baseline_note:
+          type: string
+      additionalProperties: false
+      required:
+      - ledger_accuracy
+      - time_to_locate
+      - review_queue_rate
+      - alert_rejection_rate
+      - mis_slotted_found
+      - damage_flagged
+      - baseline_note
+    EvalSummary:
+      type: object
+      properties:
+        n:
+          type: integer
+        parse_failures:
+          type: integer
+        exact_match:
+          type: number
+        within_1:
+          type: number
+        mae:
+          type: number
+        mean_signed_error:
+          type: number
+          nullable: true
+        presence_precision:
+          type: number
+        presence_recall:
+          type: number
+        presence_f1:
+          type: number
+        median_latency_s:
+          type: number
+        baselines:
+          type: object
+          properties:
+            always_0_exact:
+              type: number
+            majority_class:
+              type: integer
+            majority_exact:
+              type: number
+            guess_from_prior_exact:
+              type: number
+          additionalProperties: false
+          required:
+          - always_0_exact
+          - majority_class
+          - majority_exact
+          - guess_from_prior_exact
+        by_kind:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              n:
+                type: integer
+              exact_match:
+                type: number
+            additionalProperties: false
+            required:
+            - n
+            - exact_match
+        confusion_gt_pred:
+          type: object
+          additionalProperties:
+            type: integer
+          description: keys like '2->3' or '1->None'
+        exact_match_ci95:
+          type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
+        request_errors:
+          type: integer
+      additionalProperties: false
+      required:
+      - n
+      - parse_failures
+      - exact_match
+      - within_1
+      - mae
+      - mean_signed_error
+      - presence_precision
+      - presence_recall
+      - presence_f1
+      - median_latency_s
+      - baselines
+      - by_kind
+      - confusion_gt_pred
+      - exact_match_ci95
+    EvalRunListItem:
+      type: object
+      properties:
+        name:
+          type: string
+        model:
+          type: string
+        split:
+          type: string
+        n:
+          type: integer
+        exact_match:
+          type: number
+        mae:
+          type: number
+        created_at: *id004
+        synthetic_fixture:
+          type: boolean
+      additionalProperties: false
+      required:
+      - name
+      - model
+      - split
+      - n
+      - exact_match
+      - mae
+      - created_at
+    EvalRun:
+      type: object
+      properties:
+        name:
+          type: string
+        model:
+          type: string
+        split:
+          type: string
+        extra_body:
+          type: object
+          additionalProperties: true
+        summary:
+          $ref: '#/components/schemas/EvalSummary'
+      additionalProperties: false
+      required:
+      - name
+      - model
+      - split
+      - extra_body
+      - summary
+    EvalFailure:
+      type: object
+      properties:
+        id:
+          type: string
+        gt:
+          type: integer
+        pred:
+          type: integer
+          nullable: true
+        kind:
+          type: string
+        raw:
+          type: string
+        image_url:
+          type: string
+          nullable: true
+      additionalProperties: false
+      required:
+      - id
+      - gt
+      - pred
+      - kind
+      - raw
+      - image_url
+    EvalCompare:
+      type: object
+      properties:
+        n_paired:
+          type: integer
+        A:
+          type: string
+        B:
+          type: string
+        exact_A:
+          type: number
+        exact_B:
+          type: number
+        only_B_right:
+          type: integer
+        only_A_right:
+          type: integer
+        mcnemar_exact_p:
+          type: number
+        mae_improvement_B_over_A:
+          type: number
+        mae_improvement_ci95:
+          type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
+      additionalProperties: false
+      required:
+      - n_paired
+      - A
+      - B
+      - exact_A
+      - exact_B
+      - only_B_right
+      - only_A_right
+      - mcnemar_exact_p
+      - mae_improvement_B_over_A
+      - mae_improvement_ci95
+    DatasetInfo:
+      type: object
+      properties:
+        name:
+          type: string
+        built_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        recipe_sha256:
+          type: string
+          nullable: true
+        card_markdown:
+          type: string
+          nullable: true
+        splits:
+          type: array
+          items:
+            type: object
+            properties:
+              split:
+                type: string
+              crops:
+                type: integer
+              positive:
+                type: integer
+              confuser:
+                type: integer
+              background:
+                type: integer
+            additionalProperties: false
+            required:
+            - split
+            - crops
+            - positive
+            - confuser
+            - background
+        qa_sheet_urls:
+          type: array
+          items:
+            type: string
+      additionalProperties: false
+      required:
+      - name
+      - built_at
+      - recipe_sha256
+      - card_markdown
+      - splits
+      - qa_sheet_urls
+    AnnotationSet:
+      type: object
+      properties:
+        set_id:
+          type: string
+        name:
+          type: string
+        created_at: *id004
+        items:
+          type: integer
+        annotated:
+          type: integer
+      additionalProperties: false
+      required:
+      - set_id
+      - name
+      - created_at
+      - items
+      - annotated
+    AnnotationItem:
+      type: object
+      properties:
+        item_id:
+          type: string
+        set_id:
+          type: string
+        image_url:
+          type: string
+        pallet_count:
+          type: integer
+          nullable: true
+        pallets: *id008
+        notes:
+          type: string
+          nullable: true
+        annotator:
+          type: string
+          nullable: true
+        updated_at: *id004
+      additionalProperties: false
+      required:
+      - item_id
+      - set_id
+      - image_url
+      - pallet_count
+      - pallets
+      - notes
+      - annotator
+      - updated_at
+    User:
+      type: object
+      properties:
+        user_id:
+          type: string
+        username:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+        disabled:
+          type: boolean
+        created_at: *id004
+      additionalProperties: false
+      required:
+      - user_id
+      - username
+      - role
+      - disabled
+      - created_at
+    Me:
+      type: object
+      properties:
+        user_id:
+          type: string
+        username:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+        csrf_token:
+          type: string
+        auth_mode:
+          type: string
+          enum:
+          - 'off'
+          - local
+      additionalProperties: false
+      required:
+      - user_id
+      - username
+      - role
+      - csrf_token
+      - auth_mode
+    ApiKey:
+      type: object
+      properties:
+        key_id:
+          type: string
+        name:
+          type: string
+        role:
+          $ref: '#/components/schemas/Role'
+        created_at: *id004
+        last_used_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        revoked_at:
+          type: string
+          format: date-time
+          description: ISO 8601, UTC
+          nullable: true
+        secret:
+          type: string
+          description: returned once, at creation only
+      additionalProperties: false
+      required:
+      - key_id
+      - name
+      - role
+      - created_at
+      - last_used_at
+      - revoked_at
+    AuditLogEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        ts: *id004
+        actor:
+          type: string
+        action:
+          type: string
+        target:
+          type: string
+          nullable: true
+        detail:
+          type: object
+          additionalProperties: true
+      additionalProperties: false
+      required:
+      - id
+      - ts
+      - actor
+      - action
+      - target
+      - detail
+    DemoScenario:
+      type: object
+      properties:
+        scenario_id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        steps:
+          type: array
+          items:
+            type: string
+        simulated:
+          type: boolean
+      additionalProperties: false
+      required:
+      - scenario_id
+      - title
+      - description
+      - steps
+      - simulated
+    Meta:
+      type: object
+      properties:
+        version:
+          type: string
+        mock_mode:
+          type: boolean
+        rollout_mode:
+          $ref: '#/components/schemas/RolloutMode'
+        auth_mode:
+          type: string
+          enum:
+          - 'off'
+          - local
+        timezone:
+          type: string
+        features:
+          type: object
+          additionalProperties:
+            type: boolean
+        limits:
+          type: object
+          properties:
+            max_upload_mb:
+              type: integer
+            chat_max_chars:
+              type: integer
+          additionalProperties: false
+          required:
+          - max_upload_mb
+          - chat_max_chars
+      additionalProperties: false
+      required:
+      - version
+      - mock_mode
+      - rollout_mode
+      - auth_mode
+      - timezone
+      - features
+      - limits
+    HealthReport:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+          - degraded
+          - down
+        version:
+          type: string
+        db_ok:
+          type: boolean
+        mock_mode:
+          type: boolean
+      additionalProperties: false
+      required:
+      - status
+      - version
+      - db_ok
+      - mock_mode
+  responses:
+    Error:
+      description: Problem
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E401:
+      description: Not signed in
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E403:
+      description: Role too low
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E404:
+      description: Not found
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E409:
+      description: Conflict with current state
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E412:
+      description: Precondition failed (If-Match)
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E413:
+      description: Upload too large
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E415:
+      description: Unsupported media type
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E422:
+      description: Validation error
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E429:
+      description: Rate limited; see Retry-After
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E503:
+      description: Model server unavailable
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'

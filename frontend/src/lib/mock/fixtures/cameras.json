@@ -1,0 +1,41 @@
+[
+  {
+    "camera_id": "cam-A1",
+    "zone_id": "zone-A",
+    "aisle": "A",
+    "description": "Fixed camera facing aisle A",
+    "source_type": "upload",
+    "source_url": null,
+    "poll_interval_s": null,
+    "latest_frame_url": "/api/v1/cameras/cam-A1/frame",
+    "last_frame_at": "2026-11-01T11:09:00Z",
+    "slot_count": 6,
+    "rois_etag": "\"cam-A1-v1\""
+  },
+  {
+    "camera_id": "cam-B1",
+    "zone_id": "zone-B",
+    "aisle": "B",
+    "description": "Fixed camera facing aisle B",
+    "source_type": "upload",
+    "source_url": null,
+    "poll_interval_s": null,
+    "latest_frame_url": "/api/v1/cameras/cam-B1/frame",
+    "last_frame_at": "2026-11-01T10:29:00Z",
+    "slot_count": 6,
+    "rois_etag": "\"cam-B1-v1\""
+  },
+  {
+    "camera_id": "cam-C1",
+    "zone_id": "zone-C",
+    "aisle": "C",
+    "description": "Fixed camera facing aisle C",
+    "source_type": "upload",
+    "source_url": null,
+    "poll_interval_s": null,
+    "latest_frame_url": "/api/v1/cameras/cam-C1/frame",
+    "last_frame_at": "2026-11-01T10:20:00Z",
+    "slot_count": 6,
+    "rois_etag": "\"cam-C1-v1\""
+  }
+]

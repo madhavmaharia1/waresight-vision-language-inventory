@@ -1,0 +1,2166 @@
+{
+ "results": [
+  {
+   "camera": "cam-A1",
+   "image": "dataset/generated/production/cam-A1.jpg",
+   "wall_s": 20.4,
+   "jobs": [
+    {
+     "id": "job-f6406058",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-3324912e",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-A1-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1001",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A1-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1002",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A1-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1003",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A1-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1004",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-A2",
+   "image": "dataset/generated/production/cam-A2.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-16e3d982",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-32abb473",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-A2-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2001",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A2-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2002",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A2-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2003",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A2-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2004",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-A3",
+   "image": "dataset/generated/production/cam-A3.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-ee12d0f5",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-fb4f9105",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-A3-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-3001",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A3-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-3002",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A3-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-3003",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A3-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-3004",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-A4",
+   "image": "dataset/generated/production/cam-A4.jpg",
+   "wall_s": 21.4,
+   "jobs": [
+    {
+     "id": "job-a9db0f7f",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-caed9ef3",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-A4-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-4001",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A4-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-4002",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A4-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-4003",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": true,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A4-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-4004",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-A5",
+   "image": "dataset/generated/production/cam-A5.jpg",
+   "wall_s": 21.4,
+   "jobs": [
+    {
+     "id": "job-0c5d8d0a",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-396334aa",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-A5-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-5001",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A5-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-5002",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A5-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-5003",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A5-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-5004",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-A6",
+   "image": "dataset/generated/production/cam-A6.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-72d77c6f",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-f439cf5f",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-A6-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-6001",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A6-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-6002",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A6-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-6003",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A6-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-6004",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-A7",
+   "image": "dataset/generated/production/cam-A7.jpg",
+   "wall_s": 22.0,
+   "jobs": [
+    {
+     "id": "job-3b7b5e13",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-16a47da3",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-A7-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-7001",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A7-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-7002",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A7-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-7003",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A7-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-7004",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-A8",
+   "image": "dataset/generated/production/cam-A8.jpg",
+   "wall_s": 21.4,
+   "jobs": [
+    {
+     "id": "job-76b229b3",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-5cfc36dc",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-A8-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-8001",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A8-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-8002",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A8-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-8003",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-A8-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-8004",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-B1",
+   "image": "dataset/generated/production/cam-B1.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-b8aed8f0",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-8c8159a8",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-B1-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1101",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B1-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1102",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B1-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1103",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B1-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1104",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-B2",
+   "image": "dataset/generated/production/cam-B2.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-a988e38b",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-5005c41e",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-B2-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1201",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B2-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1202",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B2-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1203",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B2-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1204",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-B3",
+   "image": "dataset/generated/production/cam-B3.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-7c2ecd6e",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-99eefa15",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-B3-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1301",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B3-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1302",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B3-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1303",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B3-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1304",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-B4",
+   "image": "dataset/generated/production/cam-B4.jpg",
+   "wall_s": 21.4,
+   "jobs": [
+    {
+     "id": "job-0737d0ec",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-839d12a1",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-B4-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1401",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B4-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1402",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B4-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1403",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B4-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1404",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-B5",
+   "image": "dataset/generated/production/cam-B5.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-4ef07df5",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-720e29b7",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-B5-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1501",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B5-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1502",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B5-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1503",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B5-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1504",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-B6",
+   "image": "dataset/generated/production/cam-B6.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-1b800b64",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-e0479336",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-B6-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1601",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B6-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1602",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B6-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1603",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B6-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1604",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-B7",
+   "image": "dataset/generated/production/cam-B7.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-f0e15c70",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-1c4e563b",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-B7-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1701",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B7-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1702",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B7-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1703",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B7-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1704",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-B8",
+   "image": "dataset/generated/production/cam-B8.jpg",
+   "wall_s": 21.4,
+   "jobs": [
+    {
+     "id": "job-5eb41fe8",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-4646b9ec",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-B8-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1801",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B8-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1802",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B8-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-1803",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-B8-4",
+     "status": "unknown",
+     "load_state": null,
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": true
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C1",
+   "image": "dataset/generated/production/cam-C1.jpg",
+   "wall_s": 22.0,
+   "jobs": [
+    {
+     "id": "job-1d648d8d",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-8ff3ce62",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C1-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2101",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C1-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2102",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C1-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2103",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C1-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2104",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C10",
+   "image": "dataset/generated/production/cam-C10.jpg",
+   "wall_s": 20.4,
+   "jobs": [
+    {
+     "id": "job-c76a3244",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-c64607b2",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C10-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C10-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C10-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C10-4",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C11",
+   "image": "dataset/generated/production/cam-C11.jpg",
+   "wall_s": 19.9,
+   "jobs": [
+    {
+     "id": "job-cd6d0c34",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-37b348ea",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C11-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C11-2",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C11-3",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C11-4",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C12",
+   "image": "dataset/generated/production/cam-C12.jpg",
+   "wall_s": 17.8,
+   "jobs": [
+    {
+     "id": "job-7a631acc",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-59b707c1",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C12-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C12-2",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C12-3",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C12-4",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C2",
+   "image": "dataset/generated/production/cam-C2.jpg",
+   "wall_s": 21.5,
+   "jobs": [
+    {
+     "id": "job-8a3be78e",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-73626b25",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C2-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2201",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C2-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2202",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C2-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2203",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C2-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2204",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C3",
+   "image": "dataset/generated/production/cam-C3.jpg",
+   "wall_s": 22.5,
+   "jobs": [
+    {
+     "id": "job-8c2afaca",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-097cb4c9",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C3-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2301",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C3-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2302",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C3-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [
+      "crushed_box",
+      "torn_wrap"
+     ],
+     "flags": {
+      "stale": false,
+      "damaged": true,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C3-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2304",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C4",
+   "image": "dataset/generated/production/cam-C4.jpg",
+   "wall_s": 20.9,
+   "jobs": [
+    {
+     "id": "job-24c081ba",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-670993ea",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C4-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2401",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C4-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2402",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C4-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [
+      "tilted_load"
+     ],
+     "flags": {
+      "stale": false,
+      "damaged": true,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C4-4",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": "SKU-2404",
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C5",
+   "image": "dataset/generated/production/cam-C5.jpg",
+   "wall_s": 13.1,
+   "jobs": [
+    {
+     "id": "job-ef9b3eaa",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-ea2c1944",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C5-1",
+     "status": "empty",
+     "load_state": null,
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C5-2",
+     "status": "empty",
+     "load_state": null,
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C5-3",
+     "status": "empty",
+     "load_state": null,
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C5-4",
+     "status": "empty",
+     "load_state": null,
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C6",
+   "image": "dataset/generated/production/cam-C6.jpg",
+   "wall_s": 11.0,
+   "jobs": [
+    {
+     "id": "job-adc78942",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-8e81b43c",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C6-1",
+     "status": "empty",
+     "load_state": null,
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C6-2",
+     "status": "empty",
+     "load_state": null,
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C6-3",
+     "status": "empty",
+     "load_state": null,
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C6-4",
+     "status": "empty",
+     "load_state": null,
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C7",
+   "image": "dataset/generated/production/cam-C7.jpg",
+   "wall_s": 19.4,
+   "jobs": [
+    {
+     "id": "job-74537b79",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-7bdfdb52",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C7-1",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C7-2",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C7-3",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C7-4",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C8",
+   "image": "dataset/generated/production/cam-C8.jpg",
+   "wall_s": 17.2,
+   "jobs": [
+    {
+     "id": "job-fafdef38",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-f081d11f",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C8-1",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C8-2",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C8-3",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C8-4",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  },
+  {
+   "camera": "cam-C9",
+   "image": "dataset/generated/production/cam-C9.jpg",
+   "wall_s": 20.4,
+   "jobs": [
+    {
+     "id": "job-feb69955",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    },
+    {
+     "id": "job-d36e5c5d",
+     "status": "done",
+     "progress": {
+      "done": 4,
+      "total": 4
+     }
+    }
+   ],
+   "slots": [
+    {
+     "slot_id": "cam-C9-1",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C9-2",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C9-3",
+     "status": "occupied",
+     "load_state": "loaded",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    },
+    {
+     "slot_id": "cam-C9-4",
+     "status": "occupied",
+     "load_state": "empty_pallet",
+     "sku": null,
+     "damage": [],
+     "flags": {
+      "stale": false,
+      "damaged": false,
+      "wrong_location": false,
+      "needs_review": false
+     }
+    }
+   ]
+  }
+ ],
+ "failures": 0
+}

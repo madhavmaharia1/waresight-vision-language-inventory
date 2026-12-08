@@ -1,0 +1,32 @@
+{
+  "obs_id": 20,
+  "slot_id": "A-03-1",
+  "ts": "2026-11-01T07:46:00Z",
+  "status": "committed",
+  "confidence": 0.92,
+  "review_reason": null,
+  "reading": {
+    "pallet_count": 1,
+    "pallets": [
+      {
+        "load_state": "loaded",
+        "label_text": "SKU-3003 LOT 2405 QTY 48",
+        "sku": "SKU-3003",
+        "stack_layers": 2,
+        "damage": [],
+        "legible": true,
+        "confidence": 0.92
+      }
+    ],
+    "scene_confidence": 0.9500000000000001,
+    "notes": null
+  },
+  "image_url": "/api/v1/observations/20/image",
+  "frame_id": null,
+  "latency_s": 5.46,
+  "attempts": 1,
+  "model": "gemma-4-12B-it",
+  "simulated": true,
+  "job_id": null,
+  "resolution": null
+}

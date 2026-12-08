@@ -1,0 +1,12 @@
+{
+  "rollout_mode": "assisted",
+  "commit_streak": 2,
+  "min_confidence": 0.5,
+  "parallel_reads": 2,
+  "max_image_side": 1280,
+  "temperature": 0.0,
+  "stale_after_s": 1800,
+  "frame_retention_days": 14,
+  "timezone": "Asia/Dubai",
+  "slack_webhook_configured": false
+}

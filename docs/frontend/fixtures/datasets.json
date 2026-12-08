@@ -1,0 +1,27 @@
+[
+  {
+    "name": "data_out",
+    "built_at": "2026-11-01T09:00:00Z",
+    "recipe_sha256": "ab12cd34ef560000000000000000000000000000000000000000000000000000",
+    "card_markdown": "# LOCO pallet-counting set: data card\n\n- Split by capture environment (train 2,3,5 / val 1 / test 4).\n- Fixture text.",
+    "splits": [
+      {
+        "split": "train",
+        "crops": 3000,
+        "positive": 2010,
+        "confuser": 660,
+        "background": 330
+      },
+      {
+        "split": "val",
+        "crops": 400,
+        "positive": 268,
+        "confuser": 88,
+        "background": 44
+      }
+    ],
+    "qa_sheet_urls": [
+      "/api/v1/datasets/data_out/images/qa/train_contact_sheet.jpg"
+    ]
+  }
+]

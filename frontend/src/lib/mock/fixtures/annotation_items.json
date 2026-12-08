@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "item_id": "it-1",
+      "set_id": "set-1",
+      "image_url": "/api/v1/annotation/items/it-1/image",
+      "pallet_count": 1,
+      "pallets": [
+        {
+          "load_state": "loaded",
+          "label_text": "SKU-1001 LOT 2417 QTY 24",
+          "sku": "SKU-1001",
+          "damage": [],
+          "legible": true
+        }
+      ],
+      "notes": null,
+      "annotator": "talha",
+      "updated_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "item_id": "it-2",
+      "set_id": "set-1",
+      "image_url": "/api/v1/annotation/items/it-2/image",
+      "pallet_count": null,
+      "pallets": [],
+      "notes": null,
+      "annotator": null,
+      "updated_at": "2026-11-01T09:31:00Z"
+    }
+  ],
+  "next_cursor": null
+}

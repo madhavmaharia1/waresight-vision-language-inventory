@@ -1,0 +1,40 @@
+id: 1
+event: message.start
+data: {"conversation_id": "conv-1", "message_id": 2, "model": "qwen3.8-27b"}
+
+id: 2
+event: tool.call
+data: {"call_id": "call_1", "name": "find_sku", "arguments": {"sku": "SKU-1001"}, "level": "L0", "requires_approval": false}
+
+id: 3
+event: tool.result
+data: {"call_id": "call_1", "name": "find_sku", "ok": true, "duration_ms": 12, "result_preview": "4 slots: A-02-1, A-03-2, C-02-2, C-03-1", "references": [{"type": "sku", "id": "SKU-1001", "label": "Bottled water 500ml x24"}, {"type": "slot", "id": "A-02-1"}, {"type": "slot", "id": "A-03-2"}, {"type": "slot", "id": "C-02-2"}, {"type": "slot", "id": "C-03-1"}]}
+
+id: 4
+event: token
+data: {"delta": "SKU-1001 (Bottled water "}
+
+id: 5
+event: token
+data: {"delta": "500ml x24) is currently in 4 "}
+
+id: 6
+event: token
+data: {"delta": "slots: A-02-1, A-03-2, "}
+
+id: 7
+event: token
+data: {"delta": "C-02-2, C-03-1. Readings are "}
+
+id: 8
+event: token
+data: {"delta": "from the latest committed "}
+
+id: 9
+event: token
+data: {"delta": "state. "}
+
+id: 99
+event: message.end
+data: {"message_id": 2, "finish_reason": "stop", "usage": {"prompt_tokens": 912, "completion_tokens": 58}, "references": [{"type": "sku", "id": "SKU-1001", "label": "Bottled water 500ml x24"}, {"type": "slot", "id": "A-02-1"}, {"type": "slot", "id": "A-03-2"}, {"type": "slot", "id": "C-02-2"}, {"type": "slot", "id": "C-03-1"}]}
+

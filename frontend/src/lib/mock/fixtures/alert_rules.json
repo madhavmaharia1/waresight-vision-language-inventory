@@ -1,0 +1,41 @@
+[
+  {
+    "rule_id": "rule-1",
+    "name": "Wrong location or damage",
+    "enabled": true,
+    "match": {
+      "event_types": [
+        "WRONG_LOCATION",
+        "DAMAGE_FLAGGED"
+      ],
+      "severities": [
+        "warn",
+        "critical"
+      ],
+      "zone_ids": [],
+      "skus": []
+    },
+    "channels": [
+      "in_app",
+      "slack"
+    ],
+    "cooldown_s": 600
+  },
+  {
+    "rule_id": "rule-2",
+    "name": "Read failures",
+    "enabled": false,
+    "match": {
+      "event_types": [
+        "READ_FAILED"
+      ],
+      "severities": [],
+      "zone_ids": [],
+      "skus": []
+    },
+    "channels": [
+      "in_app"
+    ],
+    "cooldown_s": 300
+  }
+]

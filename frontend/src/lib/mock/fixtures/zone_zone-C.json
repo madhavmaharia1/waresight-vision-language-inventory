@@ -1,0 +1,287 @@
+{
+  "zone": {
+    "zone_id": "zone-C",
+    "name": "Aisle C",
+    "description": "Bays 1 to 3, two levels (camera offline for two slots)",
+    "grid_rows": 2,
+    "grid_cols": 3,
+    "camera_ids": [
+      "cam-C1"
+    ],
+    "counts": {
+      "total": 6,
+      "occupied": 4,
+      "empty": 0,
+      "unknown": 2,
+      "damaged": 0,
+      "needs_review": 1,
+      "wrong_location": 0,
+      "stale": 4
+    },
+    "last_frame_at": "2026-11-01T10:20:00Z",
+    "latest_frame_url": "/api/v1/cameras/cam-C1/frame"
+  },
+  "cameras": [
+    {
+      "camera_id": "cam-C1",
+      "zone_id": "zone-C",
+      "aisle": "C",
+      "description": "Fixed camera facing aisle C",
+      "source_type": "upload",
+      "source_url": null,
+      "poll_interval_s": null,
+      "latest_frame_url": "/api/v1/cameras/cam-C1/frame",
+      "last_frame_at": "2026-11-01T10:20:00Z",
+      "slot_count": 6,
+      "rois_etag": "\"cam-C1-v1\""
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "C-01-2",
+      "zone_id": "zone-C",
+      "camera_id": "cam-C1",
+      "aisle": "C",
+      "bay": 1,
+      "level": 2,
+      "grid_row": 0,
+      "grid_col": 0,
+      "roi": {
+        "x0": 0.0,
+        "y0": 0.0,
+        "x1": 0.3333333333333333,
+        "y1": 0.5
+      },
+      "expected_sku": "SKU-8008",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-8008",
+        "sku_name": "Dishwasher tablets x6",
+        "label_text": "SKU-8008 LOT 2408 QTY 24",
+        "damage": [],
+        "updated_at": "2026-11-01T06:14:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": true
+      },
+      "last_observation": {
+        "obs_id": 28,
+        "ts": "2026-11-01T10:20:00Z",
+        "status": "review",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/28/image"
+      }
+    },
+    {
+      "slot_id": "C-02-2",
+      "zone_id": "zone-C",
+      "camera_id": "cam-C1",
+      "aisle": "C",
+      "bay": 2,
+      "level": 2,
+      "grid_row": 0,
+      "grid_col": 1,
+      "roi": {
+        "x0": 0.3333333333333333,
+        "y0": 0.0,
+        "x1": 0.6666666666666666,
+        "y1": 0.5
+      },
+      "expected_sku": "SKU-1001",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "sku_name": "Bottled water 500ml x24",
+        "label_text": "SKU-1001 LOT 2473 QTY 12",
+        "damage": [],
+        "updated_at": "2026-11-01T06:15:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 15,
+        "ts": "2026-11-01T06:15:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/15/image"
+      }
+    },
+    {
+      "slot_id": "C-03-2",
+      "zone_id": "zone-C",
+      "camera_id": "cam-C1",
+      "aisle": "C",
+      "bay": 3,
+      "level": 2,
+      "grid_row": 0,
+      "grid_col": 2,
+      "roi": {
+        "x0": 0.6666666666666666,
+        "y0": 0.0,
+        "x1": 1.0,
+        "y1": 0.5
+      },
+      "expected_sku": "SKU-7007",
+      "capacity": 1,
+      "state": {
+        "status": "unknown",
+        "load_state": null,
+        "sku": null,
+        "sku_name": null,
+        "label_text": null,
+        "damage": [],
+        "updated_at": null,
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": false,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": null
+    },
+    {
+      "slot_id": "C-01-1",
+      "zone_id": "zone-C",
+      "camera_id": "cam-C1",
+      "aisle": "C",
+      "bay": 1,
+      "level": 1,
+      "grid_row": 1,
+      "grid_col": 0,
+      "roi": {
+        "x0": 0.0,
+        "y0": 0.5,
+        "x1": 0.3333333333333333,
+        "y1": 1.0
+      },
+      "expected_sku": "SKU-7007",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-7007",
+        "sku_name": "Rice 10kg x20",
+        "label_text": "SKU-7007 LOT 2463 QTY 48",
+        "damage": [],
+        "updated_at": "2026-11-01T06:13:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 27,
+        "ts": "2026-11-01T10:12:00Z",
+        "status": "review",
+        "confidence": 0.31,
+        "image_url": "/api/v1/observations/27/image"
+      }
+    },
+    {
+      "slot_id": "C-02-1",
+      "zone_id": "zone-C",
+      "camera_id": "cam-C1",
+      "aisle": "C",
+      "bay": 2,
+      "level": 1,
+      "grid_row": 1,
+      "grid_col": 1,
+      "roi": {
+        "x0": 0.3333333333333333,
+        "y0": 0.5,
+        "x1": 0.6666666666666666,
+        "y1": 1.0
+      },
+      "expected_sku": "SKU-8008",
+      "capacity": 1,
+      "state": {
+        "status": "unknown",
+        "load_state": null,
+        "sku": null,
+        "sku_name": null,
+        "label_text": null,
+        "damage": [],
+        "updated_at": null,
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": false,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": null
+    },
+    {
+      "slot_id": "C-03-1",
+      "zone_id": "zone-C",
+      "camera_id": "cam-C1",
+      "aisle": "C",
+      "bay": 3,
+      "level": 1,
+      "grid_row": 1,
+      "grid_col": 2,
+      "roi": {
+        "x0": 0.6666666666666666,
+        "y0": 0.5,
+        "x1": 1.0,
+        "y1": 1.0
+      },
+      "expected_sku": "SKU-1001",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "sku_name": "Bottled water 500ml x24",
+        "label_text": "SKU-1001 LOT 2434 QTY 48",
+        "damage": [],
+        "updated_at": "2026-11-01T06:16:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 16,
+        "ts": "2026-11-01T06:16:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/16/image"
+      }
+    }
+  ]
+}

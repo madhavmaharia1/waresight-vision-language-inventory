@@ -1,0 +1,36 @@
+id: 101
+event: slot.updated
+data: {"slot": {"slot_id": "A-03-1", "zone_id": "zone-A", "camera_id": "cam-A1", "aisle": "A", "bay": 3, "level": 1, "grid_row": 1, "grid_col": 2, "roi": {"x0": 0.6666666666666666, "y0": 0.5, "x1": 1.0, "y1": 1.0}, "expected_sku": "SKU-3003", "capacity": 1, "state": {"status": "occupied", "load_state": "loaded", "sku": "SKU-3003", "sku_name": "Canned tomatoes x48", "label_text": "SKU-3003 LOT 2405 QTY 48", "damage": [], "updated_at": "2026-11-01T07:46:00Z", "pending": null, "pending_streak": 0, "commit_streak_required": 2}, "flags": {"stale": true, "damaged": false, "wrong_location": false, "needs_review": false}, "last_observation": {"obs_id": 20, "ts": "2026-11-01T07:46:00Z", "status": "committed", "confidence": 0.92, "image_url": "/api/v1/observations/20/image"}}}
+
+id: 102
+event: event.created
+data: {"event": {"event_id": 4, "ts": "2026-11-01T06:03:00Z", "slot_id": "A-02-1", "zone_id": "zone-A", "type": "WRONG_LOCATION", "severity": "warn", "detail": {"expected": "SKU-2002", "found": "SKU-1001"}, "obs_id": 3, "simulated": true}}
+
+id: 103
+event: review.created
+data: {"item": {"obs_id": 29, "slot_id": "B-03-2", "zone_id": "zone-B", "ts": "2026-11-01T10:29:00Z", "reason": "pallet_count does not match pallet list", "confidence": 0.92, "reading": {"pallet_count": 2, "pallets": [{"load_state": "loaded", "label_text": "SKU-6006 LOT 2484 QTY 24", "sku": "SKU-6006", "stack_layers": 3, "damage": [], "legible": true, "confidence": 0.92}], "scene_confidence": 0.9500000000000001, "notes": null}, "image_url": "/api/v1/observations/29/image", "current_state": {"status": "occupied", "load_state": "loaded", "sku": "SKU-4004", "sku_name": "Laundry detergent 5L x4", "label_text": "SKU-4004 LOT 2422 QTY 24", "damage": [], "updated_at": "2026-11-01T06:12:00Z", "pending": null, "pending_streak": 0, "commit_streak_required": 2}, "expected_sku": "SKU-4004", "simulated": true}}
+
+id: 104
+event: review.resolved
+data: {"obs_id": 27, "decision": "reject", "resolved_by": "reviewer1"}
+
+id: 105
+event: job.progress
+data: {"job_id": "job-0007", "done": 5, "total": 6, "outcome": {"slot_id": "A-02-1", "read_ok": true, "latency_s": 3.12, "status": "committed", "events": [], "obs_id": null, "error": null}}
+
+id: 106
+event: job.completed
+data: {"job": {"job_id": "job-0006", "kind": "ingest_frame", "camera_id": "cam-A1", "status": "done", "created_at": "2026-11-01T13:51:00Z", "finished_at": "2026-11-01T13:51:19Z", "progress": {"done": 6, "total": 6}, "outcomes": [{"slot_id": "A-01-2", "read_ok": true, "latency_s": 4.65, "status": "committed", "events": [], "obs_id": null, "error": null}, {"slot_id": "A-02-2", "read_ok": true, "latency_s": 3.47, "status": "unchanged", "events": [], "obs_id": null, "error": null}, {"slot_id": "A-03-2", "read_ok": false, "latency_s": 3.63, "status": null, "events": [], "obs_id": null, "error": "APIConnectionError: Connection error."}, {"slot_id": "A-01-1", "read_ok": true, "latency_s": 2.46, "status": "unchanged", "events": [], "obs_id": null, "error": null}, {"slot_id": "A-02-1", "read_ok": true, "latency_s": 3.12, "status": "committed", "events": [], "obs_id": null, "error": null}, {"slot_id": "A-03-1", "read_ok": true, "latency_s": 4.74, "status": "pending", "events": [], "obs_id": null, "error": null}], "frame_id": 40}}
+
+id: 107
+event: health.changed
+data: {"role": "agent", "status": "down", "error": "APIConnectionError: Connection error."}
+
+id: 108
+event: notification.created
+data: {"notification": {"notif_id": 5, "event_id": 3, "title": "Wrong location: A-03-1", "body": "SKU-3003 found, SKU-2002 expected", "severity": "warn", "created_at": "2026-11-01T13:40:00Z", "read_at": null, "link": "/slots/A-03-1"}}
+
+id: 109
+event: config.changed
+data: {"keys": ["rollout_mode"], "settings": {"rollout_mode": "assisted", "commit_streak": 2, "min_confidence": 0.5, "parallel_reads": 2, "max_image_side": 1280, "temperature": 0.0, "stale_after_s": 1800, "frame_retention_days": 14, "timezone": "Asia/Dubai", "slack_webhook_configured": false}}
+

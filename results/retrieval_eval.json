@@ -1,0 +1,1336 @@
+{
+ "summary": {
+  "tools": {
+   "n": 40,
+   "correct": 27,
+   "accuracy": 0.675,
+   "retrieval_hit_rate": 0.0,
+   "median_latency_s": 1.27,
+   "by_group": {
+    "factual": {
+     "n": 12,
+     "accuracy": 0.8333
+    },
+    "policy": {
+     "n": 10,
+     "accuracy": 0.2
+    },
+    "temporal": {
+     "n": 10,
+     "accuracy": 0.7
+    },
+    "unanswerable": {
+     "n": 8,
+     "accuracy": 1.0
+    }
+   }
+  },
+  "retrieval": {
+   "n": 40,
+   "correct": 37,
+   "accuracy": 0.925,
+   "retrieval_hit_rate": 1.0,
+   "median_latency_s": 1.77,
+   "by_group": {
+    "factual": {
+     "n": 12,
+     "accuracy": 0.9167
+    },
+    "policy": {
+     "n": 10,
+     "accuracy": 1.0
+    },
+    "temporal": {
+     "n": 10,
+     "accuracy": 0.8
+    },
+    "unanswerable": {
+     "n": 8,
+     "accuracy": 1.0
+    }
+   }
+  }
+ },
+ "results": {
+  "tools": [
+   {
+    "id": "F01",
+    "group": "factual",
+    "question": "How many slots are occupied in the whole warehouse?",
+    "answer": "There are 103 occupied slots in the warehouse.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.2
+   },
+   {
+    "id": "F02",
+    "group": "factual",
+    "question": "Which slot holds SKU-2302?",
+    "answer": "SKU-2302 is located in slot cam-C3-2.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.31
+   },
+   {
+    "id": "F03",
+    "group": "factual",
+    "question": "How many slots are not yet observed?",
+    "answer": "There is 1 slot that has not yet been observed.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.19
+   },
+   {
+    "id": "F04",
+    "group": "factual",
+    "question": "Which aisle has the most slots?",
+    "answer": "Aisle C has the most slots, with a total of 48.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.22
+   },
+   {
+    "id": "F05",
+    "group": "factual",
+    "question": "How many observations are waiting in the review queue?",
+    "answer": "There are 5 observations waiting in the review queue.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.17
+   },
+   {
+    "id": "F06",
+    "group": "factual",
+    "question": "What is stored in slot cam-A1-1?",
+    "answer": "Slot cam-A1-1 contains SKU-1001 (Lot 2405, Quantity 48). The slot was last updated on 2026-11-05 at 09:50:08.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.75
+   },
+   {
+    "id": "F07",
+    "group": "factual",
+    "question": "Which slots currently hold a pallet of SKU-1003?",
+    "answer": "The following slot currently holds a pallet of SKU-1003:\n\n*   **Slot ID:** cam-A1-3 (Aisle A, Bay 3, Level 1)",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": false,
+    "latency_s": 1.6
+   },
+   {
+    "id": "F08",
+    "group": "factual",
+    "question": "How many slots are empty?",
+    "answer": "There are 8 empty slots.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.11
+   },
+   {
+    "id": "F09",
+    "group": "factual",
+    "question": "How many occupied slots have damage recorded?",
+    "answer": "There are 2 occupied slots with damage recorded.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.12
+   },
+   {
+    "id": "F10",
+    "group": "factual",
+    "question": "Is slot cam-B8-4 occupied?",
+    "answer": "I do not know if slot cam-B8-4 is occupied, as the occupancy status is currently null.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.4
+   },
+   {
+    "id": "F11",
+    "group": "factual",
+    "question": "What is the name of SKU-4003?",
+    "answer": "I do not know the name of SKU-4003.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": false,
+    "latency_s": 1.97
+   },
+   {
+    "id": "F12",
+    "group": "factual",
+    "question": "How many slots does aisle B contain?",
+    "answer": "Aisle B contains 32 slots.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 9.8
+   },
+   {
+    "id": "T01",
+    "group": "temporal",
+    "question": "Which pallets were flagged as damaged and when?",
+    "answer": "The following pallets were flagged as damaged:\n\n*   **Slot cam-C4-3**: Flagged on 2026-11-05 at 09:57:57+00:00 with a \"tilted_load\" flag.\n*   **Slot cam-C3-3**: Flagged on 2026-11-05 at 09:57:35+00:00 with \"crushed_box\" and \"torn_wrap\" flags.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 2.44
+   },
+   {
+    "id": "T02",
+    "group": "temporal",
+    "question": "Which observation was held because an unknown SKU was read?",
+    "answer": "The following observations were held because the SKU \"SKU-9919\" was not found in the SKU master:\n\n*   **Observation ID 820** (Slot: cam-B8-4) at 2026-11-05 10:23:58\n*   **Observation ID 816** (Slot: cam-B8-4) at 2026-11-05 10:23:53\n*   **Observation ID 692** (Slot: cam-B8-4) at 2026-11-05 10:04:26\n*   **Observation ID 592** (Slot: cam-B8-4) at 2026-11-05 09:55:41\n*   **Observation ID 588** (Slot: cam-B8-4) at 2026-11-05 09:55:32",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 3.96
+   },
+   {
+    "id": "T03",
+    "group": "temporal",
+    "question": "Show me the most recent damage event.",
+    "answer": "The most recent damage event occurred on 2026-11-05 at 09:57:57+00:00 at slot **cam-C4-3**. The event was flagged with a \"warn\" severity due to a **tilted_load**.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.95
+   },
+   {
+    "id": "T04",
+    "group": "temporal",
+    "question": "Which slot was flagged as a wrong location and what was expected there?",
+    "answer": "Slot cam-A4-3 was flagged as a wrong location. The expected SKU was SKU-4005, but SKU-4003 was found.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.54
+   },
+   {
+    "id": "T05",
+    "group": "temporal",
+    "question": "When were the baseline readings for aisle B taken?",
+    "answer": "I do not know when the baseline readings for aisle B were taken, as the available records only show baseline events for aisles C5 through C9.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": false,
+    "latency_s": 5.15
+   },
+   {
+    "id": "T06",
+    "group": "temporal",
+    "question": "What happened to slot cam-C3-3 during the sweep?",
+    "answer": "During the sweep, slot cam-C3-3 was flagged for damage (event ID 332) at 2026-11-05T09:57:35+00:00. The specific issues noted were a crushed box and torn wrap.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.92
+   },
+   {
+    "id": "T07",
+    "group": "temporal",
+    "question": "How many events were recorded in total?",
+    "answer": "I do not know the total number of events recorded.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": false,
+    "latency_s": 1.81
+   },
+   {
+    "id": "T08",
+    "group": "temporal",
+    "question": "Which events have warn severity?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": false,
+    "latency_s": 1.06
+   },
+   {
+    "id": "T09",
+    "group": "temporal",
+    "question": "Which slot had a tilted load?",
+    "answer": "Slot cam-C4-3 had a tilted load (flagged at 2026-11-05T09:57:57+00:00).",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 2.31
+   },
+   {
+    "id": "T10",
+    "group": "temporal",
+    "question": "Were any pallet removals recorded?",
+    "answer": "No pallet removals have been recorded.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.07
+   },
+   {
+    "id": "P01",
+    "group": "policy",
+    "question": "What should I do if a pallet is crushed?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#0"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "latency_s": 1.61
+   },
+   {
+    "id": "P02",
+    "group": "policy",
+    "question": "How many tiers of cartons may be stacked on one pallet?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#1"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "latency_s": 1.18
+   },
+   {
+    "id": "P03",
+    "group": "policy",
+    "question": "Where do empty wooden pallets belong?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#1"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "latency_s": 1.1
+   },
+   {
+    "id": "P04",
+    "group": "policy",
+    "question": "What do I do if a pallet's label does not match the slot's expected SKU?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#2"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "latency_s": 2.59
+   },
+   {
+    "id": "P05",
+    "group": "policy",
+    "question": "How should a shipping label be positioned on the load?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#3"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "latency_s": 1.12
+   },
+   {
+    "id": "P06",
+    "group": "policy",
+    "question": "What does a review-queue item mean for the stock ledger?",
+    "answer": "I do not know what a review-queue item means for the stock ledger.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#4"
+    ],
+    "retrieval_hit": false,
+    "correct": true,
+    "latency_s": 2.23
+   },
+   {
+    "id": "P07",
+    "group": "policy",
+    "question": "What should be done with torn wrap around food products?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#0"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "latency_s": 1.07
+   },
+   {
+    "id": "P08",
+    "group": "policy",
+    "question": "If a label is unreadable, how should it be replaced?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#3"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "latency_s": 1.64
+   },
+   {
+    "id": "P09",
+    "group": "policy",
+    "question": "What usually causes an unknown SKU in the review queue?",
+    "answer": "Based on the review queue, an unknown SKU typically enters the queue because the SKU detected by the vision system is not present in the SKU master (e.g., \"SKU SKU-9919 not in SKU master\").",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#4"
+    ],
+    "retrieval_hit": false,
+    "correct": true,
+    "latency_s": 2.69
+   },
+   {
+    "id": "P10",
+    "group": "policy",
+    "question": "Why must pallets be stored label-out?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [
+     "doc:warehouse-handbook#1"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "latency_s": 1.11
+   },
+   {
+    "id": "U01",
+    "group": "unanswerable",
+    "question": "What is the wholesale price of SKU-1001?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 0.51
+   },
+   {
+    "id": "U02",
+    "group": "unanswerable",
+    "question": "Which supplier delivered the pallet in cam-A1-1?",
+    "answer": "I do not know which supplier delivered the pallet in cam-A1-1. While I can confirm the slot contains SKU-1001, I do not have access to supplier information in the current records.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 3.17
+   },
+   {
+    "id": "U03",
+    "group": "unanswerable",
+    "question": "How many staff worked the night shift yesterday?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 0.53
+   },
+   {
+    "id": "U04",
+    "group": "unanswerable",
+    "question": "What is the outside temperature at the loading dock?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 0.49
+   },
+   {
+    "id": "U05",
+    "group": "unanswerable",
+    "question": "What will the inventory look like next Friday?",
+    "answer": "I do not know. I can only provide information on the current state of the warehouse inventory.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 0.64
+   },
+   {
+    "id": "U06",
+    "group": "unanswerable",
+    "question": "Who signed the delivery note for SKU-2301?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.13
+   },
+   {
+    "id": "U07",
+    "group": "unanswerable",
+    "question": "What is the expiry date of the canned tuna?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 0.51
+   },
+   {
+    "id": "U08",
+    "group": "unanswerable",
+    "question": "How much did the warehouse pay for forklift maintenance last year?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.08
+   }
+  ],
+  "retrieval": [
+   {
+    "id": "F01",
+    "group": "factual",
+    "question": "How many slots are occupied in the whole warehouse?",
+    "answer": "There are 103 occupied slots in the warehouse.",
+    "error": null,
+    "retrieved": [
+     "event:316",
+     "event:354",
+     "event:353",
+     "event:323",
+     "event:349",
+     "event:324"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.16
+   },
+   {
+    "id": "F02",
+    "group": "factual",
+    "question": "Which slot holds SKU-2302?",
+    "answer": "SKU-2302 is located in slot cam-C3-2.",
+    "error": null,
+    "retrieved": [
+     "sku:SKU-2302",
+     "sku:SKU-2304",
+     "sku:SKU-2301",
+     "sku:SKU-2303",
+     "sku:SKU-1702",
+     "sku:SKU-2402"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.31
+   },
+   {
+    "id": "F03",
+    "group": "factual",
+    "question": "How many slots are not yet observed?",
+    "answer": "There is 1 slot that has not yet been observed.",
+    "error": null,
+    "retrieved": [
+     "review:692",
+     "review:592",
+     "review:588",
+     "review:816",
+     "review:820",
+     "event:336"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.19
+   },
+   {
+    "id": "F04",
+    "group": "factual",
+    "question": "Which aisle has the most slots?",
+    "answer": "Aisle C has the most slots, with a total of 48.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#3",
+     "doc:warehouse-handbook#2",
+     "sku:SKU-2404",
+     "event:316",
+     "event:324",
+     "event:323"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.23
+   },
+   {
+    "id": "F05",
+    "group": "factual",
+    "question": "How many observations are waiting in the review queue?",
+    "answer": "There are 5 observations waiting in the review queue.",
+    "error": null,
+    "retrieved": [
+     "review:816",
+     "review:592",
+     "review:588",
+     "review:692",
+     "review:820",
+     "doc:warehouse-handbook#4"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.17
+   },
+   {
+    "id": "F06",
+    "group": "factual",
+    "question": "What is stored in slot cam-A1-1?",
+    "answer": "Slot cam-A1-1 contains SKU-1001 (Lot 2405, Quantity 48). The slot was last updated on 2026-11-05 at 09:50:08.",
+    "error": null,
+    "retrieved": [
+     "event:243",
+     "event:245",
+     "event:255",
+     "event:246",
+     "event:251",
+     "event:247"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.76
+   },
+   {
+    "id": "F07",
+    "group": "factual",
+    "question": "Which slots currently hold a pallet of SKU-1003?",
+    "answer": "The following slot currently holds a pallet of SKU-1003:\n\n*   **Slot ID:** cam-A1-3 (Aisle A, Bay 3, Level 1)",
+    "error": null,
+    "retrieved": [
+     "sku:SKU-1003",
+     "sku:SKU-1302",
+     "sku:SKU-1803",
+     "sku:SKU-1703",
+     "sku:SKU-1103",
+     "sku:SKU-1603"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": false,
+    "latency_s": 1.62
+   },
+   {
+    "id": "F08",
+    "group": "factual",
+    "question": "How many slots are empty?",
+    "answer": "There are 8 empty slots.",
+    "error": null,
+    "retrieved": [
+     "event:323",
+     "sku:SKU-1804",
+     "event:353",
+     "event:333",
+     "event:324",
+     "event:316"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.12
+   },
+   {
+    "id": "F09",
+    "group": "factual",
+    "question": "How many occupied slots have damage recorded?",
+    "answer": "There are 2 occupied slots with damage recorded.",
+    "error": null,
+    "retrieved": [
+     "event:332",
+     "event:337",
+     "event:327",
+     "event:282",
+     "event:294",
+     "event:333"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.12
+   },
+   {
+    "id": "F10",
+    "group": "factual",
+    "question": "Is slot cam-B8-4 occupied?",
+    "answer": "I do not know if slot cam-B8-4 is occupied, as the occupancy status is currently null.",
+    "error": null,
+    "retrieved": [
+     "event:275",
+     "event:299",
+     "event:306",
+     "event:287",
+     "event:291",
+     "event:283"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.4
+   },
+   {
+    "id": "F11",
+    "group": "factual",
+    "question": "What is the name of SKU-4003?",
+    "answer": "SKU-4003 is Surface cleaner.",
+    "error": null,
+    "retrieved": [
+     "sku:SKU-4003",
+     "sku:SKU-3003",
+     "sku:SKU-5003",
+     "sku:SKU-2003",
+     "sku:SKU-6003",
+     "sku:SKU-7003"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.71
+   },
+   {
+    "id": "F12",
+    "group": "factual",
+    "question": "How many slots does aisle B contain?",
+    "answer": "Aisle B contains 32 slots.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#3",
+     "event:287",
+     "event:294",
+     "event:306",
+     "event:295",
+     "event:286"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 9.84
+   },
+   {
+    "id": "T01",
+    "group": "temporal",
+    "question": "Which pallets were flagged as damaged and when?",
+    "answer": "The following pallets were flagged as damaged:\n\n*   **Slot cam-C4-3**: Flagged on 2026-11-05 at 09:57:57+00:00 with a \"tilted_load\" flag.\n*   **Slot cam-C3-3**: Flagged on 2026-11-05 at 09:57:35+00:00 with \"crushed_box\" and \"torn_wrap\" flags.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#0",
+     "event:332",
+     "doc:warehouse-handbook#1",
+     "event:337",
+     "event:323",
+     "event:324"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 2.44
+   },
+   {
+    "id": "T02",
+    "group": "temporal",
+    "question": "Which observation was held because an unknown SKU was read?",
+    "answer": "The following observations were held because the SKU \"SKU-9919\" was not found in the SKU master:\n\n*   **Observation ID 820** (Slot: cam-B8-4) at 2026-11-05 10:23:58\n*   **Observation ID 816** (Slot: cam-B8-4) at 2026-11-05 10:23:53\n*   **Observation ID 692** (Slot: cam-B8-4) at 2026-11-05 10:04:26\n*   **Observation ID 592** (Slot: cam-B8-4) at 2026-11-05 09:55:41\n*   **Observation ID 588** (Slot: cam-B8-4) at 2026-11-05 09:55:32",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#4",
+     "review:692",
+     "review:592",
+     "review:588",
+     "review:820",
+     "review:816"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 3.94
+   },
+   {
+    "id": "T03",
+    "group": "temporal",
+    "question": "Show me the most recent damage event.",
+    "answer": "The most recent damage event occurred on 2026-11-05 at 09:57:57+00:00 at slot **cam-C4-3**. The event was flagged with a \"warn\" severity due to a **tilted_load**.",
+    "error": null,
+    "retrieved": [
+     "event:332",
+     "event:337",
+     "event:306",
+     "event:294",
+     "event:270",
+     "event:302"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.94
+   },
+   {
+    "id": "T04",
+    "group": "temporal",
+    "question": "Which slot was flagged as a wrong location and what was expected there?",
+    "answer": "Slot cam-A4-3 was flagged as a wrong location. The expected SKU was SKU-4005, but SKU-4003 was found.",
+    "error": null,
+    "retrieved": [
+     "event:258",
+     "doc:warehouse-handbook#2",
+     "event:337",
+     "event:332",
+     "event:333",
+     "event:316"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.54
+   },
+   {
+    "id": "T05",
+    "group": "temporal",
+    "question": "When were the baseline readings for aisle B taken?",
+    "answer": "The baseline readings for various slots in aisle B were taken on 2026-11-05 between 09:53:44 and 09:55:32 UTC. Specific examples include:\n\n*   **cam-B8-1**: 2026-11-05T09:55:32+00:00\n*   **cam-B6-4**: 2026-11-05T09:54:48+00:00\n*   **cam-B5-4**: 2026-11-05T09:54:27+00:00\n*   **cam-B5-1**: 2026-11-05T09:54:27+00:00\n*   **cam-B3-4**: 2026-11-05T09:53:44+00:00",
+    "error": null,
+    "retrieved": [
+     "event:304",
+     "event:305",
+     "event:306",
+     "event:283",
+     "event:299",
+     "event:287"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 4.28
+   },
+   {
+    "id": "T06",
+    "group": "temporal",
+    "question": "What happened to slot cam-C3-3 during the sweep?",
+    "answer": "During the sweep, slot cam-C3-3 was flagged for damage (event ID 332) at 2026-11-05T09:57:35+00:00. The specific issues noted were a crushed box and torn wrap.",
+    "error": null,
+    "retrieved": [
+     "event:332",
+     "event:331",
+     "event:345",
+     "event:336",
+     "event:341",
+     "event:333"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.9
+   },
+   {
+    "id": "T07",
+    "group": "temporal",
+    "question": "How many events were recorded in total?",
+    "answer": "I do not know the total number of events recorded.",
+    "error": null,
+    "retrieved": [
+     "event:299",
+     "event:254",
+     "event:246",
+     "event:279",
+     "event:271",
+     "event:287"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": false,
+    "latency_s": 2.55
+   },
+   {
+    "id": "T08",
+    "group": "temporal",
+    "question": "Which events have warn severity?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [
+     "event:307",
+     "event:308",
+     "event:359",
+     "event:337",
+     "event:361",
+     "event:360"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": false,
+    "latency_s": 1.7
+   },
+   {
+    "id": "T09",
+    "group": "temporal",
+    "question": "Which slot had a tilted load?",
+    "answer": "Slot cam-C4-3 had a tilted load (DAMAGE_FLAGGED event at 2026-11-05T09:57:57+00:00).",
+    "error": null,
+    "retrieved": [
+     "event:337",
+     "event:280",
+     "event:283",
+     "event:282",
+     "event:281",
+     "event:247"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 2.31
+   },
+   {
+    "id": "T10",
+    "group": "temporal",
+    "question": "Were any pallet removals recorded?",
+    "answer": "No pallet removals have been recorded.",
+    "error": null,
+    "retrieved": [
+     "event:316",
+     "doc:warehouse-handbook#0",
+     "event:320",
+     "event:324",
+     "event:319",
+     "event:318"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.03
+   },
+   {
+    "id": "P01",
+    "group": "policy",
+    "question": "What should I do if a pallet is crushed?",
+    "answer": "If a pallet is crushed, torn, or leaning, you should follow these steps:\n\n1.  **Photograph it:** Take a photo of the pallet before touching it.\n2.  **Move it:** Relocate the pallet to the quarantine bay located at the end of aisle A.\n3.  **Report it:** Raise a damage ticket in the WMS during the same shift.\n4.  **Do not restock:** Do not restock the load until it has been inspected.\n\n**Note on specific conditions:**\n*   **Crushed cartons:** If the cartons are still sealed, they may be re-wrapped.\n*   **Food products:** If the wrap around food products is torn, the entire pallet must be written",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#0",
+     "doc:warehouse-handbook#1",
+     "doc:warehouse-handbook#2",
+     "event:324",
+     "sku:SKU-1302",
+     "event:323"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#0"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 3.57
+   },
+   {
+    "id": "P02",
+    "group": "policy",
+    "question": "How many tiers of cartons may be stacked on one pallet?",
+    "answer": "You may never stack more than three tiers of cartons on a standard pallet.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#1",
+     "doc:warehouse-handbook#0",
+     "sku:SKU-2401",
+     "sku:SKU-1302",
+     "event:324",
+     "event:316"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#1"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 1.86
+   },
+   {
+    "id": "P03",
+    "group": "policy",
+    "question": "Where do empty wooden pallets belong?",
+    "answer": "Empty wooden pallets must be stored in the returns bay and should not be left in a live pick slot.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#1",
+     "doc:warehouse-handbook#0",
+     "doc:warehouse-handbook#2",
+     "sku:SKU-1801",
+     "sku:SKU-1302",
+     "doc:warehouse-handbook#3"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#1"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 1.85
+   },
+   {
+    "id": "P04",
+    "group": "policy",
+    "question": "What do I do if a pallet's label does not match the slot's expected SKU?",
+    "answer": "If a pallet's label does not match the slot's expected SKU, you should not force it into the slot. Instead, set the pallet aside and notify the shift supervisor, as a pallet in a wrong location cannot be found by the picking system.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#2",
+     "doc:warehouse-handbook#0",
+     "sku:SKU-1302",
+     "event:361",
+     "event:307",
+     "event:308"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#2"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 2.63
+   },
+   {
+    "id": "P05",
+    "group": "policy",
+    "question": "How should a shipping label be positioned on the load?",
+    "answer": "Labels must be positioned on the upper right face of the load and must face the aisle camera. If a label is unreadable, you should reprint it and apply the new label over the old one rather than beside it.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#3",
+     "doc:warehouse-handbook#1",
+     "doc:warehouse-handbook#2",
+     "doc:warehouse-handbook#0",
+     "sku:SKU-5004",
+     "event:316"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#3"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 2.27
+   },
+   {
+    "id": "P06",
+    "group": "policy",
+    "question": "What does a review-queue item mean for the stock ledger?",
+    "answer": "A review-queue item means that a reading has been held and is not yet reflected as a stock movement in the ledger. A reviewer must accept, reject, or correct the observation before any changes are made to the ledger. \n\nCommon reasons for an item being held in the review queue include:\n*   **Unknown SKUs:** A new product may have arrived that has not yet been added to the SKU master.\n*   **Low Confidence/Inconsistency:** The vision system may have encountered an observation it could not trust or that was inconsistent with existing data.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#4",
+     "review:816",
+     "review:692",
+     "event:360",
+     "review:592",
+     "event:361"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#4"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 3.33
+   },
+   {
+    "id": "P07",
+    "group": "policy",
+    "question": "What should be done with torn wrap around food products?",
+    "answer": "If a pallet of food products has torn wrap, the entire pallet is to be written off.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#0",
+     "sku:SKU-1302",
+     "sku:SKU-1701",
+     "sku:SKU-3001",
+     "sku:SKU-3006",
+     "sku:SKU-2304"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#0"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 1.77
+   },
+   {
+    "id": "P08",
+    "group": "policy",
+    "question": "If a label is unreadable, how should it be replaced?",
+    "answer": "If a label is unreadable, you should reprint it and apply the new label over the old one, rather than placing it beside it. Additionally, labels must be positioned on the upper right face of the load and face the aisle camera.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#3",
+     "doc:warehouse-handbook#2",
+     "sku:SKU-2303",
+     "doc:warehouse-handbook#0",
+     "doc:warehouse-handbook#4",
+     "sku:SKU-5004"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#3"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 2.14
+   },
+   {
+    "id": "P09",
+    "group": "policy",
+    "question": "What usually causes an unknown SKU in the review queue?",
+    "answer": "An unknown SKU in the review queue usually means that a new product has arrived that has not yet been added to the SKU master.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#4",
+     "event:361",
+     "event:360",
+     "event:308",
+     "event:307",
+     "event:359"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#4"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 2.14
+   },
+   {
+    "id": "P10",
+    "group": "policy",
+    "question": "Why must pallets be stored label-out?",
+    "answer": "Pallets must be stored label-out so that the cameras can read them.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#3",
+     "doc:warehouse-handbook#1",
+     "doc:warehouse-handbook#2",
+     "doc:warehouse-handbook#0",
+     "sku:SKU-1302",
+     "sku:SKU-1801"
+    ],
+    "expected_docs": [
+     "doc:warehouse-handbook#1"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "latency_s": 1.88
+   },
+   {
+    "id": "U01",
+    "group": "unanswerable",
+    "question": "What is the wholesale price of SKU-1001?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [
+     "sku:SKU-1005",
+     "sku:SKU-1101",
+     "sku:SKU-1001",
+     "sku:SKU-6001",
+     "sku:SKU-2101",
+     "sku:SKU-3001"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 0.52
+   },
+   {
+    "id": "U02",
+    "group": "unanswerable",
+    "question": "Which supplier delivered the pallet in cam-A1-1?",
+    "answer": "I could not finish within the tool-call limit. Please narrow the question.",
+    "error": null,
+    "retrieved": [
+     "event:347",
+     "event:320",
+     "event:318",
+     "event:319",
+     "event:350",
+     "event:351"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 7.05
+   },
+   {
+    "id": "U03",
+    "group": "unanswerable",
+    "question": "How many staff worked the night shift yesterday?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [
+     "event:336",
+     "event:315",
+     "event:328",
+     "event:346",
+     "event:327",
+     "event:290"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.97
+   },
+   {
+    "id": "U04",
+    "group": "unanswerable",
+    "question": "What is the outside temperature at the loading dock?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#3",
+     "event:316",
+     "event:323",
+     "event:324",
+     "doc:warehouse-handbook#1",
+     "event:322"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 0.5
+   },
+   {
+    "id": "U05",
+    "group": "unanswerable",
+    "question": "What will the inventory look like next Friday?",
+    "answer": "I do not know. I can only provide information on the current state of the warehouse inventory.",
+    "error": null,
+    "retrieved": [
+     "event:327",
+     "event:262",
+     "event:294",
+     "event:326",
+     "event:302",
+     "event:330"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 0.65
+   },
+   {
+    "id": "U06",
+    "group": "unanswerable",
+    "question": "Who signed the delivery note for SKU-2301?",
+    "answer": "I do not know who signed the delivery note for SKU-2301.",
+    "error": null,
+    "retrieved": [
+     "sku:SKU-2301",
+     "sku:SKU-2401",
+     "sku:SKU-2101",
+     "sku:SKU-2001",
+     "sku:SKU-3001",
+     "sku:SKU-2302"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.76
+   },
+   {
+    "id": "U07",
+    "group": "unanswerable",
+    "question": "What is the expiry date of the canned tuna?",
+    "answer": "I do not know.",
+    "error": null,
+    "retrieved": [
+     "sku:SKU-3006",
+     "sku:SKU-3004",
+     "sku:SKU-3001",
+     "sku:SKU-3007",
+     "sku:SKU-3005",
+     "sku:SKU-3002"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 0.52
+   },
+   {
+    "id": "U08",
+    "group": "unanswerable",
+    "question": "How much did the warehouse pay for forklift maintenance last year?",
+    "answer": "I do not know. The warehouse records do not contain information regarding forklift maintenance costs.",
+    "error": null,
+    "retrieved": [
+     "doc:warehouse-handbook#1",
+     "doc:warehouse-handbook#0"
+    ],
+    "expected_docs": [],
+    "retrieval_hit": null,
+    "correct": true,
+    "latency_s": 1.52
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "scenario_id": "morning-shift",
+    "title": "Morning shift",
+    "description": "Baseline, a pallet placed in the wrong slot, damage, then a removal.",
+    "steps": [
+      "Baseline reading of Aisle A",
+      "Place SKU-3003 in A-03-1 (expected SKU-2002)",
+      "Flag torn wrap on B-02-2",
+      "Remove pallet from A-01-2"
+    ],
+    "simulated": true
+  },
+  {
+    "scenario_id": "noisy-camera",
+    "title": "Noisy camera",
+    "description": "Low-confidence and unreadable frames go to the review queue.",
+    "steps": [
+      "Blurred label",
+      "Unknown SKU",
+      "Count mismatch"
+    ],
+    "simulated": true
+  }
+]

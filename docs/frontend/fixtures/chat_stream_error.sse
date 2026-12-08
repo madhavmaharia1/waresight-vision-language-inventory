@@ -1,0 +1,4 @@
+id: 1
+event: error
+data: {"code": "model_unavailable", "message": "The agent model server is not reachable."}
+

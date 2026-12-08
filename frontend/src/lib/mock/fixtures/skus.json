@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "sku": "SKU-1001",
+      "name": "Bottled water 500ml x24",
+      "pallets_on_hand": 4,
+      "locations": 4
+    },
+    {
+      "sku": "SKU-2002",
+      "name": "Paper towels x12",
+      "pallets_on_hand": 1,
+      "locations": 1
+    },
+    {
+      "sku": "SKU-3003",
+      "name": "Canned tomatoes x48",
+      "pallets_on_hand": 2,
+      "locations": 2
+    },
+    {
+      "sku": "SKU-4004",
+      "name": "Laundry detergent 5L x4",
+      "pallets_on_hand": 1,
+      "locations": 1
+    },
+    {
+      "sku": "SKU-5005",
+      "name": "Printer paper A4, 5 reams",
+      "pallets_on_hand": 2,
+      "locations": 2
+    },
+    {
+      "sku": "SKU-6006",
+      "name": "Olive oil 1L x12",
+      "pallets_on_hand": 3,
+      "locations": 3
+    },
+    {
+      "sku": "SKU-7007",
+      "name": "Rice 10kg x20",
+      "pallets_on_hand": 1,
+      "locations": 1
+    },
+    {
+      "sku": "SKU-8008",
+      "name": "Dishwasher tablets x6",
+      "pallets_on_hand": 1,
+      "locations": 1
+    }
+  ],
+  "next_cursor": null
+}

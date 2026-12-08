@@ -1,0 +1,129 @@
+{
+  "seed": 304,
+  "params": {
+    "coco": "/tmp/loco/rgb/loco-all-v1.json",
+    "train_n": 3000,
+    "val_n": 400,
+    "test_n": 400,
+    "pos_frac": 0.67,
+    "conf_frac": 0.22,
+    "min_short": 96,
+    "max_count": 6,
+    "count_weights": "1:0.35,2:0.25,3:0.2,4:0.1,5:0.05,6:0.05",
+    "cap_per_image": 3,
+    "margin_min": 1.25,
+    "margin_max": 2.6,
+    "aspect_min": 0.85,
+    "aspect_max": 1.4,
+    "inside_min": 0.6,
+    "partial_min": 0.15,
+    "tiny_frac": 0.02,
+    "min_native_long": 160,
+    "tries": 6,
+    "max_passes": 3,
+    "limit_images": 0,
+    "out": "/mnt/user-data/outputs/data_prep/loco_recipe",
+    "seed": 304
+  },
+  "splits": {
+    "train": {
+      "requested": 3000,
+      "built": 3000,
+      "pool_images": 2820,
+      "by_kind": {
+        "positive": 2010,
+        "background": 330,
+        "confuser": 660
+      },
+      "by_subset": {
+        "subset-3": 1085,
+        "subset-5": 892,
+        "subset-2": 1023
+      },
+      "count_hist": {
+        "0": 990,
+        "1": 705,
+        "2": 502,
+        "3": 402,
+        "4": 201,
+        "5": 100,
+        "6": 100
+      },
+      "source_images": 1611,
+      "rejected_windows": {
+        "pallet cut by window edge": 35153,
+        "tiny pallet in window": 18067,
+        "overlaps earlier crop": 411,
+        "count out of range": 402,
+        "window too small": 674,
+        "count quota full": 6355,
+        "non-negative window": 708
+      }
+    },
+    "val": {
+      "requested": 400,
+      "built": 400,
+      "pool_images": 1075,
+      "by_kind": {
+        "positive": 268,
+        "confuser": 88,
+        "background": 44
+      },
+      "by_subset": {
+        "subset-1": 400
+      },
+      "count_hist": {
+        "0": 132,
+        "1": 94,
+        "2": 67,
+        "3": 54,
+        "4": 27,
+        "5": 13,
+        "6": 13
+      },
+      "source_images": 216,
+      "rejected_windows": {
+        "pallet cut by window edge": 3039,
+        "overlaps earlier crop": 84,
+        "tiny pallet in window": 1407,
+        "window too small": 154,
+        "count out of range": 21,
+        "count quota full": 1312,
+        "non-negative window": 77
+      }
+    },
+    "test": {
+      "requested": 400,
+      "built": 400,
+      "pool_images": 1202,
+      "by_kind": {
+        "confuser": 88,
+        "positive": 268,
+        "background": 44
+      },
+      "by_subset": {
+        "subset-4": 400
+      },
+      "count_hist": {
+        "0": 132,
+        "1": 94,
+        "2": 67,
+        "3": 54,
+        "4": 27,
+        "5": 13,
+        "6": 13
+      },
+      "source_images": 254,
+      "rejected_windows": {
+        "pallet cut by window edge": 5274,
+        "window too small": 133,
+        "tiny pallet in window": 3162,
+        "count out of range": 42,
+        "overlaps earlier crop": 29,
+        "count quota full": 976,
+        "non-negative window": 89
+      }
+    }
+  },
+  "recipe_sha256": "75e2a172d0816762ea97cc49b46992b82da3458b1989b3dc406465f009f74bd6"
+}

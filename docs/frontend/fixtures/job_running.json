@@ -1,0 +1,51 @@
+{
+  "job_id": "job-0007",
+  "kind": "ingest_frame",
+  "camera_id": "cam-A1",
+  "status": "running",
+  "created_at": "2026-11-01T14:00:00Z",
+  "finished_at": null,
+  "progress": {
+    "done": 4,
+    "total": 6
+  },
+  "outcomes": [
+    {
+      "slot_id": "A-01-2",
+      "read_ok": true,
+      "latency_s": 4.65,
+      "status": "committed",
+      "events": [],
+      "obs_id": null,
+      "error": null
+    },
+    {
+      "slot_id": "A-02-2",
+      "read_ok": true,
+      "latency_s": 3.47,
+      "status": "unchanged",
+      "events": [],
+      "obs_id": null,
+      "error": null
+    },
+    {
+      "slot_id": "A-03-2",
+      "read_ok": false,
+      "latency_s": 3.63,
+      "status": null,
+      "events": [],
+      "obs_id": null,
+      "error": "APIConnectionError: Connection error."
+    },
+    {
+      "slot_id": "A-01-1",
+      "read_ok": true,
+      "latency_s": 2.46,
+      "status": "unchanged",
+      "events": [],
+      "obs_id": null,
+      "error": null
+    }
+  ],
+  "frame_id": 41
+}

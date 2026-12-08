@@ -1,0 +1,54 @@
+# --- secrets and local state -------------------------------------------------------------
+.env
+.env.*
+!.env.example
+media/
+knowledge/index.json
+
+# --- Python ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.ruff_cache/
+
+# --- Node / Svelte -----------------------------------------------------------------------
+node_modules/
+frontend/.svelte-kit/
+frontend/build/
+frontend/.env
+frontend/.env.*
+
+# --- databases ---------------------------------------------------------------------------
+# Local working databases; the schema lives in docs/frontend/migrations and is rebuildable.
+*.db
+*.db-shm
+*.db-wal
+waresight.db*
+
+# --- dataset -----------------------------------------------------------------------------
+# Raw source imagery (LOCO subsets, hand-picked crops) is large and reproducible from the
+# upstream dataset; nothing under dataset/ is tracked. The one exception is the production
+# camera set, which the report's numbers depend on and which is small enough to version.
+# Exclude the contents, not the directory itself: git never descends into an excluded
+# directory, so `dataset/` would also swallow the production images below.
+dataset/*
+!dataset/generated/
+dataset/generated/*
+!dataset/generated/production/
+
+# --- data preparation output -------------------------------------------------------------
+# Generated artefacts: rendered crops, parquet shards and QA contact sheets. Regenerate with
+# the scripts in data_prep/ or tools/; none of it is needed to run the app.
+data_prep/data_out/
+*.parquet
+*.arrow
+
+# --- other generated / heavy artefacts ---------------------------------------------------
+finetuning_results/*.safetensors
+finetuning_results/*.bin
+finetuning_results/adapter_model.bin
+results/*.db
+*.zip

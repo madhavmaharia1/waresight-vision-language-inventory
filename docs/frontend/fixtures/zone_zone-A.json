@@ -1,0 +1,304 @@
+{
+  "zone": {
+    "zone_id": "zone-A",
+    "name": "Aisle A",
+    "description": "Bays 1 to 3, two levels",
+    "grid_rows": 2,
+    "grid_cols": 3,
+    "camera_ids": [
+      "cam-A1"
+    ],
+    "counts": {
+      "total": 6,
+      "occupied": 5,
+      "empty": 1,
+      "unknown": 0,
+      "damaged": 0,
+      "needs_review": 0,
+      "wrong_location": 1,
+      "stale": 6
+    },
+    "last_frame_at": "2026-11-01T11:09:00Z",
+    "latest_frame_url": "/api/v1/cameras/cam-A1/frame"
+  },
+  "cameras": [
+    {
+      "camera_id": "cam-A1",
+      "zone_id": "zone-A",
+      "aisle": "A",
+      "description": "Fixed camera facing aisle A",
+      "source_type": "upload",
+      "source_url": null,
+      "poll_interval_s": null,
+      "latest_frame_url": "/api/v1/cameras/cam-A1/frame",
+      "last_frame_at": "2026-11-01T11:09:00Z",
+      "slot_count": 6,
+      "rois_etag": "\"cam-A1-v1\""
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "A-01-2",
+      "zone_id": "zone-A",
+      "camera_id": "cam-A1",
+      "aisle": "A",
+      "bay": 1,
+      "level": 2,
+      "grid_row": 0,
+      "grid_col": 0,
+      "roi": {
+        "x0": 0.0,
+        "y0": 0.0,
+        "x1": 0.3333333333333333,
+        "y1": 0.5
+      },
+      "expected_sku": "SKU-2002",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-2002",
+        "sku_name": "Paper towels x12",
+        "label_text": "SKU-2002 LOT 2429 QTY 12",
+        "damage": [],
+        "updated_at": "2026-11-01T06:02:00Z",
+        "pending": {
+          "occupied": false,
+          "load_state": null,
+          "sku": null,
+          "damage": []
+        },
+        "pending_streak": 1,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 30,
+        "ts": "2026-11-01T11:09:00Z",
+        "status": "pending",
+        "confidence": 0.95,
+        "image_url": "/api/v1/observations/30/image"
+      }
+    },
+    {
+      "slot_id": "A-02-2",
+      "zone_id": "zone-A",
+      "camera_id": "cam-A1",
+      "aisle": "A",
+      "bay": 2,
+      "level": 2,
+      "grid_row": 0,
+      "grid_col": 1,
+      "roi": {
+        "x0": 0.3333333333333333,
+        "y0": 0.0,
+        "x1": 0.6666666666666666,
+        "y1": 0.5
+      },
+      "expected_sku": "SKU-3003",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "partial",
+        "sku": "SKU-3003",
+        "sku_name": "Canned tomatoes x48",
+        "label_text": "SKU-3003 LOT 2459 QTY 12",
+        "damage": [],
+        "updated_at": "2026-11-01T10:00:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 26,
+        "ts": "2026-11-01T10:00:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/26/image"
+      }
+    },
+    {
+      "slot_id": "A-03-2",
+      "zone_id": "zone-A",
+      "camera_id": "cam-A1",
+      "aisle": "A",
+      "bay": 3,
+      "level": 2,
+      "grid_row": 0,
+      "grid_col": 2,
+      "roi": {
+        "x0": 0.6666666666666666,
+        "y0": 0.0,
+        "x1": 1.0,
+        "y1": 0.5
+      },
+      "expected_sku": "SKU-1001",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "sku_name": "Bottled water 500ml x24",
+        "label_text": "SKU-1001 LOT 2412 QTY 24",
+        "damage": [],
+        "updated_at": "2026-11-01T06:06:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 6,
+        "ts": "2026-11-01T06:06:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/6/image"
+      }
+    },
+    {
+      "slot_id": "A-01-1",
+      "zone_id": "zone-A",
+      "camera_id": "cam-A1",
+      "aisle": "A",
+      "bay": 1,
+      "level": 1,
+      "grid_row": 1,
+      "grid_col": 0,
+      "roi": {
+        "x0": 0.0,
+        "y0": 0.5,
+        "x1": 0.3333333333333333,
+        "y1": 1.0
+      },
+      "expected_sku": "SKU-1001",
+      "capacity": 1,
+      "state": {
+        "status": "empty",
+        "load_state": null,
+        "sku": null,
+        "sku_name": null,
+        "label_text": null,
+        "damage": [],
+        "updated_at": "2026-11-01T06:01:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 1,
+        "ts": "2026-11-01T06:01:00Z",
+        "status": "committed",
+        "confidence": 0.95,
+        "image_url": "/api/v1/observations/1/image"
+      }
+    },
+    {
+      "slot_id": "A-02-1",
+      "zone_id": "zone-A",
+      "camera_id": "cam-A1",
+      "aisle": "A",
+      "bay": 2,
+      "level": 1,
+      "grid_row": 1,
+      "grid_col": 1,
+      "roi": {
+        "x0": 0.3333333333333333,
+        "y0": 0.5,
+        "x1": 0.6666666666666666,
+        "y1": 1.0
+      },
+      "expected_sku": "SKU-2002",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "sku_name": "Bottled water 500ml x24",
+        "label_text": "SKU-1001 LOT 2406 QTY 48",
+        "damage": [],
+        "updated_at": "2026-11-01T06:03:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": true,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 3,
+        "ts": "2026-11-01T06:03:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/3/image"
+      }
+    },
+    {
+      "slot_id": "A-03-1",
+      "zone_id": "zone-A",
+      "camera_id": "cam-A1",
+      "aisle": "A",
+      "bay": 3,
+      "level": 1,
+      "grid_row": 1,
+      "grid_col": 2,
+      "roi": {
+        "x0": 0.6666666666666666,
+        "y0": 0.5,
+        "x1": 1.0,
+        "y1": 1.0
+      },
+      "expected_sku": "SKU-3003",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-3003",
+        "sku_name": "Canned tomatoes x48",
+        "label_text": "SKU-3003 LOT 2405 QTY 48",
+        "damage": [],
+        "updated_at": "2026-11-01T07:46:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 20,
+        "ts": "2026-11-01T07:46:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/20/image"
+      }
+    }
+  ]
+}

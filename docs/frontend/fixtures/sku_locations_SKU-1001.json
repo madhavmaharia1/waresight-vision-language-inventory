@@ -1,0 +1,182 @@
+{
+  "sku": {
+    "sku": "SKU-1001",
+    "name": "Bottled water 500ml x24",
+    "pallets_on_hand": 4,
+    "locations": 4
+  },
+  "slots": [
+    {
+      "slot_id": "A-02-1",
+      "zone_id": "zone-A",
+      "camera_id": "cam-A1",
+      "aisle": "A",
+      "bay": 2,
+      "level": 1,
+      "grid_row": 1,
+      "grid_col": 1,
+      "roi": {
+        "x0": 0.3333333333333333,
+        "y0": 0.5,
+        "x1": 0.6666666666666666,
+        "y1": 1.0
+      },
+      "expected_sku": "SKU-2002",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "sku_name": "Bottled water 500ml x24",
+        "label_text": "SKU-1001 LOT 2406 QTY 48",
+        "damage": [],
+        "updated_at": "2026-11-01T06:03:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": true,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 3,
+        "ts": "2026-11-01T06:03:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/3/image"
+      }
+    },
+    {
+      "slot_id": "A-03-2",
+      "zone_id": "zone-A",
+      "camera_id": "cam-A1",
+      "aisle": "A",
+      "bay": 3,
+      "level": 2,
+      "grid_row": 0,
+      "grid_col": 2,
+      "roi": {
+        "x0": 0.6666666666666666,
+        "y0": 0.0,
+        "x1": 1.0,
+        "y1": 0.5
+      },
+      "expected_sku": "SKU-1001",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "sku_name": "Bottled water 500ml x24",
+        "label_text": "SKU-1001 LOT 2412 QTY 24",
+        "damage": [],
+        "updated_at": "2026-11-01T06:06:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 6,
+        "ts": "2026-11-01T06:06:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/6/image"
+      }
+    },
+    {
+      "slot_id": "C-02-2",
+      "zone_id": "zone-C",
+      "camera_id": "cam-C1",
+      "aisle": "C",
+      "bay": 2,
+      "level": 2,
+      "grid_row": 0,
+      "grid_col": 1,
+      "roi": {
+        "x0": 0.3333333333333333,
+        "y0": 0.0,
+        "x1": 0.6666666666666666,
+        "y1": 0.5
+      },
+      "expected_sku": "SKU-1001",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "sku_name": "Bottled water 500ml x24",
+        "label_text": "SKU-1001 LOT 2473 QTY 12",
+        "damage": [],
+        "updated_at": "2026-11-01T06:15:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 15,
+        "ts": "2026-11-01T06:15:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/15/image"
+      }
+    },
+    {
+      "slot_id": "C-03-1",
+      "zone_id": "zone-C",
+      "camera_id": "cam-C1",
+      "aisle": "C",
+      "bay": 3,
+      "level": 1,
+      "grid_row": 1,
+      "grid_col": 2,
+      "roi": {
+        "x0": 0.6666666666666666,
+        "y0": 0.5,
+        "x1": 1.0,
+        "y1": 1.0
+      },
+      "expected_sku": "SKU-1001",
+      "capacity": 1,
+      "state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-1001",
+        "sku_name": "Bottled water 500ml x24",
+        "label_text": "SKU-1001 LOT 2434 QTY 48",
+        "damage": [],
+        "updated_at": "2026-11-01T06:16:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "flags": {
+        "stale": true,
+        "damaged": false,
+        "wrong_location": false,
+        "needs_review": false
+      },
+      "last_observation": {
+        "obs_id": 16,
+        "ts": "2026-11-01T06:16:00Z",
+        "status": "committed",
+        "confidence": 0.92,
+        "image_url": "/api/v1/observations/16/image"
+      }
+    }
+  ]
+}

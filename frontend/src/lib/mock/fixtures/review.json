@@ -1,0 +1,83 @@
+{
+  "items": [
+    {
+      "obs_id": 29,
+      "slot_id": "B-03-2",
+      "zone_id": "zone-B",
+      "ts": "2026-11-01T10:29:00Z",
+      "reason": "pallet_count does not match pallet list",
+      "confidence": 0.92,
+      "reading": {
+        "pallet_count": 2,
+        "pallets": [
+          {
+            "load_state": "loaded",
+            "label_text": "SKU-6006 LOT 2484 QTY 24",
+            "sku": "SKU-6006",
+            "stack_layers": 3,
+            "damage": [],
+            "legible": true,
+            "confidence": 0.92
+          }
+        ],
+        "scene_confidence": 0.9500000000000001,
+        "notes": null
+      },
+      "image_url": "/api/v1/observations/29/image",
+      "current_state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-4004",
+        "sku_name": "Laundry detergent 5L x4",
+        "label_text": "SKU-4004 LOT 2422 QTY 24",
+        "damage": [],
+        "updated_at": "2026-11-01T06:12:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "expected_sku": "SKU-4004",
+      "simulated": true
+    },
+    {
+      "obs_id": 28,
+      "slot_id": "C-01-2",
+      "zone_id": "zone-C",
+      "ts": "2026-11-01T10:20:00Z",
+      "reason": "SKU SKU-9999 not in SKU master",
+      "confidence": 0.92,
+      "reading": {
+        "pallet_count": 1,
+        "pallets": [
+          {
+            "load_state": "loaded",
+            "label_text": "SKU-9999 LOT 2484 QTY 12",
+            "sku": "SKU-9999",
+            "stack_layers": 5,
+            "damage": [],
+            "legible": true,
+            "confidence": 0.92
+          }
+        ],
+        "scene_confidence": 0.9500000000000001,
+        "notes": null
+      },
+      "image_url": "/api/v1/observations/28/image",
+      "current_state": {
+        "status": "occupied",
+        "load_state": "loaded",
+        "sku": "SKU-8008",
+        "sku_name": "Dishwasher tablets x6",
+        "label_text": "SKU-8008 LOT 2408 QTY 24",
+        "damage": [],
+        "updated_at": "2026-11-01T06:14:00Z",
+        "pending": null,
+        "pending_streak": 0,
+        "commit_streak_required": 2
+      },
+      "expected_sku": "SKU-8008",
+      "simulated": true
+    }
+  ],
+  "next_cursor": null
+}

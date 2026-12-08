@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0-fixture",
+  "mock_mode": true,
+  "rollout_mode": "assisted",
+  "auth_mode": "local",
+  "timezone": "Asia/Dubai",
+  "features": {
+    "chat": true,
+    "alerts": true,
+    "audit": true,
+    "annotation": true,
+    "evaluation": true,
+    "demo": true,
+    "calibration": true,
+    "approvals": true
+  },
+  "limits": {
+    "max_upload_mb": 15,
+    "chat_max_chars": 4000
+  }
+}

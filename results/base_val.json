@@ -1,0 +1,4088 @@
+{
+ "name": "base",
+ "model": "gemma4-12b-base",
+ "split": "val",
+ "extra_body": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "summary": {
+  "n": 400,
+  "parse_failures": 0,
+  "exact_match": 0.4575,
+  "within_1": 0.8075,
+  "mae": 0.8475,
+  "mean_signed_error": 0.2825,
+  "presence_precision": 0.7926,
+  "presence_recall": 0.9552,
+  "presence_f1": 0.8663,
+  "median_latency_s": 0.959,
+  "baselines": {
+   "always_0_exact": 0.33,
+   "majority_class": 0,
+   "majority_exact": 0.33,
+   "guess_from_prior_exact": 0.2171
+  },
+  "by_kind": {
+   "background": {
+    "n": 44,
+    "exact_match": 0.5682
+   },
+   "confuser": {
+    "n": 88,
+    "exact_match": 0.4545
+   },
+   "positive": {
+    "n": 268,
+    "exact_match": 0.4403
+   }
+  },
+  "confusion_gt_pred": {
+   "0->0": 65,
+   "0->1": 38,
+   "0->2": 21,
+   "0->3": 5,
+   "0->4": 1,
+   "0->10": 2,
+   "1->0": 5,
+   "1->1": 60,
+   "1->2": 24,
+   "1->3": 3,
+   "1->4": 2,
+   "2->0": 6,
+   "2->1": 16,
+   "2->2": 28,
+   "2->3": 7,
+   "2->4": 8,
+   "2->5": 2,
+   "3->0": 1,
+   "3->1": 5,
+   "3->2": 21,
+   "3->3": 19,
+   "3->4": 6,
+   "3->6": 2,
+   "4->2": 5,
+   "4->3": 10,
+   "4->4": 8,
+   "4->6": 3,
+   "4->10": 1,
+   "5->3": 3,
+   "5->4": 7,
+   "5->6": 2,
+   "5->8": 1,
+   "6->4": 5,
+   "6->5": 3,
+   "6->6": 3,
+   "6->7": 1,
+   "6->18": 1
+  },
+  "request_errors": 0,
+  "exact_match_ci95": [
+   0.4075,
+   0.505
+  ]
+ },
+ "results": [
+  {
+   "id": "val_00000",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.704,
+   "error": null
+  },
+  {
+   "id": "val_00001",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.897,
+   "error": null
+  },
+  {
+   "id": "val_00002",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00003",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.718,
+   "error": null
+  },
+  {
+   "id": "val_00004",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.948,
+   "error": null
+  },
+  {
+   "id": "val_00005",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.941,
+   "error": null
+  },
+  {
+   "id": "val_00006",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.004,
+   "error": null
+  },
+  {
+   "id": "val_00007",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.996,
+   "error": null
+  },
+  {
+   "id": "val_00008",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00009",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00010",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 1.018,
+   "error": null
+  },
+  {
+   "id": "val_00011",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00012",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.018,
+   "error": null
+  },
+  {
+   "id": "val_00013",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.02,
+   "error": null
+  },
+  {
+   "id": "val_00014",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00015",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.916,
+   "error": null
+  },
+  {
+   "id": "val_00016",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00017",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00018",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.919,
+   "error": null
+  },
+  {
+   "id": "val_00019",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00020",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.997,
+   "error": null
+  },
+  {
+   "id": "val_00021",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.994,
+   "error": null
+  },
+  {
+   "id": "val_00022",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.95,
+   "error": null
+  },
+  {
+   "id": "val_00023",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.947,
+   "error": null
+  },
+  {
+   "id": "val_00024",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.02,
+   "error": null
+  },
+  {
+   "id": "val_00025",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00026",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.02,
+   "error": null
+  },
+  {
+   "id": "val_00027",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.017,
+   "error": null
+  },
+  {
+   "id": "val_00028",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.924,
+   "error": null
+  },
+  {
+   "id": "val_00029",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00030",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.934,
+   "error": null
+  },
+  {
+   "id": "val_00031",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.925,
+   "error": null
+  },
+  {
+   "id": "val_00032",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.914,
+   "error": null
+  },
+  {
+   "id": "val_00033",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.91,
+   "error": null
+  },
+  {
+   "id": "val_00034",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.017,
+   "error": null
+  },
+  {
+   "id": "val_00035",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00036",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.027,
+   "error": null
+  },
+  {
+   "id": "val_00037",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.018,
+   "error": null
+  },
+  {
+   "id": "val_00038",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00039",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.018,
+   "error": null
+  },
+  {
+   "id": "val_00040",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.925,
+   "error": null
+  },
+  {
+   "id": "val_00041",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.926,
+   "error": null
+  },
+  {
+   "id": "val_00042",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.021,
+   "error": null
+  },
+  {
+   "id": "val_00043",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.019,
+   "error": null
+  },
+  {
+   "id": "val_00044",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.913,
+   "error": null
+  },
+  {
+   "id": "val_00045",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00046",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.882,
+   "error": null
+  },
+  {
+   "id": "val_00047",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.879,
+   "error": null
+  },
+  {
+   "id": "val_00048",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.895,
+   "error": null
+  },
+  {
+   "id": "val_00049",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.89,
+   "error": null
+  },
+  {
+   "id": "val_00050",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.987,
+   "error": null
+  },
+  {
+   "id": "val_00051",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.984,
+   "error": null
+  },
+  {
+   "id": "val_00052",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.333,
+   "error": null
+  },
+  {
+   "id": "val_00053",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00054",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00055",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.726,
+   "error": null
+  },
+  {
+   "id": "val_00056",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.922,
+   "error": null
+  },
+  {
+   "id": "val_00057",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.911,
+   "error": null
+  },
+  {
+   "id": "val_00058",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.923,
+   "error": null
+  },
+  {
+   "id": "val_00059",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00060",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.975,
+   "error": null
+  },
+  {
+   "id": "val_00061",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.973,
+   "error": null
+  },
+  {
+   "id": "val_00062",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 5}\n```",
+   "pred": 5,
+   "latency_s": 1.068,
+   "error": null
+  },
+  {
+   "id": "val_00063",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.066,
+   "error": null
+  },
+  {
+   "id": "val_00064",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.02,
+   "error": null
+  },
+  {
+   "id": "val_00065",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00066",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 1.021,
+   "error": null
+  },
+  {
+   "id": "val_00067",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.019,
+   "error": null
+  },
+  {
+   "id": "val_00068",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.919,
+   "error": null
+  },
+  {
+   "id": "val_00069",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 10}\n```",
+   "pred": 10,
+   "latency_s": 0.916,
+   "error": null
+  },
+  {
+   "id": "val_00070",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.124,
+   "error": null
+  },
+  {
+   "id": "val_00071",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.126,
+   "error": null
+  },
+  {
+   "id": "val_00072",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.124,
+   "error": null
+  },
+  {
+   "id": "val_00073",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.125,
+   "error": null
+  },
+  {
+   "id": "val_00074",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00075",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.223,
+   "error": null
+  },
+  {
+   "id": "val_00076",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.931,
+   "error": null
+  },
+  {
+   "id": "val_00077",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.853,
+   "error": null
+  },
+  {
+   "id": "val_00078",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.117,
+   "error": null
+  },
+  {
+   "id": "val_00079",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.993,
+   "error": null
+  },
+  {
+   "id": "val_00080",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 0.99,
+   "error": null
+  },
+  {
+   "id": "val_00081",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.996,
+   "error": null
+  },
+  {
+   "id": "val_00082",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.952,
+   "error": null
+  },
+  {
+   "id": "val_00083",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.944,
+   "error": null
+  },
+  {
+   "id": "val_00084",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00085",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.915,
+   "error": null
+  },
+  {
+   "id": "val_00086",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.917,
+   "error": null
+  },
+  {
+   "id": "val_00087",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.922,
+   "error": null
+  },
+  {
+   "id": "val_00088",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00089",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.018,
+   "error": null
+  },
+  {
+   "id": "val_00090",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.964,
+   "error": null
+  },
+  {
+   "id": "val_00091",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.962,
+   "error": null
+  },
+  {
+   "id": "val_00092",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.077,
+   "error": null
+  },
+  {
+   "id": "val_00093",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.079,
+   "error": null
+  },
+  {
+   "id": "val_00094",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.922,
+   "error": null
+  },
+  {
+   "id": "val_00095",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.916,
+   "error": null
+  },
+  {
+   "id": "val_00096",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.919,
+   "error": null
+  },
+  {
+   "id": "val_00097",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 10}\n```",
+   "pred": 10,
+   "latency_s": 0.917,
+   "error": null
+  },
+  {
+   "id": "val_00098",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 7}\n```",
+   "pred": 7,
+   "latency_s": 1.026,
+   "error": null
+  },
+  {
+   "id": "val_00099",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00100",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.121,
+   "error": null
+  },
+  {
+   "id": "val_00101",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.123,
+   "error": null
+  },
+  {
+   "id": "val_00102",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.911,
+   "error": null
+  },
+  {
+   "id": "val_00103",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 5}\n```",
+   "pred": 5,
+   "latency_s": 0.916,
+   "error": null
+  },
+  {
+   "id": "val_00104",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.894,
+   "error": null
+  },
+  {
+   "id": "val_00105",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.903,
+   "error": null
+  },
+  {
+   "id": "val_00106",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.883,
+   "error": null
+  },
+  {
+   "id": "val_00107",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.887,
+   "error": null
+  },
+  {
+   "id": "val_00108",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.004,
+   "error": null
+  },
+  {
+   "id": "val_00109",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.002,
+   "error": null
+  },
+  {
+   "id": "val_00110",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.9,
+   "error": null
+  },
+  {
+   "id": "val_00111",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.901,
+   "error": null
+  },
+  {
+   "id": "val_00112",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.017,
+   "error": null
+  },
+  {
+   "id": "val_00113",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.017,
+   "error": null
+  },
+  {
+   "id": "val_00114",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.867,
+   "error": null
+  },
+  {
+   "id": "val_00115",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.864,
+   "error": null
+  },
+  {
+   "id": "val_00116",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.868,
+   "error": null
+  },
+  {
+   "id": "val_00117",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.871,
+   "error": null
+  },
+  {
+   "id": "val_00118",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.051,
+   "error": null
+  },
+  {
+   "id": "val_00119",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.05,
+   "error": null
+  },
+  {
+   "id": "val_00120",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.079,
+   "error": null
+  },
+  {
+   "id": "val_00121",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.077,
+   "error": null
+  },
+  {
+   "id": "val_00122",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.045,
+   "error": null
+  },
+  {
+   "id": "val_00123",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.047,
+   "error": null
+  },
+  {
+   "id": "val_00124",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00125",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.916,
+   "error": null
+  },
+  {
+   "id": "val_00126",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.02,
+   "error": null
+  },
+  {
+   "id": "val_00127",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.016,
+   "error": null
+  },
+  {
+   "id": "val_00128",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00129",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00130",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00131",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00132",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.029,
+   "error": null
+  },
+  {
+   "id": "val_00133",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00134",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00135",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00136",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.92,
+   "error": null
+  },
+  {
+   "id": "val_00137",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00138",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.888,
+   "error": null
+  },
+  {
+   "id": "val_00139",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.896,
+   "error": null
+  },
+  {
+   "id": "val_00140",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.848,
+   "error": null
+  },
+  {
+   "id": "val_00141",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.845,
+   "error": null
+  },
+  {
+   "id": "val_00142",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.962,
+   "error": null
+  },
+  {
+   "id": "val_00143",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.966,
+   "error": null
+  },
+  {
+   "id": "val_00144",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.077,
+   "error": null
+  },
+  {
+   "id": "val_00145",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.079,
+   "error": null
+  },
+  {
+   "id": "val_00146",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.904,
+   "error": null
+  },
+  {
+   "id": "val_00147",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.903,
+   "error": null
+  },
+  {
+   "id": "val_00148",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.939,
+   "error": null
+  },
+  {
+   "id": "val_00149",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.943,
+   "error": null
+  },
+  {
+   "id": "val_00150",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.934,
+   "error": null
+  },
+  {
+   "id": "val_00151",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.931,
+   "error": null
+  },
+  {
+   "id": "val_00152",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.887,
+   "error": null
+  },
+  {
+   "id": "val_00153",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.891,
+   "error": null
+  },
+  {
+   "id": "val_00154",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.923,
+   "error": null
+  },
+  {
+   "id": "val_00155",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 18}\n```",
+   "pred": 18,
+   "latency_s": 0.943,
+   "error": null
+  },
+  {
+   "id": "val_00156",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.038,
+   "error": null
+  },
+  {
+   "id": "val_00157",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00158",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00159",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00160",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00161",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.017,
+   "error": null
+  },
+  {
+   "id": "val_00162",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00163",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.026,
+   "error": null
+  },
+  {
+   "id": "val_00164",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.124,
+   "error": null
+  },
+  {
+   "id": "val_00165",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.122,
+   "error": null
+  },
+  {
+   "id": "val_00166",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.021,
+   "error": null
+  },
+  {
+   "id": "val_00167",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.018,
+   "error": null
+  },
+  {
+   "id": "val_00168",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.956,
+   "error": null
+  },
+  {
+   "id": "val_00169",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.961,
+   "error": null
+  },
+  {
+   "id": "val_00170",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.092,
+   "error": null
+  },
+  {
+   "id": "val_00171",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 1.29,
+   "error": null
+  },
+  {
+   "id": "val_00172",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00173",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.821,
+   "error": null
+  },
+  {
+   "id": "val_00174",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00175",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00176",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.028,
+   "error": null
+  },
+  {
+   "id": "val_00177",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.021,
+   "error": null
+  },
+  {
+   "id": "val_00178",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00179",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.915,
+   "error": null
+  },
+  {
+   "id": "val_00180",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00181",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.915,
+   "error": null
+  },
+  {
+   "id": "val_00182",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.956,
+   "error": null
+  },
+  {
+   "id": "val_00183",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.955,
+   "error": null
+  },
+  {
+   "id": "val_00184",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.991,
+   "error": null
+  },
+  {
+   "id": "val_00185",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 0.99,
+   "error": null
+  },
+  {
+   "id": "val_00186",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.131,
+   "error": null
+  },
+  {
+   "id": "val_00187",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.126,
+   "error": null
+  },
+  {
+   "id": "val_00188",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.906,
+   "error": null
+  },
+  {
+   "id": "val_00189",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.897,
+   "error": null
+  },
+  {
+   "id": "val_00190",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.837,
+   "error": null
+  },
+  {
+   "id": "val_00191",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.831,
+   "error": null
+  },
+  {
+   "id": "val_00192",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.919,
+   "error": null
+  },
+  {
+   "id": "val_00193",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.928,
+   "error": null
+  },
+  {
+   "id": "val_00194",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.92,
+   "error": null
+  },
+  {
+   "id": "val_00195",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.917,
+   "error": null
+  },
+  {
+   "id": "val_00196",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00197",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.922,
+   "error": null
+  },
+  {
+   "id": "val_00198",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.124,
+   "error": null
+  },
+  {
+   "id": "val_00199",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 5}\n```",
+   "pred": 5,
+   "latency_s": 1.124,
+   "error": null
+  },
+  {
+   "id": "val_00200",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.92,
+   "error": null
+  },
+  {
+   "id": "val_00201",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.917,
+   "error": null
+  },
+  {
+   "id": "val_00202",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.02,
+   "error": null
+  },
+  {
+   "id": "val_00203",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00204",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00205",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00206",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.126,
+   "error": null
+  },
+  {
+   "id": "val_00207",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 1.119,
+   "error": null
+  },
+  {
+   "id": "val_00208",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.893,
+   "error": null
+  },
+  {
+   "id": "val_00209",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.888,
+   "error": null
+  },
+  {
+   "id": "val_00210",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.071,
+   "error": null
+  },
+  {
+   "id": "val_00211",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.068,
+   "error": null
+  },
+  {
+   "id": "val_00212",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.972,
+   "error": null
+  },
+  {
+   "id": "val_00213",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.969,
+   "error": null
+  },
+  {
+   "id": "val_00214",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.054,
+   "error": null
+  },
+  {
+   "id": "val_00215",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.053,
+   "error": null
+  },
+  {
+   "id": "val_00216",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.941,
+   "error": null
+  },
+  {
+   "id": "val_00217",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.934,
+   "error": null
+  },
+  {
+   "id": "val_00218",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.962,
+   "error": null
+  },
+  {
+   "id": "val_00219",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.959,
+   "error": null
+  },
+  {
+   "id": "val_00220",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.933,
+   "error": null
+  },
+  {
+   "id": "val_00221",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.931,
+   "error": null
+  },
+  {
+   "id": "val_00222",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.958,
+   "error": null
+  },
+  {
+   "id": "val_00223",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.958,
+   "error": null
+  },
+  {
+   "id": "val_00224",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.915,
+   "error": null
+  },
+  {
+   "id": "val_00225",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.92,
+   "error": null
+  },
+  {
+   "id": "val_00226",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.92,
+   "error": null
+  },
+  {
+   "id": "val_00227",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00228",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.924,
+   "error": null
+  },
+  {
+   "id": "val_00229",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.926,
+   "error": null
+  },
+  {
+   "id": "val_00230",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.021,
+   "error": null
+  },
+  {
+   "id": "val_00231",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.016,
+   "error": null
+  },
+  {
+   "id": "val_00232",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.955,
+   "error": null
+  },
+  {
+   "id": "val_00233",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.961,
+   "error": null
+  },
+  {
+   "id": "val_00234",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.899,
+   "error": null
+  },
+  {
+   "id": "val_00235",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.899,
+   "error": null
+  },
+  {
+   "id": "val_00236",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.956,
+   "error": null
+  },
+  {
+   "id": "val_00237",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.955,
+   "error": null
+  },
+  {
+   "id": "val_00238",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.896,
+   "error": null
+  },
+  {
+   "id": "val_00239",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.89,
+   "error": null
+  },
+  {
+   "id": "val_00240",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.892,
+   "error": null
+  },
+  {
+   "id": "val_00241",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.888,
+   "error": null
+  },
+  {
+   "id": "val_00242",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.929,
+   "error": null
+  },
+  {
+   "id": "val_00243",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.929,
+   "error": null
+  },
+  {
+   "id": "val_00244",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00245",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00246",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.021,
+   "error": null
+  },
+  {
+   "id": "val_00247",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 10}\n```",
+   "pred": 10,
+   "latency_s": 1.016,
+   "error": null
+  },
+  {
+   "id": "val_00248",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00249",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 0.917,
+   "error": null
+  },
+  {
+   "id": "val_00250",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00251",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00252",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00253",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00254",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.917,
+   "error": null
+  },
+  {
+   "id": "val_00255",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00256",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.847,
+   "error": null
+  },
+  {
+   "id": "val_00257",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.846,
+   "error": null
+  },
+  {
+   "id": "val_00258",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.005,
+   "error": null
+  },
+  {
+   "id": "val_00259",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.001,
+   "error": null
+  },
+  {
+   "id": "val_00260",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.112,
+   "error": null
+  },
+  {
+   "id": "val_00261",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.115,
+   "error": null
+  },
+  {
+   "id": "val_00262",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.021,
+   "error": null
+  },
+  {
+   "id": "val_00263",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.026,
+   "error": null
+  },
+  {
+   "id": "val_00264",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.008,
+   "error": null
+  },
+  {
+   "id": "val_00265",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.014,
+   "error": null
+  },
+  {
+   "id": "val_00266",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.13,
+   "error": null
+  },
+  {
+   "id": "val_00267",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.128,
+   "error": null
+  },
+  {
+   "id": "val_00268",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.92,
+   "error": null
+  },
+  {
+   "id": "val_00269",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 8}\n```",
+   "pred": 8,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00270",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.872,
+   "error": null
+  },
+  {
+   "id": "val_00271",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.871,
+   "error": null
+  },
+  {
+   "id": "val_00272",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.876,
+   "error": null
+  },
+  {
+   "id": "val_00273",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.879,
+   "error": null
+  },
+  {
+   "id": "val_00274",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.896,
+   "error": null
+  },
+  {
+   "id": "val_00275",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.889,
+   "error": null
+  },
+  {
+   "id": "val_00276",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.937,
+   "error": null
+  },
+  {
+   "id": "val_00277",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.931,
+   "error": null
+  },
+  {
+   "id": "val_00278",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.893,
+   "error": null
+  },
+  {
+   "id": "val_00279",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.894,
+   "error": null
+  },
+  {
+   "id": "val_00280",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.935,
+   "error": null
+  },
+  {
+   "id": "val_00281",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.933,
+   "error": null
+  },
+  {
+   "id": "val_00282",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.938,
+   "error": null
+  },
+  {
+   "id": "val_00283",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.935,
+   "error": null
+  },
+  {
+   "id": "val_00284",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.916,
+   "error": null
+  },
+  {
+   "id": "val_00285",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00286",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 5}\n```",
+   "pred": 5,
+   "latency_s": 0.917,
+   "error": null
+  },
+  {
+   "id": "val_00287",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00288",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.13,
+   "error": null
+  },
+  {
+   "id": "val_00289",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.13,
+   "error": null
+  },
+  {
+   "id": "val_00290",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.02,
+   "error": null
+  },
+  {
+   "id": "val_00291",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00292",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 5}\n```",
+   "pred": 5,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00293",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.018,
+   "error": null
+  },
+  {
+   "id": "val_00294",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.969,
+   "error": null
+  },
+  {
+   "id": "val_00295",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.974,
+   "error": null
+  },
+  {
+   "id": "val_00296",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.907,
+   "error": null
+  },
+  {
+   "id": "val_00297",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.904,
+   "error": null
+  },
+  {
+   "id": "val_00298",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.083,
+   "error": null
+  },
+  {
+   "id": "val_00299",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.088,
+   "error": null
+  },
+  {
+   "id": "val_00300",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.891,
+   "error": null
+  },
+  {
+   "id": "val_00301",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.892,
+   "error": null
+  },
+  {
+   "id": "val_00302",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00303",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.019,
+   "error": null
+  },
+  {
+   "id": "val_00304",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.951,
+   "error": null
+  },
+  {
+   "id": "val_00305",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.948,
+   "error": null
+  },
+  {
+   "id": "val_00306",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.918,
+   "error": null
+  },
+  {
+   "id": "val_00307",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.92,
+   "error": null
+  },
+  {
+   "id": "val_00308",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00309",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.02,
+   "error": null
+  },
+  {
+   "id": "val_00310",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.885,
+   "error": null
+  },
+  {
+   "id": "val_00311",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.882,
+   "error": null
+  },
+  {
+   "id": "val_00312",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.957,
+   "error": null
+  },
+  {
+   "id": "val_00313",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.953,
+   "error": null
+  },
+  {
+   "id": "val_00314",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.878,
+   "error": null
+  },
+  {
+   "id": "val_00315",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.878,
+   "error": null
+  },
+  {
+   "id": "val_00316",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.965,
+   "error": null
+  },
+  {
+   "id": "val_00317",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.969,
+   "error": null
+  },
+  {
+   "id": "val_00318",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00319",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.017,
+   "error": null
+  },
+  {
+   "id": "val_00320",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.885,
+   "error": null
+  },
+  {
+   "id": "val_00321",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.885,
+   "error": null
+  },
+  {
+   "id": "val_00322",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.928,
+   "error": null
+  },
+  {
+   "id": "val_00323",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.928,
+   "error": null
+  },
+  {
+   "id": "val_00324",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 0.966,
+   "error": null
+  },
+  {
+   "id": "val_00325",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.964,
+   "error": null
+  },
+  {
+   "id": "val_00326",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.901,
+   "error": null
+  },
+  {
+   "id": "val_00327",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.906,
+   "error": null
+  },
+  {
+   "id": "val_00328",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.125,
+   "error": null
+  },
+  {
+   "id": "val_00329",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.122,
+   "error": null
+  },
+  {
+   "id": "val_00330",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 6}\n```",
+   "pred": 6,
+   "latency_s": 1.018,
+   "error": null
+  },
+  {
+   "id": "val_00331",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00332",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.961,
+   "error": null
+  },
+  {
+   "id": "val_00333",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.967,
+   "error": null
+  },
+  {
+   "id": "val_00334",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.974,
+   "error": null
+  },
+  {
+   "id": "val_00335",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.976,
+   "error": null
+  },
+  {
+   "id": "val_00336",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.988,
+   "error": null
+  },
+  {
+   "id": "val_00337",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.993,
+   "error": null
+  },
+  {
+   "id": "val_00338",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.945,
+   "error": null
+  },
+  {
+   "id": "val_00339",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.94,
+   "error": null
+  },
+  {
+   "id": "val_00340",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.898,
+   "error": null
+  },
+  {
+   "id": "val_00341",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.893,
+   "error": null
+  },
+  {
+   "id": "val_00342",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.954,
+   "error": null
+  },
+  {
+   "id": "val_00343",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.959,
+   "error": null
+  },
+  {
+   "id": "val_00344",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.91,
+   "error": null
+  },
+  {
+   "id": "val_00345",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.915,
+   "error": null
+  },
+  {
+   "id": "val_00346",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.89,
+   "error": null
+  },
+  {
+   "id": "val_00347",
+   "gt": 6,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.893,
+   "error": null
+  },
+  {
+   "id": "val_00348",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.044,
+   "error": null
+  },
+  {
+   "id": "val_00349",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.047,
+   "error": null
+  },
+  {
+   "id": "val_00350",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.915,
+   "error": null
+  },
+  {
+   "id": "val_00351",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.919,
+   "error": null
+  },
+  {
+   "id": "val_00352",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.011,
+   "error": null
+  },
+  {
+   "id": "val_00353",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.011,
+   "error": null
+  },
+  {
+   "id": "val_00354",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.036,
+   "error": null
+  },
+  {
+   "id": "val_00355",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.037,
+   "error": null
+  },
+  {
+   "id": "val_00356",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.025,
+   "error": null
+  },
+  {
+   "id": "val_00357",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00358",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.92,
+   "error": null
+  },
+  {
+   "id": "val_00359",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.917,
+   "error": null
+  },
+  {
+   "id": "val_00360",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.92,
+   "error": null
+  },
+  {
+   "id": "val_00361",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.921,
+   "error": null
+  },
+  {
+   "id": "val_00362",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.929,
+   "error": null
+  },
+  {
+   "id": "val_00363",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.926,
+   "error": null
+  },
+  {
+   "id": "val_00364",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.116,
+   "error": null
+  },
+  {
+   "id": "val_00365",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.114,
+   "error": null
+  },
+  {
+   "id": "val_00366",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.024,
+   "error": null
+  },
+  {
+   "id": "val_00367",
+   "gt": 5,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.027,
+   "error": null
+  },
+  {
+   "id": "val_00368",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.02,
+   "error": null
+  },
+  {
+   "id": "val_00369",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.022,
+   "error": null
+  },
+  {
+   "id": "val_00370",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.023,
+   "error": null
+  },
+  {
+   "id": "val_00371",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.016,
+   "error": null
+  },
+  {
+   "id": "val_00372",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.013,
+   "error": null
+  },
+  {
+   "id": "val_00373",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 1.011,
+   "error": null
+  },
+  {
+   "id": "val_00374",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.026,
+   "error": null
+  },
+  {
+   "id": "val_00375",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 1.029,
+   "error": null
+  },
+  {
+   "id": "val_00376",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.927,
+   "error": null
+  },
+  {
+   "id": "val_00377",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.922,
+   "error": null
+  },
+  {
+   "id": "val_00378",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.874,
+   "error": null
+  },
+  {
+   "id": "val_00379",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 0.868,
+   "error": null
+  },
+  {
+   "id": "val_00380",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.892,
+   "error": null
+  },
+  {
+   "id": "val_00381",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.893,
+   "error": null
+  },
+  {
+   "id": "val_00382",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.0,
+   "error": null
+  },
+  {
+   "id": "val_00383",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.996,
+   "error": null
+  },
+  {
+   "id": "val_00384",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.119,
+   "error": null
+  },
+  {
+   "id": "val_00385",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 1.112,
+   "error": null
+  },
+  {
+   "id": "val_00386",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 1.032,
+   "error": null
+  },
+  {
+   "id": "val_00387",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 0}\n```",
+   "pred": 0,
+   "latency_s": 1.032,
+   "error": null
+  },
+  {
+   "id": "val_00388",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 3}\n```",
+   "pred": 3,
+   "latency_s": 0.964,
+   "error": null
+  },
+  {
+   "id": "val_00389",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.961,
+   "error": null
+  },
+  {
+   "id": "val_00390",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.979,
+   "error": null
+  },
+  {
+   "id": "val_00391",
+   "gt": 0,
+   "kind": "confuser",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.978,
+   "error": null
+  },
+  {
+   "id": "val_00392",
+   "gt": 4,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.903,
+   "error": null
+  },
+  {
+   "id": "val_00393",
+   "gt": 0,
+   "kind": "background",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.904,
+   "error": null
+  },
+  {
+   "id": "val_00394",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.834,
+   "error": null
+  },
+  {
+   "id": "val_00395",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.836,
+   "error": null
+  },
+  {
+   "id": "val_00396",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.923,
+   "error": null
+  },
+  {
+   "id": "val_00397",
+   "gt": 2,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 4}\n```",
+   "pred": 4,
+   "latency_s": 0.922,
+   "error": null
+  },
+  {
+   "id": "val_00398",
+   "gt": 1,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 1}\n```",
+   "pred": 1,
+   "latency_s": 0.867,
+   "error": null
+  },
+  {
+   "id": "val_00399",
+   "gt": 3,
+   "kind": "positive",
+   "subset": "subset-1",
+   "raw": "```json\n{\"pallet_count\": 2}\n```",
+   "pred": 2,
+   "latency_s": 0.869,
+   "error": null
+  }
+ ]
+}

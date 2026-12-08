@@ -1,0 +1,7 @@
+{
+  "type": "https://waresight.local/problems/slot-not-found",
+  "title": "Slot not found",
+  "status": 404,
+  "detail": "No slot with id Z-99-9",
+  "code": "slot_not_found"
+}

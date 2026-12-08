@@ -1,0 +1,38 @@
+{
+ "label": "mtp-np8-ctx64k",
+ "measured_at": "2026-11-05T10:26:18+00:00",
+ "note": "MTP enabled, -np 8, model context 131072/64k budget",
+ "config": {
+  "mock_mode": false,
+  "models": [
+   {
+    "role": "vision",
+    "model": "gemma4-12b-finetune-new",
+    "status": "up",
+    "latency_ms": 9
+   },
+   {
+    "role": "agent",
+    "model": "gemma4-12b-finetune-new",
+    "status": "up",
+    "latency_ms": 4
+   }
+  ]
+ },
+ "frames": 28,
+ "frames_per_camera": 2,
+ "slot_reads": 224,
+ "wall": {
+  "total_s": 344.89,
+  "per_frame_s": 12.317,
+  "frames_per_s": 0.0812,
+  "per_slot_s": 1.54
+ },
+ "slot_read_s": {
+  "median": 4.84,
+  "mean": 5.772,
+  "p95": 7.63,
+  "min": 2.89,
+  "max": 8.13
+ }
+}

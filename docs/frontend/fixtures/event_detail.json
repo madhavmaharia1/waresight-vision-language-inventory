@@ -1,0 +1,14 @@
+{
+  "event_id": 22,
+  "ts": "2026-11-01T09:16:00Z",
+  "slot_id": "B-01-1",
+  "zone_id": "zone-B",
+  "type": "WRONG_LOCATION",
+  "severity": "warn",
+  "detail": {
+    "expected": "SKU-4004",
+    "found": "SKU-6006"
+  },
+  "obs_id": 24,
+  "simulated": true
+}

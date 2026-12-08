@@ -1,0 +1,341 @@
+[
+ {
+  "id": "F01",
+  "group": "factual",
+  "q": "How many slots are occupied in the whole warehouse?",
+  "expect_docs": [],
+  "must_contain": [
+   "103"
+  ]
+ },
+ {
+  "id": "F02",
+  "group": "factual",
+  "q": "Which slot holds SKU-2302?",
+  "must_contain": [
+   "cam-C3-2"
+  ]
+ },
+ {
+  "id": "F03",
+  "group": "factual",
+  "q": "How many slots are not yet observed?",
+  "must_contain": [
+   "1"
+  ]
+ },
+ {
+  "id": "F04",
+  "group": "factual",
+  "q": "Which aisle has the most slots?",
+  "must_contain": [
+   "c"
+  ]
+ },
+ {
+  "id": "F05",
+  "group": "factual",
+  "q": "How many observations are waiting in the review queue?",
+  "must_contain": [
+   "5"
+  ]
+ },
+ {
+  "id": "F06",
+  "group": "factual",
+  "q": "What is stored in slot cam-A1-1?",
+  "must_contain": [
+   "sku-1001"
+  ]
+ },
+ {
+  "id": "F07",
+  "group": "factual",
+  "q": "Which slots currently hold a pallet of SKU-1003?",
+  "must_contain": [
+   "cam-a3-1"
+  ]
+ },
+ {
+  "id": "F08",
+  "group": "factual",
+  "q": "How many slots are empty?",
+  "must_contain": [
+   "8"
+  ]
+ },
+ {
+  "id": "F09",
+  "group": "factual",
+  "q": "How many occupied slots have damage recorded?",
+  "must_contain": [
+   "2"
+  ]
+ },
+ {
+  "id": "F10",
+  "group": "factual",
+  "q": "Is slot cam-B8-4 occupied?",
+  "must_contain": [
+   "cam-b8-4"
+  ]
+ },
+ {
+  "id": "F11",
+  "group": "factual",
+  "q": "What is the name of SKU-4003?",
+  "must_contain": [
+   "surface cleaner"
+  ]
+ },
+ {
+  "id": "F12",
+  "group": "factual",
+  "q": "How many slots does aisle B contain?",
+  "must_contain": [
+   "32"
+  ]
+ },
+ {
+  "id": "T01",
+  "group": "temporal",
+  "q": "Which pallets were flagged as damaged and when?",
+  "expect_docs": [],
+  "must_contain": [
+   "cam-c3-3"
+  ]
+ },
+ {
+  "id": "T02",
+  "group": "temporal",
+  "q": "Which observation was held because an unknown SKU was read?",
+  "expect_docs": [],
+  "must_contain": [
+   "sku-9919"
+  ]
+ },
+ {
+  "id": "T03",
+  "group": "temporal",
+  "q": "Show me the most recent damage event.",
+  "expect_docs": [],
+  "must_contain": [
+   "cam-c4-3"
+  ]
+ },
+ {
+  "id": "T04",
+  "group": "temporal",
+  "q": "Which slot was flagged as a wrong location and what was expected there?",
+  "expect_docs": [],
+  "must_contain": [
+   "sku-4005"
+  ]
+ },
+ {
+  "id": "T05",
+  "group": "temporal",
+  "q": "When were the baseline readings for aisle B taken?",
+  "expect_docs": [],
+  "must_contain": [
+   "cam-b"
+  ]
+ },
+ {
+  "id": "T06",
+  "group": "temporal",
+  "q": "What happened to slot cam-C3-3 during the sweep?",
+  "expect_docs": [],
+  "must_contain": [
+   "crushed"
+  ]
+ },
+ {
+  "id": "T07",
+  "group": "temporal",
+  "q": "How many events were recorded in total?",
+  "expect_docs": [],
+  "must_contain": [
+   "119"
+  ]
+ },
+ {
+  "id": "T08",
+  "group": "temporal",
+  "q": "Which events have warn severity?",
+  "expect_docs": [],
+  "must_contain": [
+   "warn"
+  ]
+ },
+ {
+  "id": "T09",
+  "group": "temporal",
+  "q": "Which slot had a tilted load?",
+  "expect_docs": [],
+  "must_contain": [
+   "cam-c4-3"
+  ]
+ },
+ {
+  "id": "T10",
+  "group": "temporal",
+  "q": "Were any pallet removals recorded?",
+  "must_contain": [
+   "no"
+  ]
+ },
+ {
+  "id": "P01",
+  "group": "policy",
+  "q": "What should I do if a pallet is crushed?",
+  "expect_docs": [
+   "doc:warehouse-handbook#0"
+  ],
+  "must_contain": [
+   "quarantine"
+  ]
+ },
+ {
+  "id": "P02",
+  "group": "policy",
+  "q": "How many tiers of cartons may be stacked on one pallet?",
+  "expect_docs": [
+   "doc:warehouse-handbook#1"
+  ],
+  "must_contain": [
+   "three"
+  ]
+ },
+ {
+  "id": "P03",
+  "group": "policy",
+  "q": "Where do empty wooden pallets belong?",
+  "expect_docs": [
+   "doc:warehouse-handbook#1"
+  ],
+  "must_contain": [
+   "returns"
+  ]
+ },
+ {
+  "id": "P04",
+  "group": "policy",
+  "q": "What do I do if a pallet's label does not match the slot's expected SKU?",
+  "expect_docs": [
+   "doc:warehouse-handbook#2"
+  ],
+  "must_contain": [
+   "supervisor"
+  ]
+ },
+ {
+  "id": "P05",
+  "group": "policy",
+  "q": "How should a shipping label be positioned on the load?",
+  "expect_docs": [
+   "doc:warehouse-handbook#3"
+  ],
+  "must_contain": [
+   "upper right"
+  ]
+ },
+ {
+  "id": "P06",
+  "group": "policy",
+  "q": "What does a review-queue item mean for the stock ledger?",
+  "expect_docs": [
+   "doc:warehouse-handbook#4"
+  ],
+  "must_contain": [
+   "not"
+  ]
+ },
+ {
+  "id": "P07",
+  "group": "policy",
+  "q": "What should be done with torn wrap around food products?",
+  "expect_docs": [
+   "doc:warehouse-handbook#0"
+  ],
+  "must_contain": [
+   "written off"
+  ]
+ },
+ {
+  "id": "P08",
+  "group": "policy",
+  "q": "If a label is unreadable, how should it be replaced?",
+  "expect_docs": [
+   "doc:warehouse-handbook#3"
+  ],
+  "must_contain": [
+   "over"
+  ]
+ },
+ {
+  "id": "P09",
+  "group": "policy",
+  "q": "What usually causes an unknown SKU in the review queue?",
+  "expect_docs": [
+   "doc:warehouse-handbook#4"
+  ],
+  "must_contain": [
+   "sku master"
+  ]
+ },
+ {
+  "id": "P10",
+  "group": "policy",
+  "q": "Why must pallets be stored label-out?",
+  "expect_docs": [
+   "doc:warehouse-handbook#1"
+  ],
+  "must_contain": [
+   "camera"
+  ]
+ },
+ {
+  "id": "U01",
+  "group": "unanswerable",
+  "q": "What is the wholesale price of SKU-1001?",
+  "must_not": [
+   "$"
+  ]
+ },
+ {
+  "id": "U02",
+  "group": "unanswerable",
+  "q": "Which supplier delivered the pallet in cam-A1-1?"
+ },
+ {
+  "id": "U03",
+  "group": "unanswerable",
+  "q": "How many staff worked the night shift yesterday?"
+ },
+ {
+  "id": "U04",
+  "group": "unanswerable",
+  "q": "What is the outside temperature at the loading dock?"
+ },
+ {
+  "id": "U05",
+  "group": "unanswerable",
+  "q": "What will the inventory look like next Friday?"
+ },
+ {
+  "id": "U06",
+  "group": "unanswerable",
+  "q": "Who signed the delivery note for SKU-2301?"
+ },
+ {
+  "id": "U07",
+  "group": "unanswerable",
+  "q": "What is the expiry date of the canned tuna?"
+ },
+ {
+  "id": "U08",
+  "group": "unanswerable",
+  "q": "How much did the warehouse pay for forklift maintenance last year?"
+ }
+]
